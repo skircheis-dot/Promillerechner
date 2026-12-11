@@ -171,6 +171,8 @@
     </select>
     <label class="zeile-check" style="display:flex;align-items:center;gap:10px"><input type="checkbox" id="p-auto" style="width:22px;height:22px;-webkit-appearance:checkbox;appearance:auto;padding:0"> automatisch anpassen (aus dem Tagebuch)</label>
     <p class="klein" id="gewohnheit-info"></p>
+    <p class="klein" id="p-speichern-fehler" style="color:var(--rot);display:none"></p>
+    <button class="ok" id="p-speichern" style="width:100%;margin-top:12px">Speichern &amp; einklappen</button>
   </details>
 
   <!-- ===================== Schnellmodus ===================== -->
@@ -1242,6 +1244,15 @@ $("p-kf").addEventListener("change", () => { const v = Number($("p-kf").value); 
 $("p-gewohnheit").addEventListener("change", () => { zustand.profil.gewohnheit = $("p-gewohnheit").value; zustand.profil.gewohnheitAb = Math.floor(Date.now() / 60000); geaendert(); });
 $("p-auto").addEventListener("change", () => { zustand.profil.gewohnheitAuto = $("p-auto").checked; zustand.profil.gewohnheitAb = Math.floor(Date.now() / 60000); geaendert(); });
 document.querySelectorAll("[data-geschlecht]").forEach(k => k.addEventListener("click", () => { zustand.profil.geschlecht = k.dataset.geschlecht; geaendert(); }));
+$("p-speichern").addEventListener("click", () => {
+  document.activeElement && document.activeElement.blur && document.activeElement.blur();
+  const f = profilFehler(), box = $("p-speichern-fehler");
+  if (f) { box.textContent = f; box.style.display = "block"; return; }
+  box.style.display = "none";
+  geaendert();
+  $("profil-karte").open = false;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
 function profilFehler() {
   const p = zustand.profil;
   if (!(p.groesse >= 120 && p.groesse <= 230)) return "Größe bitte zwischen 120 und 230 cm.";
