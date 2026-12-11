@@ -272,27 +272,21 @@
     .korb-zeile span { flex:1; } .korb-zeile button { width:38px; height:38px; border:none; border-radius:10px; background:var(--feld); color:inherit; font-size:18px; }
     #korb-wirkung { margin-top:10px; padding:12px; border-radius:12px; background:#262a31; font-size:15px; line-height:1.45; }
     #essen-gruppen h2 { margin-top:14px; }
-    #baukasten h3 { font-size:13px; color:var(--grau); font-weight:600; margin:12px 0 6px; }
-    #bk-felder .speisen { margin-bottom:2px; }
   </style>
   <div id="ansicht-essen" class="versteckt">
     <section class="karte">
       <h2 id="korb-titel">Essen zusammenstellen</h2>
-      <label for="korb-zeit">Uhrzeit</label><input id="korb-zeit" type="time">
+      <div class="zwei">
+        <div><label for="korb-zeit">Uhrzeit</label><input id="korb-zeit" type="time"></div>
+        <div><label for="e-kat">Kategorie</label><select id="e-kat"></select></div>
+      </div>
+      <label for="e-gericht">Gericht (tippen = hinzufügen)</label>
+      <select id="e-gericht"></select>
       <div id="korb-liste" style="margin-top:10px"></div>
       <div id="korb-wirkung"></div>
       <div class="knopfreihe" style="margin-top:12px"><button class="abbr" id="korb-leeren">Leeren</button><button class="ok" id="korb-ok">Zum Abend hinzufügen</button></div>
     </section>
-    <section class="karte" id="baukasten">
-      <h2>Baukasten</h2>
-      <div id="bk-felder"></div>
-      <div id="bk-vorschau" class="klein" style="margin:10px 0 8px"></div>
-      <button class="ok" id="bk-ok" style="width:100%">In den Korb</button>
-    </section>
-    <details class="karte" id="essen-gruppen-box">
-      <summary class="kopf"><span>Fertige Gerichte</span><span class="klein">Döner, Pizza, Gans …</span></summary>
-      <div id="essen-gruppen"></div>
-    </details>
+
     <p class="klein" style="margin:0 4px 14px">Kalorien und Fett sind grobe Durchschnittswerte. Daraus schätzt die App, wie voll der Magen wird (~800 kcal = voll) und wie lange er braucht, um sich zu leeren (~2,8 kcal pro Minute, viel Fett etwas länger). Die Wirkung ist an Studien angepasst: Schon eine kleine Mahlzeit bremst die Aufnahme spürbar, eine große senkt den Spitzenwert deutlich. Für „sicher ab“ rechnet die App bewusst mit nur halber Wirkung, weil Menschen hier stark streuen.</p>
   </div>
 
@@ -634,6 +628,7 @@ const SPEISEN = {
     ente: ["Ente mit Klößen", 1000, 50], rouladen: ["Rouladen mit Klößen", 900, 40], karpfen: ["Karpfen mit Kartoffeln", 600, 30],
     raclette: ["Raclette (Abend)", 1100, 65], fondue: ["Fondue (Abend)", 1000, 55], stollen: ["Stollen (Scheibe)", 200, 8],
     plaetzchen: ["Plätzchen (5 Stück)", 250, 12], lebkuchen: ["Lebkuchen", 150, 4],
+    bratapfel: ["Bratapfel mit Soße", 250, 8], dominosteine: ["Dominosteine (4)", 200, 8], spekulatius: ["Spekulatius (5)", 200, 9], marzipan: ["Marzipan (50 g)", 250, 13],
   },
   "Sommer & Grill": {
     grillwurst: ["Grillwurst (Thüringer)", 300, 25], steak: ["Nackensteak", 450, 30], grillhaehnchen: ["Hähnchenspieß", 250, 8],
@@ -653,6 +648,8 @@ const SPEISEN = {
     chili: ["Chili con Carne", 550, 22], kassler: ["Kassler mit Sauerkraut", 650, 32], fischstaebchen: ["Fischstäbchen mit Kartoffeln", 550, 22],
     bratwurstpueree: ["Bratwurst mit Kartoffelbrei", 750, 45], wraps: ["Wraps (2 Stück)", 600, 25], toast: ["Toast Hawaii (2)", 500, 22],
     muesli: ["Müsli mit Milch", 350, 10], brot: ["Brot mit Butter (Scheibe)", 150, 6],
+    nudelauflauf: ["Nudelauflauf", 800, 35], huehnersuppe: ["Hühnersuppe", 300, 8], kartoffelsuppe: ["Kartoffelsuppe mit Würstchen", 450, 20],
+    linseneintopf: ["Linseneintopf mit Wurst", 550, 22], erbsensuppe: ["Erbsensuppe", 500, 20], spinatei: ["Spiegelei mit Spinat & Kartoffeln", 550, 25],
   },
   "Vegetarisch": {
     pastatomate: ["Nudeln mit Tomatensoße", 600, 12], pastapesto: ["Nudeln mit Pesto", 750, 32], kaesespaetzle: ["Käsespätzle", 900, 45],
@@ -663,35 +660,62 @@ const SPEISEN = {
     halloumiwrap: ["Halloumi-Wrap", 650, 32], gemuesepfanne: ["Gemüsepfanne mit Reis", 500, 15], eierpfanne: ["Rührei (3 Eier) mit Brot", 450, 25],
     pfannkuchen: ["Pfannkuchen (2)", 500, 18], gemuesesuppe: ["Gemüsesuppe mit Brot", 350, 10], bowl: ["Buddha Bowl", 600, 25],
   },
+  "Frühstück & Bäcker": {
+    croissant: ["Croissant", 300, 17], schokocroissant: ["Schokocroissant", 400, 22], laugenstange: ["Laugenstange", 250, 4],
+    kaesebroetchen: ["Käsebrötchen", 330, 12], schinkenbroetchen: ["Brötchen mit Schinken", 300, 8], mettbroetchen: ["Mettbrötchen", 400, 22],
+    spiegelei: ["Spiegeleier (2)", 200, 16], speck: ["Bacon (4 Scheiben)", 200, 16], cornflakes: ["Cornflakes mit Milch", 300, 5],
+    joghurt: ["Joghurt mit Obst", 200, 6], marmeladenbrot: ["Brot mit Marmelade", 220, 5], nutellabrot: ["Brot mit Nutella", 330, 13],
+    porridge: ["Haferbrei / Porridge", 350, 9], leberwurstbrot: ["Leberwurstbrot", 300, 17], wurstbrot: ["Brot mit Wurst (2 Scheiben)", 400, 20],
+    kaesebrot: ["Brot mit Käse (2 Scheiben)", 380, 18], zimtschnecke: ["Zimtschnecke", 400, 18], franzbroetchen: ["Rosinenschnecke", 350, 14],
+  },
+  "Wirtshaus & Kneipe": {
+    schweinebraten: ["Schweinebraten mit Knödel", 850, 38], haxe: ["Schweinshaxe mit Kraut", 1100, 65], sauerbraten: ["Sauerbraten mit Klößen", 800, 28],
+    jaegerschnitzel: ["Jägerschnitzel mit Nudeln", 900, 45], eisbein: ["Eisbein mit Sauerkraut", 1000, 60], soljanka: ["Soljanka", 300, 18],
+    zwiebelrostbraten: ["Zwiebelrostbraten", 850, 45], bauernfruehstueck: ["Bauernfrühstück", 700, 38], wurstsalat: ["Wurstsalat", 450, 35],
+    kaeseplatte: ["Käseplatte", 500, 38], nachos: ["Nachos mit Käse", 700, 38], wings: ["Chicken Wings (6)", 500, 32],
+    mozzarellasticks: ["Mozzarella-Sticks (6)", 480, 28], zwiebelringe: ["Zwiebelringe", 400, 22], klopse: ["Königsberger Klopse", 650, 28],
+    kloesse: ["Thüringer Klöße mit Braten", 850, 25], rostbraetel: ["Rostbrätel im Brötchen", 500, 28], kohlroulade: ["Kohlrouladen", 650, 30],
+    schnitzelbroetchen: ["Schnitzelbrötchen", 650, 32], schnitzel_wirt: ["Wiener Schnitzel mit Salat", 800, 45],
+  },
+  "Italienisch": {
+    aglio: ["Spaghetti aglio e olio", 650, 28], pizzasalami: ["Pizza Salami (ganz)", 1000, 45], pizzatonno: ["Pizza Tonno (ganz)", 900, 30],
+    calzone: ["Calzone", 900, 35], gnocchi: ["Gnocchi mit Soße", 650, 18], tortellini: ["Tortellini in Sahne", 750, 35],
+    tiramisu: ["Tiramisu", 400, 25], bruschetta: ["Bruschetta (3)", 300, 12], antipasti: ["Antipasti-Teller", 400, 28],
+    panino: ["Panino", 550, 22], minestrone: ["Minestrone", 250, 8], pizzaprosciutto: ["Pizza Prosciutto (ganz)", 900, 33],
+    tiefkuehlpizza: ["Tiefkühlpizza (ganz)", 850, 30],
+  },
+  "Asiatisch": {
+    sushi8: ["Sushi (8 Stück)", 400, 8], sushi16: ["Sushi (16 Stück)", 800, 15], gebnudeln: ["Gebratene Nudeln", 800, 28],
+    gebreis: ["Gebratener Reis", 750, 25], ente_knusprig: ["Knusprige Ente mit Reis", 950, 45], suesssauer: ["Hähnchen süß-sauer mit Reis", 850, 28],
+    fruehlingsrollen: ["Frühlingsrollen (2)", 300, 16], ramen: ["Ramen", 600, 22], padthai: ["Pad Thai", 750, 28],
+    thaicurry: ["Thai-Curry mit Reis", 800, 40], teigtaschen: ["Teigtaschen / Dumplings (6)", 350, 12], misosuppe: ["Misosuppe", 80, 3],
+    pho: ["Pho", 500, 12], bowlasia: ["Poke Bowl", 600, 20], currywurstjap: ["Katsu-Curry mit Reis", 900, 35],
+  },
+  "Orient & Mexiko": {
+    doenerteller: ["Dönerteller mit Pommes", 1000, 55], lahmacun: ["Lahmacun", 350, 12], pide: ["Pide", 700, 30],
+    hummus: ["Hummus mit Fladenbrot", 450, 22], burrito: ["Burrito", 800, 30], tacos: ["Tacos (3)", 600, 28],
+    quesadilla: ["Quesadilla", 650, 35], shakshuka: ["Shakshuka mit Brot", 500, 25], kebabspiess: ["Kebab-Spieß mit Reis", 700, 28],
+  },
+  "Fisch": {
+    backfisch: ["Backfisch mit Kartoffelsalat", 800, 40], lachs: ["Lachs mit Gemüse & Kartoffeln", 600, 28], matjes: ["Matjes mit Pellkartoffeln", 550, 25],
+    krabbenbroetchen: ["Krabbenbrötchen", 300, 10], thunfischsalat: ["Thunfischsalat", 350, 22], garnelen: ["Garnelen in Knoblauchöl", 400, 28],
+    bismarck: ["Bismarckhering-Brötchen", 350, 15], fischsuppe: ["Fischsuppe", 350, 14],
+  },
+  "Süßes & Dessert": {
+    waffel: ["Waffel mit Puderzucker", 300, 12], crepe: ["Crêpe mit Nutella", 500, 22], donut: ["Donut", 300, 16], apfelstrudel: ["Apfelstrudel", 350, 14],
+    kaiserschmarrn: ["Kaiserschmarrn", 750, 28], pudding: ["Pudding", 200, 6], mousse: ["Mousse au Chocolat", 350, 24],
+    gummi: ["Gummibärchen (Handvoll)", 150, 0], kekse: ["Kekse (4)", 200, 9], brownie: ["Brownie", 400, 22], kaesekuchen: ["Käsekuchen (Stück)", 380, 18],
+    berliner: ["Berliner / Krapfen", 300, 12], milchreis: ["Milchreis mit Zimt", 400, 10], riegel: ["Müsliriegel", 150, 5],
+  },
   "Snacks": {
     chips: ["Chips (½ Tüte)", 530, 34], erdnuesse: ["Erdnüsse (Handvoll)", 300, 25], salzstangen: ["Salzstangen (Handvoll)", 120, 1],
     kaese: ["Käsewürfel", 200, 16], schoki: ["Schokolade (½ Tafel)", 270, 15], obst: ["Obst", 80, 0], kuchen: ["Stück Kuchen", 350, 15],
+    popcorn: ["Popcorn (Schüssel)", 400, 25], studentenfutter: ["Studentenfutter (Handvoll)", 280, 16], salami: ["Salami (6 Scheiben)", 150, 12],
+    cracker: ["Cracker (Handvoll)", 150, 5], kaesestange: ["Käsestange", 250, 15], fleischwurst: ["Fleischwurst / Jagdwurst", 250, 22],
+    oliven: ["Oliven (Handvoll)", 100, 10], proteinriegel: ["Proteinriegel", 200, 8],
   },
 };
 const SPEISE = {}; for (const gr of Object.values(SPEISEN)) Object.assign(SPEISE, gr);
-// Baukasten: Essen aus vier Teilen zusammensetzen. Alles grobe Schätzwerte (kcal bzw. g Fett für eine normale Portion).
-const BAUKASTEN = {
-  basis: { titel: "1 · Sattmacher", wahl: {
-    brot:    ["Brot / Brötchen", 250, 4],  nudeln: ["Nudeln / Reis", 450, 5], kartoffel: ["Kartoffeln / Pommes", 350, 4],
-    teig:    ["Teig / Fladen / Pizza", 400, 10], salat: ["Nur Salat / Suppe", 120, 3] } },
-  dazu: { titel: "2 · Dazu", wahl: {
-    nichts: ["Nichts weiter", 0, 0], gemuese: ["Gemüse / vegetarisch", 100, 3], kaese: ["Käse / Ei", 220, 16],
-    fleisch: ["Fleisch / Wurst", 280, 20], fisch: ["Fisch", 200, 9] } },
-  fett: { titel: "3 · Zubereitung", wahl: {
-    wenig: ["leicht", 0, 2], normal: ["normal", 100, 12], viel: ["fettig (Sahne, frittiert, überbacken)", 260, 30] } },
-  menge: { titel: "4 · Portion", wahl: {
-    snack: ["Snack", 0.4], klein: ["klein", 0.7], normal: ["normal", 1], gross: ["groß", 1.4], riesig: ["sehr groß", 1.8] } },
-};
-function baukastenSpeise(b) { // {basis, dazu, fett, menge} -> [Name, kcal, Fett g] oder null
-  if (!b.basis || !b.dazu || !b.fett || !b.menge) return null;
-  const B = BAUKASTEN, f = B.menge.wahl[b.menge][1];
-  const kcal = Math.round((B.basis.wahl[b.basis][1] + B.dazu.wahl[b.dazu][1] + B.fett.wahl[b.fett][1]) * f / 10) * 10;
-  const fett = Math.round((B.basis.wahl[b.basis][2] + B.dazu.wahl[b.dazu][2] + B.fett.wahl[b.fett][2]) * f);
-  const kurz = x => x.split(" / ")[0].split(" (")[0];
-  const zus = [b.fett === "normal" ? "" : kurz(B.fett.wahl[b.fett][0]), b.menge === "normal" ? "" : B.menge.wahl[b.menge][0]].filter(Boolean).join(", ");
-  const name = kurz(B.basis.wahl[b.basis][0]) + (b.dazu === "nichts" ? "" : " mit " + kurz(B.dazu.wahl[b.dazu][0])) + (zus ? " (" + zus + ")" : "");
-  return [name, kcal, fett];
-}
 // Eintrag im Korb: entweder ein fertiges Gericht (id aus SPEISE) oder ein Baukasten-Teil mit eigenen Werten
 const speiseInfo = t => t.id.startsWith("bk:") ? [t.name, t.kcal, t.fett] : SPEISE[t.id];
 // Aus der Zusammenstellung: Magenfüllung f (0..1) und wie lange sie wirkt (Min.).
@@ -1483,12 +1507,8 @@ function zeichneEssen() {
   if (document.activeElement !== $("korb-zeit")) $("korb-zeit").value = korb.zeit;
   $("korb-titel").textContent = korb.index !== null ? "Essen ändern" : "Essen zusammenstellen";
   $("korb-ok").textContent = korb.index !== null ? "Speichern" : "Zum Abend hinzufügen";
-  zeichneBaukasten();
+  zeichneEssenMenue();
   // Auswahl
-  const anzahl = id => (korb.teile.find(t => t.id === id) || { n: 0 }).n;
-  $("essen-gruppen").innerHTML = Object.entries(SPEISEN).map(([gr, liste]) => `<h2>${gr}</h2><div class="speisen">${
-    Object.entries(liste).map(([id, [name]]) => `<button class="speise ${anzahl(id) ? "an" : ""}" data-speise="${id}">${name}${anzahl(id) ? `<span class="zahl">${anzahlText(anzahl(id))}</span>` : ""}</button>`).join("")}</div>`).join("");
-  $("essen-gruppen").querySelectorAll("[data-speise]").forEach(b => b.addEventListener("click", () => aendereKorb(b.dataset.speise, +1)));
   // Korb
   $("korb-liste").innerHTML = korb.teile.length ? korb.teile.map(t => `<div class="korb-zeile"><span>${anzahlText(t.n)}× ${speiseInfo(t)[0]} <small class="klein">${Math.round(speiseInfo(t)[1] * t.n)} kcal</small></span>
       <button data-korb="${t.id}" data-d="-0.5" aria-label="eine halbe weniger">−½</button><button data-korb="${t.id}" data-d="0.5" aria-label="eine halbe mehr">+½</button></div>`).join("")
@@ -1500,23 +1520,17 @@ function zeichneEssen() {
     : "Noch nichts ausgewählt.";
   $("korb-ok").disabled = !w.kcal;
 }
-let bauk = { basis: "", dazu: "", fett: "", menge: "" };
-function zeichneBaukasten() {
-  $("bk-felder").innerHTML = Object.entries(BAUKASTEN).map(([feld, def]) => `<h3>${def.titel}</h3><div class="speisen">${
-    Object.entries(def.wahl).map(([id, w]) => `<button class="speise ${bauk[feld] === id ? "an" : ""}" data-bk="${feld}" data-wert="${id}">${w[0]}</button>`).join("")}</div>`).join("");
-  $("bk-felder").querySelectorAll("[data-bk]").forEach(b => b.addEventListener("click", () => { bauk[b.dataset.bk] = bauk[b.dataset.bk] === b.dataset.wert ? "" : b.dataset.wert; zeichneBaukasten(); }));
-  const sp = baukastenSpeise(bauk);
-  $("bk-vorschau").innerHTML = sp ? `<b>${sp[0]}</b><br>≈ ${sp[1]} kcal, ${sp[2]} g Fett` : "Wähle in jeder Zeile eine Möglichkeit.";
-  $("bk-ok").disabled = !sp;
+let essenKat = "";
+function zeichneEssenMenue() {
+  const kats = Object.keys(SPEISEN); if (!SPEISEN[essenKat]) essenKat = kats[0];
+  const katSel = $("e-kat"), gSel = $("e-gericht");
+  if (katSel.options.length !== kats.length) katSel.innerHTML = kats.map(k => `<option>${k}</option>`).join("");
+  katSel.value = essenKat;
+  gSel.innerHTML = `<option value="">Gericht wählen … (${Object.keys(SPEISEN[essenKat]).length})</option>` +
+    Object.entries(SPEISEN[essenKat]).map(([id, [name, kcal]]) => `<option value="${id}">${name} · ${kcal} kcal</option>`).join("");
 }
-$("bk-ok").addEventListener("click", () => {
-  const sp = baukastenSpeise(bauk); if (!sp) return;
-  const id = "bk:" + [bauk.basis, bauk.dazu, bauk.fett, bauk.menge].join("-");
-  const t = korb.teile.find(x => x.id === id);
-  if (t) t.n += 1; else korb.teile.push({ id, n: 1, name: sp[0], kcal: sp[1], fett: sp[2] });
-  bauk = { basis: "", dazu: "", fett: "", menge: "" };
-  zeichneEssen();
-});
+$("e-kat").addEventListener("change", () => { essenKat = $("e-kat").value; zeichneEssenMenue(); });
+$("e-gericht").addEventListener("change", () => { const id = $("e-gericht").value; if (id) { aendereKorb(id, +1); $("e-gericht").value = ""; } });
 function aendereKorb(id, d) {
   const t = korb.teile.find(x => x.id === id);
   if (t) { t.n += d; if (t.n <= 0) korb.teile = korb.teile.filter(x => x !== t); }
