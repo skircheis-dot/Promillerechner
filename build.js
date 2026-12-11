@@ -6,9 +6,10 @@ const engine = fs.readFileSync("src/engine.js", "utf8");
 let html = ui.replace("/*ENGINE*/", engine);
 const kopf = `<link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="theme-color" content="#16181d">
+<meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
 <meta name="apple-mobile-web-app-title" content="Promille">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 `;
 const sw = `<script>
 // Offline-Speicher nur auf echten Webadressen (GitHub Pages), nicht lokal als Datei
