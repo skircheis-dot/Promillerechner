@@ -272,6 +272,8 @@
     .korb-zeile span { flex:1; } .korb-zeile button { width:38px; height:38px; border:none; border-radius:10px; background:var(--feld); color:inherit; font-size:18px; }
     #korb-wirkung { margin-top:10px; padding:12px; border-radius:12px; background:#262a31; font-size:15px; line-height:1.45; }
     #essen-gruppen h2 { margin-top:14px; }
+    #baukasten h3 { font-size:13px; color:var(--grau); font-weight:600; margin:12px 0 6px; }
+    #bk-felder .speisen { margin-bottom:2px; }
   </style>
   <div id="ansicht-essen" class="versteckt">
     <section class="karte">
@@ -281,7 +283,16 @@
       <div id="korb-wirkung"></div>
       <div class="knopfreihe" style="margin-top:12px"><button class="abbr" id="korb-leeren">Leeren</button><button class="ok" id="korb-ok">Zum Abend hinzufügen</button></div>
     </section>
-    <section class="karte" id="essen-gruppen"></section>
+    <section class="karte" id="baukasten">
+      <h2>Baukasten</h2>
+      <div id="bk-felder"></div>
+      <div id="bk-vorschau" class="klein" style="margin:10px 0 8px"></div>
+      <button class="ok" id="bk-ok" style="width:100%">In den Korb</button>
+    </section>
+    <details class="karte" id="essen-gruppen-box">
+      <summary class="kopf"><span>Fertige Gerichte</span><span class="klein">Döner, Pizza, Gans …</span></summary>
+      <div id="essen-gruppen"></div>
+    </details>
     <p class="klein" style="margin:0 4px 14px">Kalorien und Fett sind grobe Durchschnittswerte. Daraus schätzt die App, wie voll der Magen wird (~800 kcal = voll) und wie lange er braucht, um sich zu leeren (~2,8 kcal pro Minute, viel Fett etwas länger). Die Wirkung ist an Studien angepasst: Schon eine kleine Mahlzeit bremst die Aufnahme spürbar, eine große senkt den Spitzenwert deutlich. Für „sicher ab“ rechnet die App bewusst mit nur halber Wirkung, weil Menschen hier stark streuen.</p>
   </div>
 
@@ -658,6 +669,31 @@ const SPEISEN = {
   },
 };
 const SPEISE = {}; for (const gr of Object.values(SPEISEN)) Object.assign(SPEISE, gr);
+// Baukasten: Essen aus vier Teilen zusammensetzen. Alles grobe Schätzwerte (kcal bzw. g Fett für eine normale Portion).
+const BAUKASTEN = {
+  basis: { titel: "1 · Sattmacher", wahl: {
+    brot:    ["Brot / Brötchen", 250, 4],  nudeln: ["Nudeln / Reis", 450, 5], kartoffel: ["Kartoffeln / Pommes", 350, 4],
+    teig:    ["Teig / Fladen / Pizza", 400, 10], salat: ["Nur Salat / Suppe", 120, 3] } },
+  dazu: { titel: "2 · Dazu", wahl: {
+    nichts: ["Nichts weiter", 0, 0], gemuese: ["Gemüse / vegetarisch", 100, 3], kaese: ["Käse / Ei", 220, 16],
+    fleisch: ["Fleisch / Wurst", 280, 20], fisch: ["Fisch", 200, 9] } },
+  fett: { titel: "3 · Zubereitung", wahl: {
+    wenig: ["leicht", 0, 2], normal: ["normal", 100, 12], viel: ["fettig (Sahne, frittiert, überbacken)", 260, 30] } },
+  menge: { titel: "4 · Portion", wahl: {
+    snack: ["Snack", 0.4], klein: ["klein", 0.7], normal: ["normal", 1], gross: ["groß", 1.4], riesig: ["sehr groß", 1.8] } },
+};
+function baukastenSpeise(b) { // {basis, dazu, fett, menge} -> [Name, kcal, Fett g] oder null
+  if (!b.basis || !b.dazu || !b.fett || !b.menge) return null;
+  const B = BAUKASTEN, f = B.menge.wahl[b.menge][1];
+  const kcal = Math.round((B.basis.wahl[b.basis][1] + B.dazu.wahl[b.dazu][1] + B.fett.wahl[b.fett][1]) * f / 10) * 10;
+  const fett = Math.round((B.basis.wahl[b.basis][2] + B.dazu.wahl[b.dazu][2] + B.fett.wahl[b.fett][2]) * f);
+  const kurz = x => x.split(" / ")[0].split(" (")[0];
+  const zus = [b.fett === "normal" ? "" : kurz(B.fett.wahl[b.fett][0]), b.menge === "normal" ? "" : B.menge.wahl[b.menge][0]].filter(Boolean).join(", ");
+  const name = kurz(B.basis.wahl[b.basis][0]) + (b.dazu === "nichts" ? "" : " mit " + kurz(B.dazu.wahl[b.dazu][0])) + (zus ? " (" + zus + ")" : "");
+  return [name, kcal, fett];
+}
+// Eintrag im Korb: entweder ein fertiges Gericht (id aus SPEISE) oder ein Baukasten-Teil mit eigenen Werten
+const speiseInfo = t => t.id.startsWith("bk:") ? [t.name, t.kcal, t.fett] : SPEISE[t.id];
 // Aus der Zusammenstellung: Magenfüllung f (0..1) und wie lange sie wirkt (Min.).
 // Annahmen: ~800 kcal füllen den Magen, er leert ~2,8 kcal pro Minute, viel Fett bremst etwas länger.
 // kcal + Fettanteil (Anteil der Kalorien aus Fett) -> Magenfüllung f und Wirkdauer in Minuten
@@ -667,7 +703,7 @@ function essenFormel(kcal, fettAnteil = 0.33) {
 }
 function essenWirkung(teile) {
   let kcal = 0, fett = 0;
-  (teile || []).forEach(t => { const s = SPEISE[t.id]; if (s) { kcal += s[1] * t.n; fett += s[2] * t.n; } });
+  (teile || []).forEach(t => { const s = speiseInfo(t); if (s) { kcal += s[1] * t.n; fett += s[2] * t.n; } });
   if (!kcal) return { kcal: 0, fett: 0, f: 0, dauer: 0 };
   const fettAnteil = fett * 9 / kcal;
   return Object.assign({ kcal, fett, fettAnteil }, essenFormel(kcal, fettAnteil));
@@ -675,7 +711,7 @@ function essenWirkung(teile) {
 // 0.5 -> "½", 1.5 -> "1½", 2 -> "2"
 const anzahlText = n => (Math.floor(n) || "") + (n % 1 ? "½" : "");
 const essenName = e => e.teile
-  ? e.teile.map(t => (t.n !== 1 ? anzahlText(t.n) + "× " : "") + (SPEISE[t.id] || ["?"])[0]).join(", ")
+  ? e.teile.map(t => (t.n !== 1 ? anzahlText(t.n) + "× " : "") + (speiseInfo(t) || ["?"])[0]).join(", ")
   : MAHLZEITEN[e.typ].name;
 const GEWOHNHEIT_TEXT = {
   selten:       "Weniger als 1 Trinktag pro Woche (z. B. Bier auf Geburtstagen).",
@@ -1447,15 +1483,16 @@ function zeichneEssen() {
   if (document.activeElement !== $("korb-zeit")) $("korb-zeit").value = korb.zeit;
   $("korb-titel").textContent = korb.index !== null ? "Essen ändern" : "Essen zusammenstellen";
   $("korb-ok").textContent = korb.index !== null ? "Speichern" : "Zum Abend hinzufügen";
+  zeichneBaukasten();
   // Auswahl
   const anzahl = id => (korb.teile.find(t => t.id === id) || { n: 0 }).n;
   $("essen-gruppen").innerHTML = Object.entries(SPEISEN).map(([gr, liste]) => `<h2>${gr}</h2><div class="speisen">${
     Object.entries(liste).map(([id, [name]]) => `<button class="speise ${anzahl(id) ? "an" : ""}" data-speise="${id}">${name}${anzahl(id) ? `<span class="zahl">${anzahlText(anzahl(id))}</span>` : ""}</button>`).join("")}</div>`).join("");
   $("essen-gruppen").querySelectorAll("[data-speise]").forEach(b => b.addEventListener("click", () => aendereKorb(b.dataset.speise, +1)));
   // Korb
-  $("korb-liste").innerHTML = korb.teile.length ? korb.teile.map(t => `<div class="korb-zeile"><span>${anzahlText(t.n)}× ${SPEISE[t.id][0]} <small class="klein">${Math.round(SPEISE[t.id][1] * t.n)} kcal</small></span>
+  $("korb-liste").innerHTML = korb.teile.length ? korb.teile.map(t => `<div class="korb-zeile"><span>${anzahlText(t.n)}× ${speiseInfo(t)[0]} <small class="klein">${Math.round(speiseInfo(t)[1] * t.n)} kcal</small></span>
       <button data-korb="${t.id}" data-d="-0.5" aria-label="eine halbe weniger">−½</button><button data-korb="${t.id}" data-d="0.5" aria-label="eine halbe mehr">+½</button></div>`).join("")
-    : '<div class="leer-hinweis">Tipp unten auf das, was du isst.<br>Mehrfach tippen = mehr davon, halbe Portionen mit −½ / +½.</div>';
+    : '<div class="leer-hinweis">Stell dir unten im Baukasten dein Essen zusammen oder nimm ein fertiges Gericht.<br>Mehrfach = mehr davon, halbe Portionen mit −½ / +½.</div>';
   $("korb-liste").querySelectorAll("[data-korb]").forEach(b => b.addEventListener("click", () => aendereKorb(b.dataset.korb, Number(b.dataset.d))));
   const w = essenWirkung(korb.teile);
   $("korb-wirkung").innerHTML = w.kcal
@@ -1463,6 +1500,23 @@ function zeichneEssen() {
     : "Noch nichts ausgewählt.";
   $("korb-ok").disabled = !w.kcal;
 }
+let bauk = { basis: "", dazu: "", fett: "", menge: "" };
+function zeichneBaukasten() {
+  $("bk-felder").innerHTML = Object.entries(BAUKASTEN).map(([feld, def]) => `<h3>${def.titel}</h3><div class="speisen">${
+    Object.entries(def.wahl).map(([id, w]) => `<button class="speise ${bauk[feld] === id ? "an" : ""}" data-bk="${feld}" data-wert="${id}">${w[0]}</button>`).join("")}</div>`).join("");
+  $("bk-felder").querySelectorAll("[data-bk]").forEach(b => b.addEventListener("click", () => { bauk[b.dataset.bk] = bauk[b.dataset.bk] === b.dataset.wert ? "" : b.dataset.wert; zeichneBaukasten(); }));
+  const sp = baukastenSpeise(bauk);
+  $("bk-vorschau").innerHTML = sp ? `<b>${sp[0]}</b><br>≈ ${sp[1]} kcal, ${sp[2]} g Fett` : "Wähle in jeder Zeile eine Möglichkeit.";
+  $("bk-ok").disabled = !sp;
+}
+$("bk-ok").addEventListener("click", () => {
+  const sp = baukastenSpeise(bauk); if (!sp) return;
+  const id = "bk:" + [bauk.basis, bauk.dazu, bauk.fett, bauk.menge].join("-");
+  const t = korb.teile.find(x => x.id === id);
+  if (t) t.n += 1; else korb.teile.push({ id, n: 1, name: sp[0], kcal: sp[1], fett: sp[2] });
+  bauk = { basis: "", dazu: "", fett: "", menge: "" };
+  zeichneEssen();
+});
 function aendereKorb(id, d) {
   const t = korb.teile.find(x => x.id === id);
   if (t) { t.n += d; if (t.n <= 0) korb.teile = korb.teile.filter(x => x !== t); }
