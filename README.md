@@ -10,6 +10,7 @@ Ein Promillerechner als einzelne Webseite (HTML, CSS, JavaScript), gedacht fürs
 - Große Getränkekarte (Bier, Wein, Sekt, Schnaps, Longdrinks, Cocktails), Glasgröße änderbar, eigene Mischungen mit mehreren Spirituosen
 - **Essen**-Reiter: Mahlzeit aus Gerichten zusammenstellen (Döner, Grillwurst, Käsespätzle …), auch halbe Portionen. Kalorien und Fett bestimmen, wie stark das Essen die Aufnahme bremst
 - Ergebnis mit Spanne (günstig / wahrscheinlich / sicher ab) und Kurve
+- **Mehrere Personen** auf einem Gerät: jede mit eigenem Profil, Tagebuch und Mischungen (alles lokal im Browser)
 - **Tagebuch** für abgeschlossene Abende, mit Sicherung als Datei
 - **Testlabor**: Vergleich mit promillerechner.de und mit über 20 Studienfällen (Männer, Frauen, Alter, Essen). Quellen: [docs/QUELLEN.md](docs/QUELLEN.md)
 

@@ -63,6 +63,18 @@
   </style>
   <details class="karte" id="profil-karte">
     <summary class="kopf"><span>Profil</span><span id="profil-kurz"></span></summary>
+    <label for="p-person">Person</label>
+    <div style="display:flex;gap:8px">
+      <select id="p-person" style="flex:1"></select>
+      <button class="wahl" id="p-neu" style="flex:none;padding:12px 14px">+ Neu</button>
+      <button class="wahl" id="p-umbenennen" style="flex:none;padding:12px 14px">✎</button>
+      <button class="wahl" id="p-loeschen" style="flex:none;padding:12px 14px">🗑</button>
+    </div>
+    <div id="p-name-zeile" class="versteckt" style="display:flex;gap:8px;margin-top:8px">
+      <input id="p-name" type="text" maxlength="24" placeholder="Name" style="flex:1">
+      <button class="wahl" id="p-name-ok" style="flex:none;padding:12px 16px">OK</button>
+    </div>
+    <p class="klein" id="p-person-info">Jede Person hat eigenes Profil, Tagebuch, Mischungen und laufenden Abend. Alles bleibt auf diesem Gerät.</p>
     <div class="zwei">
       <div><label for="p-groesse">Größe (cm)</label><input id="p-groesse" type="number" inputmode="numeric" data-rad="groesse"></div>
       <div><label for="p-gewicht">Gewicht (kg)</label><input id="p-gewicht" type="number" inputmode="decimal" step="0.1" data-rad="gewicht"></div>
@@ -523,6 +535,8 @@ function migriere(z) {
   ((z.detail || {}).eintraege || []).forEach(e => { if (e.art === "g") um(e); });
   if (z.detail && z.detail.magen === "leer") z.detail.magen = "auto"; // rechnet identisch, zeigt aber das Essen an
   ((z.schnell || {}).zeilen || []).forEach(um);
+  if (!z.person) z.person = { id: "p1", name: "Ich" };
+  if (!z.personen) z.personen = {};
   // Adaptive Trinkgewohnheit: Startpunkt der Rechnung merken (erste Nutzung dieser Funktion)
   if (z.profil) {
     if (z.profil.gewohnheitAuto === undefined) z.profil.gewohnheitAuto = true;
@@ -763,6 +777,8 @@ const STANDARD = {
   mixe: [], // gemerkte Mischgetränke, neueste zuerst
   tagebuch: [], // abgeschlossene Abende, neueste zuerst
   letzteSicherung: 0,
+  person: { id: "p1", name: "Ich" }, // aktive Person; die anderen liegen in "personen"
+  personen: {},
 };
 let zustand = JSON.parse(JSON.stringify(STANDARD));
 
@@ -868,6 +884,63 @@ fuelleSelect($("g-tempo"), Object.entries(TEMPO).map(([k, v]) => [k, v.name]));
 fuelleSelect($("e-typ"), Object.entries(MAHLZEITEN).map(([k, v]) => [k, v.name]));
 $("e-typ").value = "mahlzeit";
 $("g-art").innerHTML = getraenkOptionen();
+
+// ---------- Mehrere Personen auf einem Gerät ----------
+const PERSON_FELDER = ["profil", "tagebuch", "mixe", "schnell", "detail", "fahrt"];
+function personSpeichern() { // aktuelle Person in ihren Merkplatz legen
+  const k = {}; PERSON_FELDER.forEach(f => k[f] = JSON.parse(JSON.stringify(zustand[f])));
+  zustand.personen[zustand.person.id] = { name: zustand.person.name, daten: k };
+}
+function personLaden(id) {
+  const e = zustand.personen[id]; if (!e) return;
+  PERSON_FELDER.forEach(f => { zustand[f] = JSON.parse(JSON.stringify(e.daten[f])); });
+  zustand.person = { id, name: e.name };
+  migriere(zustand);
+}
+function personWechseln(id) {
+  if (id === zustand.person.id) return;
+  personSpeichern(); personLaden(id); persLoeschen = false; alleEingabenFuellen(); geaendert();
+}
+function personNeu(name) {
+  personSpeichern();
+  const neu = JSON.parse(JSON.stringify(STANDARD));
+  neu.profil.gewohnheitAb = Math.floor(Date.now() / 60000);
+  const id = "p" + Date.now().toString(36), k = {}; PERSON_FELDER.forEach(f => k[f] = neu[f]);
+  zustand.personen[id] = { name, daten: k };
+  personLaden(id); alleEingabenFuellen(); geaendert();
+  $("profil-karte").open = true;
+}
+let persModus = null, persLoeschen = false;
+function personNameFrage(modus) {
+  persModus = modus; $("p-name-zeile").classList.remove("versteckt");
+  $("p-name").value = modus === "umbenennen" ? zustand.person.name : ""; $("p-name").focus();
+}
+$("p-neu").addEventListener("click", () => personNameFrage("neu"));
+$("p-umbenennen").addEventListener("click", () => personNameFrage("umbenennen"));
+$("p-name-ok").addEventListener("click", () => {
+  const n = $("p-name").value.trim().slice(0, 24); if (!n) return;
+  $("p-name-zeile").classList.add("versteckt");
+  if (persModus === "neu") personNeu(n); else { zustand.person.name = n; geaendert(); }
+  persModus = null;
+});
+$("p-person").addEventListener("change", () => personWechseln($("p-person").value));
+$("p-loeschen").addEventListener("click", () => {
+  const ids = Object.keys(zustand.personen).filter(i => i !== zustand.person.id);
+  if (!ids.length) return; // die letzte Person bleibt
+  if (!persLoeschen) { persLoeschen = true; zeichnePersonen(); setTimeout(() => { persLoeschen = false; zeichnePersonen(); }, 3000); return; }
+  delete zustand.personen[zustand.person.id];
+  persLoeschen = false; personLaden(ids[0]); alleEingabenFuellen(); geaendert();
+});
+function zeichnePersonen() {
+  const liste = [{ id: zustand.person.id, name: zustand.person.name }]
+    .concat(Object.keys(zustand.personen).filter(i => i !== zustand.person.id).map(i => ({ id: i, name: zustand.personen[i].name })));
+  liste.sort((a, b) => a.name.localeCompare(b.name, "de"));
+  const sel = $("p-person"); const html = liste.map(x => `<option value="${x.id}">${x.name.replace(/[<&]/g, "")}</option>`).join("");
+  if (sel.innerHTML !== html) sel.innerHTML = html;
+  sel.value = zustand.person.id;
+  $("p-loeschen").textContent = persLoeschen ? "Wirklich?" : "🗑";
+  $("p-loeschen").disabled = liste.length < 2;
+}
 
 // ---------- Eingabefelder aus dem Zustand befüllen ----------
 function alleEingabenFuellen() {
@@ -1419,7 +1492,8 @@ function zeichne() {
   $("aus-detail").classList.toggle("versteckt", istDetail || !hatDetail);
   $("aus-schnell").classList.toggle("versteckt", !istDetail || !hatSchnell);
   const p = zustand.profil;
-  $("profil-kurz").textContent = `${p.groesse} cm · ${komma(Number(p.gewicht), p.gewicht % 1 ? 1 : 0)} kg · ${p.alter} J.`;
+  zeichnePersonen();
+  $("profil-kurz").textContent = (Object.keys(zustand.personen).length ? zustand.person.name + " · " : "") + `${p.groesse} cm · ${komma(Number(p.gewicht), p.gewicht % 1 ? 1 : 0)} kg · ${p.alter} J.`;
   document.querySelectorAll("[data-geschlecht]").forEach(k => k.classList.toggle("aktiv", k.dataset.geschlecht === p.geschlecht));
   const gb = gewohnheitBeta(zustand);
   $("gewohnheit-info").textContent = GEWOHNHEIT_TEXT[p.gewohnheit] + (gb.rate === null
