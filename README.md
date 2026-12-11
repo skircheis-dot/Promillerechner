@@ -19,7 +19,7 @@ Ein Promillerechner als einzelne Webseite (HTML, CSS, JavaScript), gedacht fürs
 - Promille = 0,8 · Alkohol (g) / (1,055 · Körperwasser)
 - Simulation Minute für Minute: Magen → Blut, je nach Mageninhalt schneller oder langsamer, Abbau nach Michaelis-Menten
 - Starke Getränke (ab 15 %) bekommen eine kurze Anflutungsspitze
-- Abbaurate nach Trinkgewohnheit (0,13–0,16 ‰/h), „sicher ab“ rechnet bewusst vorsichtig
+- Abbaurate nach Trinkgewohnheit (0,13–0,16 ‰/h). Die Gewohnheit passt sich automatisch an: gleitende Wochenmenge aus dem Tagebuch (Zeitkonstante 5 Wochen, eine Annahme), nach unten begrenzt auf „selten“. „Sicher ab“ rechnet bewusst vorsichtig
 
 ## Benutzen
 

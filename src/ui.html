@@ -74,6 +74,7 @@
       <option value="selten">selten</option><option value="gelegentlich">gelegentlich</option>
       <option value="regelmaessig">regelmäßig</option><option value="viel">viel</option>
     </select>
+    <label class="zeile-check" style="display:flex;align-items:center;gap:10px"><input type="checkbox" id="p-auto" style="width:22px;height:22px;-webkit-appearance:checkbox;appearance:auto;padding:0"> automatisch anpassen (aus dem Tagebuch)</label>
     <p class="klein" id="gewohnheit-info"></p>
   </details>
 
@@ -377,7 +378,42 @@ function migriere(z) {
   ((z.detail || {}).eintraege || []).forEach(e => { if (e.art === "g") um(e); });
   if (z.detail && z.detail.magen === "leer") z.detail.magen = "auto"; // rechnet identisch, zeigt aber das Essen an
   ((z.schnell || {}).zeilen || []).forEach(um);
+  // Adaptive Trinkgewohnheit: Startpunkt der Rechnung merken (erste Nutzung dieser Funktion)
+  if (z.profil) {
+    if (z.profil.gewohnheitAuto === undefined) z.profil.gewohnheitAuto = true;
+    if (!z.profil.gewohnheitAb) z.profil.gewohnheitAb = Math.floor(Date.now() / 60000);
+  }
   return z;
+}
+
+// ---------- Adaptive Trinkgewohnheit ----------
+// Idee: Die Abbaurate hängt davon ab, wie viel du zuletzt getrunken hast. Wer lange nichts trinkt, verliert die
+// Gewöhnung nach und nach, wer wieder anfängt, baut sie wieder auf. Wir rechnen einen gleitenden Mittelwert der
+// Wochenmenge in Gramm Alkohol: Startwert = die gewählte Gewohnheit (ab dem Tag, an dem sie gesetzt wurde),
+// dazu jeder Tagebuch-Abend, jeweils mit der Zeit abklingend (Halbwertszeit ca. 3,5 Wochen).
+// ACHTUNG: Zeitkonstante und Stufen sind eine Annahme, keine Studienzahl. Nach unten ist bei „selten“ (0,13) Schluss,
+// damit „sicher ab“ nie optimistischer wird als bei einer Person, die kaum trinkt.
+const GEWOHNHEIT_START_G = { selten: 30, gelegentlich: 70, regelmaessig: 200, viel: 400 }; // g Alkohol pro Woche
+const GEWOHNHEIT_TAU_WOCHEN = 5;
+const GEWOHNHEIT_PUNKTE = [[0, 0.13], [30, 0.13], [80, 0.14], [200, 0.147], [400, 0.16]]; // g/Woche -> ‰/h
+function gewohnheitRate(z, jetztMin) {
+  const p = z.profil, tau = GEWOHNHEIT_TAU_WOCHEN * 7 * 1440; // Minuten
+  const ab = p.gewohnheitAb || jetztMin;
+  let r = GEWOHNHEIT_START_G[p.gewohnheit] * Math.exp(-Math.max(0, jetztMin - ab) / tau);
+  (z.tagebuch || []).forEach(a => {
+    if (a.beginn < ab || a.beginn > jetztMin) return;
+    r += (a.gramm || 0) / (GEWOHNHEIT_TAU_WOCHEN) * Math.exp(-(jetztMin - a.beginn) / tau);
+  });
+  return r;
+}
+function gewohnheitBeta(z, jetztMin) {
+  jetztMin = jetztMin === undefined ? Math.floor(Date.now() / 60000) : jetztMin;
+  if (z.profil.gewohnheitAuto === false) return { beta: GEWOHNHEIT[z.profil.gewohnheit], rate: null };
+  const r = gewohnheitRate(z, jetztMin), P = GEWOHNHEIT_PUNKTE;
+  let b = P[P.length - 1][1];
+  if (r <= 0) b = P[0][1];
+  else for (let i = 1; i < P.length; i++) if (r <= P[i][0]) { b = P[i-1][1] + (P[i][1] - P[i-1][1]) * (r - P[i-1][0]) / (P[i][0] - P[i-1][0]); break; }
+  return { beta: b, rate: r };
 }
 // Baukasten für Mischgetränke
 const SPIRITUOSEN = {
@@ -689,7 +725,7 @@ $("g-art").innerHTML = getraenkOptionen();
 // ---------- Eingabefelder aus dem Zustand befüllen ----------
 function alleEingabenFuellen() {
   const p = zustand.profil;
-  $("p-groesse").value = p.groesse; $("p-gewicht").value = p.gewicht; $("p-alter").value = p.alter; $("p-kf").value = p.koerperfett || ""; $("p-gewohnheit").value = p.gewohnheit;
+  $("p-groesse").value = p.groesse; $("p-gewicht").value = p.gewicht; $("p-alter").value = p.alter; $("p-kf").value = p.koerperfett || ""; $("p-gewohnheit").value = p.gewohnheit; $("p-auto").checked = p.gewohnheitAuto !== false;
   $("s-start").value = zustand.schnell.start; $("s-ende").value = zustand.schnell.ende; $("s-magen").value = zustand.schnell.magen;
   $("d-magen").value = zustand.detail.magen;
   $("f-tag").value = zustand.fahrt.tag; $("f-zeit").value = zustand.fahrt.zeit; $("f-ziel").value = zustand.fahrt.ziel;
@@ -699,7 +735,8 @@ function alleEingabenFuellen() {
 [["p-groesse", "groesse"], ["p-gewicht", "gewicht"], ["p-alter", "alter"]].forEach(([id, feld]) =>
   $(id).addEventListener("change", () => { zustand.profil[feld] = Number($(id).value); geaendert(); }));
 $("p-kf").addEventListener("change", () => { const v = Number($("p-kf").value); zustand.profil.koerperfett = v || 0; geaendert(); });
-$("p-gewohnheit").addEventListener("change", () => { zustand.profil.gewohnheit = $("p-gewohnheit").value; geaendert(); });
+$("p-gewohnheit").addEventListener("change", () => { zustand.profil.gewohnheit = $("p-gewohnheit").value; zustand.profil.gewohnheitAb = Math.floor(Date.now() / 60000); geaendert(); });
+$("p-auto").addEventListener("change", () => { zustand.profil.gewohnheitAuto = $("p-auto").checked; zustand.profil.gewohnheitAb = Math.floor(Date.now() / 60000); geaendert(); });
 document.querySelectorAll("[data-geschlecht]").forEach(k => k.addEventListener("click", () => { zustand.profil.geschlecht = k.dataset.geschlecht; geaendert(); }));
 function profilFehler() {
   const p = zustand.profil;
@@ -1019,7 +1056,7 @@ function ablegen() {
   const e = sortiert(), g = e.filter(x => x.art === "g");
   if (!g.length) return;
   const plan = detailPlan();
-  const k = simuliere(zustand.profil, plan, GEWOHNHEIT[zustand.profil.gewohnheit]);
+  const k = simuliere(zustand.profil, plan, gewohnheitBeta(zustand).beta);
   const ende = Math.max(...g.map(x => x.ts + TEMPO[x.tempo].min));
   zustand.tagebuch = [{
     id: Date.now().toString(36), beginn: e[0].ts, ende, magen: zustand.detail.magen,
@@ -1136,7 +1173,7 @@ function zeichneErgebnis() {
   const fehler = profilFehler();
   const istDetail = zustand.modus === "detail";
   const plan = istDetail ? detailPlan() : schnellPlan();
-  const beta = GEWOHNHEIT[zustand.profil.gewohnheit];
+  const beta = gewohnheitBeta(zustand).beta;
   $("probe-knopf").classList.toggle("versteckt", !istDetail);
   if (fehler || !plan.getraenke.length) {
     $("erg-zahl").textContent = "–"; $("erg-zahl").style.color = "";
@@ -1237,7 +1274,10 @@ function zeichne() {
   const p = zustand.profil;
   $("profil-kurz").textContent = `${p.groesse} cm · ${komma(Number(p.gewicht), p.gewicht % 1 ? 1 : 0)} kg · ${p.alter} J.`;
   document.querySelectorAll("[data-geschlecht]").forEach(k => k.classList.toggle("aktiv", k.dataset.geschlecht === p.geschlecht));
-  $("gewohnheit-info").textContent = GEWOHNHEIT_TEXT[p.gewohnheit];
+  const gb = gewohnheitBeta(zustand);
+  $("gewohnheit-info").textContent = GEWOHNHEIT_TEXT[p.gewohnheit] + (gb.rate === null
+    ? " Feste Abbaurate " + komma(gb.beta, 3) + " ‰/h."
+    : ` Aktuell rechnet die App mit ${komma(gb.beta, 3)} ‰/h (gleitende Wochenmenge ≈ ${Math.round(gb.rate)} g Alkohol). Die Stufe oben ist der Startwert ab heute, danach zählt das Tagebuch: lange nichts getrunken senkt die Rate bis „selten“, regelmäßige Abende heben sie wieder. Zeitkonstante ist eine Annahme.`);
   const w = watson(p), k = koerperwasser(p), mitKf = p.koerperfett >= 3 && p.koerperfett <= 60;
   $("kf-info").textContent = mitKf
     ? `Körperwasser ${komma(k, 1)} l (aus Körperfett) statt ${komma(w, 1)} l (Schätzung aus Größe/Gewicht/Alter) → Promille ${k > w ? "ca. " + Math.round((1 - w / k) * 100) + " % niedriger" : "ca. " + Math.round((w / k - 1) * 100) + " % höher"}.`
