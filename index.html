@@ -6,15 +6,28 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="theme-color" content="#16181d">
+<meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
 <meta name="apple-mobile-web-app-title" content="Promille">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Promillerechner</title>
 <meta name="claude:search" content="Ein Promillerechner als Handy-Web-App mit Schnellmodus und Detailmodus. Im Detailmodus trägt man Getränke und Mahlzeiten live mit Uhrzeit ein, im Schnellmodus Trinkzeit und Anzahl. Ausgabe sind aktueller Wert, Höchstwert und Uhrzeiten für 0,5, 0,3 und 0,0 Promille als wahrscheinlicher Wert mit Bereich, dazu Fahrzeitpunkt-Check, Probegetränk und Kurve. Dunkles Design mit großen Knöpfen, ähnlich einem BAK- oder Alkoholrechner.">
 <style>
   /* Plan: dunkle Karten, Bier-Gold als Akzent, große Tippflächen fürs Handy */
-  :root { --hg:#16181d; --karte:#22252c; --feld:#2c3038; --rand:#3a3e47; --linie:#333740;
-          --text:#f2efe9; --grau:#9a9ca3; --akzent:#e0a83a; --rot:#e0604a; --gelb:#e8c547; --gruen:#5fbf7a; }
+  :root { color-scheme:dark light;
+          --hg:#16181d; --karte:#22252c; --feld:#2c3038; --rand:#3a3e47; --linie:#333740;
+          --text:#f2efe9; --grau:#9a9ca3; --akzent:#e0a83a; --rot:#e0604a; --gelb:#e8c547; --gruen:#5fbf7a;
+          --feld2:#262a31; --rand2:#3a3f48; --an-bg:#3a3520; --warn-bg:#3d3519; --warn-text:#f1dc8f;
+          --ok-bg:#1f3a29; --ok-text:#a9e6bb; --nein-bg:#4a2620; --nein-text:#ffb4a6; --eingabe:#1d2026;
+          --probe-bg:#2b2a22; --lila:#cdb6ff; --gestrichelt:#4a505a; --abdunkeln:rgba(8,9,12,.82); }
+  /* Hell-Modus: folgt der Einstellung des Handys (Einstellungen > Anzeige & Helligkeit) */
+  @media (prefers-color-scheme: light) {
+    :root { --hg:#f4f1ea; --karte:#ffffff; --feld:#efece5; --rand:#d3cfc4; --linie:#e6e2d8;
+            --text:#1c1d21; --grau:#666972; --akzent:#d38f12; --rot:#c8432c; --gelb:#9a7400; --gruen:#2f8f4e;
+            --feld2:#f2efe8; --rand2:#d3cfc4; --an-bg:#fbefcf; --warn-bg:#fbf0c9; --warn-text:#6e5200;
+            --ok-bg:#dff3e5; --ok-text:#1d6a3a; --nein-bg:#fbe1db; --nein-text:#9b2c1a; --eingabe:#f7f5ef;
+            --probe-bg:#fdf5df; --lila:#6b45c9; --gestrichelt:#bdb8ab; --abdunkeln:rgba(30,30,35,.45); }
+  }
   * { box-sizing:border-box; }
   body { margin:0; padding:16px 14px 48px; background:var(--hg); color:var(--text);
          font-family:-apple-system,system-ui,sans-serif; font-size:17px; -webkit-text-size-adjust:100%; }
@@ -115,7 +128,7 @@
     details.karte > summary { list-style:none; display:flex; justify-content:space-between; align-items:center; }
     details.karte > summary::-webkit-details-marker { display:none; }
     #profil-kurz { color:var(--text); font-size:15px; text-transform:none; letter-spacing:0; font-weight:400; }
-    .overlay { position:fixed; inset:0; z-index:50; background:rgba(8,9,12,.82); display:flex; align-items:flex-end; justify-content:center; padding:0; }
+    .overlay { position:fixed; inset:0; z-index:50; background:var(--abdunkeln); display:flex; align-items:flex-end; justify-content:center; padding:0; }
     .overlay .blatt { background:var(--karte); width:100%; max-width:520px; max-height:92vh; overflow-y:auto; border-radius:20px 20px 0 0; padding:20px 18px calc(24px + env(safe-area-inset-bottom)); }
     .overlay h2 { font-size:20px; text-transform:none; letter-spacing:0; color:var(--text); margin:0 0 6px; }
     .overlay h3 { font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--grau); margin:22px 0 4px; }
@@ -167,7 +180,7 @@
     .stern.an { color:var(--akzent); }
     .zeile-getraenk input[data-feld=anzahl] { text-align:center; padding:12px 4px; }
     .mixbox { display:grid; grid-template-columns:1fr 1fr; gap:4px 10px; } .mixbox label { margin:6px 0 4px; }
-    .zeile-getraenk .mixbox { grid-column:1 / 5; background:#262a31; border-radius:12px; padding:4px 10px 10px; }
+    .zeile-getraenk .mixbox { grid-column:1 / 5; background:var(--feld2); border-radius:12px; padding:4px 10px 10px; }
     .zeile-getraenk .gr { grid-column:1 / 5; display:flex; align-items:center; gap:10px; margin-top:-2px; }
     .zeile-getraenk .gr .kombi { width:130px; } .zeile-getraenk .gr input { padding:8px; }
     .zeile-getraenk .eigen { grid-column:1 / 5; display:grid; grid-template-columns:1fr 1fr; gap:8px; }
@@ -201,8 +214,8 @@
     .gross { grid-column:1 / 3; padding:18px; font-size:19px; font-weight:700; border:none; border-radius:14px; background:var(--akzent); color:#16181d; }
     .gross:disabled { opacity:.35; }
     .nochmal-wahl { display:flex; flex-wrap:wrap; gap:8px; margin:-4px 0 14px; align-items:center; }
-    .nochmal-wahl button { border:1px solid #3a3f48; background:#262a31; color:inherit; border-radius:999px; padding:8px 12px; font-size:14px; }
-    .mixbox .mix-plus { border:1px dashed #4a505a; background:transparent; color:var(--akzent); border-radius:10px; padding:8px; margin-top:8px; font-size:14px; }
+    .nochmal-wahl button { border:1px solid var(--rand2); background:var(--feld2); color:inherit; border-radius:999px; padding:8px 12px; font-size:14px; }
+    .mixbox .mix-plus { border:1px dashed var(--gestrichelt); background:transparent; color:var(--akzent); border-radius:10px; padding:8px; margin-top:8px; font-size:14px; }
     .mixbox .mini-weg { border:none; background:transparent; color:var(--grau); font-size:14px; padding:0 0 0 6px; }
     .mixbox .vergessen { border:none; background:transparent; color:var(--grau); font-size:13px; padding:6px 0; text-align:right; }
     .mittel { padding:14px; font-size:16px; border-radius:14px; border:1px solid var(--rand); background:var(--karte); }
@@ -216,7 +229,7 @@
     .eintrag .was { font-size:15px; line-height:1.25; cursor:pointer; }
     .eintrag .was small::after { content:" · ändern ›"; color:var(--akzent); }
     .eintrag .was small { color:var(--grau); display:block; font-size:12px; }
-    .eintrag.essen .was { color:#cdb6ff; }
+    .eintrag.essen .was { color:var(--lila); }
     .leer-hinweis { color:var(--grau); font-size:15px; text-align:center; padding:12px 0; }
     .fuss { display:flex; justify-content:space-between; align-items:center; margin-top:10px; gap:8px; }
     .fuss button { border:none; background:transparent; color:var(--grau); font-size:14px; padding:6px 0; }
@@ -270,12 +283,12 @@
   <!-- ===================== Essen ===================== -->
   <style>
     .speisen { display:flex; flex-wrap:wrap; gap:8px; margin-top:6px; }
-    .speise { position:relative; border:1px solid #3a3f48; background:#262a31; color:inherit; border-radius:999px; padding:9px 13px; font-size:14px; }
-    .speise.an { border-color:var(--akzent); background:#3a3520; }
+    .speise { position:relative; border:1px solid var(--rand2); background:var(--feld2); color:inherit; border-radius:999px; padding:9px 13px; font-size:14px; }
+    .speise.an { border-color:var(--akzent); background:var(--an-bg); }
     .speise .zahl { display:inline-block; min-width:20px; margin-left:6px; padding:0 5px; border-radius:999px; background:var(--akzent); color:#16181d; font-weight:700; font-size:12px; }
     .korb-zeile { display:flex; align-items:center; gap:8px; padding:6px 0; border-top:1px solid var(--linie); font-size:15px; }
     .korb-zeile span { flex:1; } .korb-zeile button { width:38px; height:38px; border:none; border-radius:10px; background:var(--feld); color:inherit; font-size:18px; }
-    #korb-wirkung { margin-top:10px; padding:12px; border-radius:12px; background:#262a31; font-size:15px; line-height:1.45; }
+    #korb-wirkung { margin-top:10px; padding:12px; border-radius:12px; background:var(--feld2); font-size:15px; line-height:1.45; }
     #essen-gruppen h2 { margin-top:14px; }
   </style>
   <div id="ansicht-essen" class="versteckt">
@@ -297,14 +310,14 @@
 
   <!-- ===================== Tagebuch ===================== -->
   <style>
-    #sicherung { padding:12px; border-radius:12px; background:#262a31; font-size:14px; line-height:1.4; margin-bottom:10px; }
-    #sicherung.warnung { background:#3d3519; color:#f1dc8f; }
+    #sicherung { padding:12px; border-radius:12px; background:var(--feld2); font-size:14px; line-height:1.4; margin-bottom:10px; }
+    #sicherung.warnung { background:var(--warn-bg); color:var(--warn-text); }
     .tb-abend { border-top:1px solid var(--linie); padding:10px 0; }
     .tb-kopf { display:flex; justify-content:space-between; gap:10px; cursor:pointer; }
     .tb-kopf b { font-variant-numeric:tabular-nums; white-space:nowrap; }
     .tb-detail { margin-top:8px; font-size:14px; }
     .tb-detail .zeile { display:flex; gap:10px; padding:3px 0; color:var(--grau); } .tb-detail .zeile span:first-child { width:46px; font-variant-numeric:tabular-nums; }
-    .tb-detail textarea, #import-text { width:100%; min-height:70px; margin-top:8px; padding:10px; border-radius:10px; border:1px solid var(--rand); background:#1d2026; color:inherit; font:inherit; font-size:15px; box-sizing:border-box; }
+    .tb-detail textarea, #import-text { width:100%; min-height:70px; margin-top:8px; padding:10px; border-radius:10px; border:1px solid var(--rand); background:var(--eingabe); color:inherit; font:inherit; font-size:15px; box-sizing:border-box; }
     .tb-knoepfe { display:flex; gap:8px; margin-top:8px; } .tb-knoepfe button, .sich-knoepfe button { flex:1; padding:11px; border-radius:12px; border:1px solid var(--rand); background:transparent; color:inherit; font-size:15px; }
     .tb-knoepfe button.sicher { color:var(--rot); border-color:var(--rot); }
     .sich-knoepfe { display:flex; gap:8px; margin-top:10px; } .sich-knoepfe button.haupt { background:var(--akzent); color:#16181d; border:none; font-weight:700; }
@@ -331,7 +344,7 @@
 
   <style>
     #fahrt-status { margin-top:12px; padding:12px; border-radius:12px; font-size:15px; line-height:1.4; }
-    .st-ok { background:#1f3a29; color:#a9e6bb; } .st-knapp { background:#3d3519; color:#f1dc8f; } .st-nein { background:#4a2620; color:#ffb4a6; }
+    .st-ok { background:var(--ok-bg); color:var(--ok-text); } .st-knapp { background:var(--warn-bg); color:var(--warn-text); } .st-nein { background:var(--nein-bg); color:var(--nein-text); }
   </style>
   <section class="karte rechner">
     <h2>Ich will fahren</h2>
@@ -353,7 +366,7 @@
     .erg-zeile .bereich { display:block; color:var(--grau); font-size:12px; font-weight:400; }
     .tag { color:var(--grau); font-size:12px; font-weight:400; }
     #probe-knopf { width:100%; margin-top:12px; padding:14px; border-radius:14px; border:1px solid var(--akzent); background:transparent; color:var(--akzent); font-size:16px; font-weight:600; }
-    #probe-box { margin-top:12px; padding:12px; border-radius:12px; background:#2b2a22; border:1px dashed var(--akzent); font-size:15px; line-height:1.45; }
+    #probe-box { margin-top:12px; padding:12px; border-radius:12px; background:var(--probe-bg); border:1px dashed var(--akzent); font-size:15px; line-height:1.45; }
   </style>
   <section class="karte rechner" id="ergebnis">
     <h2 id="erg-titel">Ergebnis</h2>
@@ -767,6 +780,25 @@ const SPEISEN = {
     curry: ["Currywurst", 450, 35], bratwurst: ["Bratwurst im Brötchen", 400, 25], bockwurst: ["Bockwurst", 250, 22],
     pommes: ["Pommes", 400, 20], burger: ["Burger", 550, 28], pizza: ["Pizza (ganz)", 900, 35], pizzastueck: ["Pizzastück", 300, 12],
     haehnchen: ["Halbes Hähnchen", 600, 38], leberkaese: ["Leberkäsbrötchen", 450, 28], fischbroetchen: ["Fischbrötchen", 300, 12],
+  },
+  "McDonald's": {
+    bigmac: ["Big Mac", 500, 25], cheeseburger_mc: ["Cheeseburger", 300, 13], hamburger_mc: ["Hamburger", 250, 9], mcchicken: ["McChicken", 400, 20],
+    bigtasty: ["Big Tasty", 840, 54], filetofish: ["Filet-o-Fish", 330, 14], royalts: ["Royal TS", 540, 28], mcwrap: ["Chicken McWrap", 520, 24],
+    nuggets6: ["Chicken McNuggets (6)", 260, 15], nuggets9: ["Chicken McNuggets (9)", 390, 23], mcpommes_s: ["Pommes klein", 230, 11],
+    mcpommes_m: ["Pommes mittel", 340, 16], mcpommes_l: ["Pommes groß", 450, 21], mcmuffin: ["Egg McMuffin", 300, 14], mcflurry: ["McFlurry", 330, 11],
+    apfeltasche: ["Apfeltasche", 250, 12], menue_bigmac: ["Big Mac Menü (mittel, Cola)", 1010, 41], menue_cheese: ["Cheeseburger Menü (mittel, Cola)", 810, 29],
+  },
+  "Burger King": {
+    whopper: ["Whopper", 660, 40], whopperjr: ["Whopper Jr.", 340, 18], doublewhopper: ["Double Whopper", 900, 58], cheeseburger_bk: ["Cheeseburger", 300, 13],
+    chickenroyale: ["Chicken Royale", 620, 36], longchicken: ["Long Chicken", 580, 33], veggiewhopper: ["Veggie Whopper (pflanzlich)", 600, 34],
+    kingpommes_m: ["King Pommes mittel", 360, 18], kingpommes_l: ["King Pommes groß", 470, 24], onionrings: ["Onion Rings (8)", 330, 19],
+    bknuggets: ["Chicken Nuggets (9)", 420, 26], bksundae: ["Sundae", 250, 7], menue_whopper: ["Whopper Menü (mittel, Cola)", 1190, 58],
+  },
+  "KFC": {
+    zinger: ["Zinger Burger", 480, 24], kfcpiece: ["Original Recipe Hähnchenteil (1)", 250, 15], kfc3piece: ["Original Recipe Hähnchenteile (3)", 750, 45],
+    hotwings: ["Hot Wings (6)", 360, 22], popcornchicken: ["Popcorn Chicken (mittel)", 350, 22], twister: ["Twister Wrap", 480, 24],
+    tenders: ["Tenders (3)", 300, 15], kfcpommes: ["Pommes mittel", 340, 16], coleslaw: ["Coleslaw", 150, 11], bucket6: ["Bucket (6 Teile)", 1500, 90],
+    menue_zinger: ["Zinger Menü (mittel, Cola)", 990, 40], kfcburgerbox: ["Burger Box (Burger, Pommes, Getränk)", 1000, 42],
   },
   "Berliner Küche": {
     bulette: ["Bulette mit Schrippe", 450, 28], buletteksalat: ["Bulette mit Kartoffelsalat", 650, 38], currybroetchen: ["Currywurst mit Brötchen", 500, 35],
@@ -1666,13 +1698,13 @@ function zeichneKurve(band, nun, ft) {
     for (let t = von; t <= bis; t += schritt) pkt.push(x(t).toFixed(1) + "," + y(wertBei(k, t)).toFixed(1)); return pkt; };
   const oben = pfad(band.hoch, t0, t1), unten = pfad(band.tief, t0, t1).reverse();
   let s = `<polygon points="${oben.concat(unten).join(" ")}" fill="rgba(224,168,58,.18)" />`;
-  s += `<polyline points="${pfad(band.mitte, t0, t1).join(" ")}" fill="none" stroke="#e0a83a" stroke-width="2" />`;
-  [[0.5, "#e0604a"], [0.3, "#e8c547"]].forEach(([c, f]) => { if (c < cMax) s += `<line x1="${L}" x2="${W - R}" y1="${y(c)}" y2="${y(c)}" stroke="${f}" stroke-dasharray="3 3" stroke-width="1" /><text x="${L - 4}" y="${y(c) + 3}" text-anchor="end">${komma(c, 1)}</text>`; });
-  s += `<line x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}" stroke="#3a3e47" />`;
+  s += `<polyline points="${pfad(band.mitte, t0, t1).join(" ")}" fill="none" style="stroke:var(--akzent)" stroke-width="2" />`;
+  [[0.5, "var(--rot)"], [0.3, "var(--gelb)"]].forEach(([c, f]) => { if (c < cMax) s += `<line x1="${L}" x2="${W - R}" y1="${y(c)}" y2="${y(c)}" style="stroke:${f}" stroke-dasharray="3 3" stroke-width="1" /><text x="${L - 4}" y="${y(c) + 3}" text-anchor="end">${komma(c, 1)}</text>`; });
+  s += `<line x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}" style="stroke:var(--rand)" />`;
   const dauer = t1 - t0, takt = dauer > 1440 ? 360 : dauer > 600 ? 180 : dauer > 240 ? 60 : 30;
   for (let t = Math.ceil(t0 / takt) * takt; t <= t1; t += takt) s += `<text x="${x(t)}" y="${H - 6}" text-anchor="middle">${hhmm(t)}</text>`;
-  if (nun && nun > t0 && nun < t1) s += `<line x1="${x(nun)}" x2="${x(nun)}" y1="${O}" y2="${H - U}" stroke="#f2efe9" stroke-width="1" /><text x="${x(nun)}" y="${O + 8}" text-anchor="middle" style="fill:#f2efe9">jetzt</text>`;
-  if (ft && ft > t0 && ft < t1) s += `<line x1="${x(ft)}" x2="${x(ft)}" y1="${O}" y2="${H - U}" stroke="#5fbf7a" stroke-dasharray="4 3" /><text x="${x(ft)}" y="${O + 8}" text-anchor="middle" style="fill:#5fbf7a">Fahrt</text>`;
+  if (nun && nun > t0 && nun < t1) s += `<line x1="${x(nun)}" x2="${x(nun)}" y1="${O}" y2="${H - U}" style="stroke:var(--text)" stroke-width="1" /><text x="${x(nun)}" y="${O + 8}" text-anchor="middle" style="fill:var(--text)">jetzt</text>`;
+  if (ft && ft > t0 && ft < t1) s += `<line x1="${x(ft)}" x2="${x(ft)}" y1="${O}" y2="${H - U}" style="stroke:var(--gruen)" stroke-dasharray="4 3" /><text x="${x(ft)}" y="${O + 8}" text-anchor="middle" style="fill:var(--gruen)">Fahrt</text>`;
   svg.innerHTML = s;
 }
 
