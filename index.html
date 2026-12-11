@@ -34,17 +34,75 @@
 </style>
 </head>
 <body>
+
+<!-- ===================== Erster Start: Speicherort wählen ===================== -->
+<div id="overlay-start" class="overlay versteckt" role="dialog" aria-modal="true">
+  <div class="blatt">
+    <h2>Willkommen 👋</h2>
+    <p class="klein">Wo sollen deine Daten (Profil, Tagebuch) gespeichert werden? Das kannst du später jederzeit in den Einstellungen ändern.</p>
+    <button class="gross" id="start-lokal">📱 Nur auf diesem Gerät<small>Im Browser gespeichert. Sicherungsdatei gibt es im Tagebuch.</small></button>
+    <button class="gross" id="start-dropbox">Dropbox<small>Eigener App-Ordner in deinem Dropbox-Konto, mehrere Geräte möglich.</small></button>
+    <button class="gross" id="start-google">Google Drive<small>Versteckter App-Ordner in deinem Google-Konto, mehrere Geräte möglich.</small></button>
+    <p class="klein" id="start-fehler" style="color:var(--rot)"></p>
+    <p class="klein">Der Rechner ist eine Schätzung und kein Messgerät. Wer getrunken hat, fährt nicht.</p>
+  </div>
+</div>
+
+<!-- ===================== Einstellungen ===================== -->
+<div id="overlay-einst" class="overlay versteckt" role="dialog" aria-modal="true">
+  <div class="blatt">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h2>Einstellungen</h2><button class="wahl" id="einst-zu" style="flex:none;padding:8px 14px">Fertig</button></div>
+
+    <div id="cloud-sektion">
+      <h3>Speicherort <span id="cloud-kurz" style="text-transform:none;letter-spacing:0;color:var(--text);font-weight:400"></span></h3>
+      <select id="c-anbieter">
+        <option value="lokal">Nur dieses Gerät</option>
+        <option value="dropbox">Dropbox</option>
+        <option value="google">Google Drive</option>
+      </select>
+      <p class="klein" id="c-info"></p>
+      <div class="knopfreihe" style="margin-top:8px">
+        <button class="wahl" id="c-verbinden">Verbinden</button>
+        <button class="wahl" id="c-jetzt">Jetzt abgleichen</button>
+        <button class="wahl" id="c-trennen">Trennen</button>
+      </div>
+      <p class="klein" id="c-status" style="margin-top:8px"></p>
+      <p class="klein">Die Daten liegen in einem App-Ordner in deinem eigenen Konto, nicht bei mir. Mehrere Geräte werden zusammengeführt: Abende aus beiden Quellen bleiben erhalten, gelöschte Abende bleiben gelöscht.</p>
+    </div>
+
+    <h3>Standardprofil für neue Personen</h3>
+    <p class="klein">Diese Werte bekommt jede neu angelegte Person als Startpunkt. Das Profil der aktuellen Person ändert das nicht.</p>
+    <div class="zwei">
+      <div><label for="s-groesse">Größe (cm)</label><input id="s-groesse" type="number" inputmode="numeric"></div>
+      <div><label for="s-gewicht">Gewicht (kg)</label><input id="s-gewicht" type="number" inputmode="decimal" step="0.1"></div>
+    </div>
+    <div class="zwei">
+      <div><label for="s-alter">Alter</label><input id="s-alter" type="number" inputmode="numeric"></div>
+      <div><label for="s-kf">Körperfett (%)</label><input id="s-kf" type="number" inputmode="decimal" step="0.5" placeholder="optional"></div>
+    </div>
+    <label>Geschlecht</label>
+    <div class="knopfreihe"><button class="wahl" data-sgeschlecht="m">Mann</button><button class="wahl" data-sgeschlecht="w">Frau</button></div>
+    <label for="s-gewohnheit">Trinkgewohnheit</label>
+    <select id="s-gewohnheit">
+      <option value="selten">selten</option><option value="gelegentlich">gelegentlich</option>
+      <option value="regelmaessig">regelmäßig</option><option value="viel">viel</option>
+    </select>
+    <button class="gross" id="s-uebernehmen" style="margin-top:14px">Aktuelles Profil als Standard übernehmen</button>
+    <p class="klein" id="s-info"></p>
+  </div>
+</div>
+
 <main>
 
   <!-- ===================== Kopf + Modus-Umschalter ===================== -->
   <style>
-    h1 { font-size:24px; margin:2px 0 10px; display:flex; justify-content:space-between; align-items:baseline; }
-    #speicher-status { font-size:12px; color:var(--grau); font-weight:400; }
+    h1 { font-size:24px; margin:2px 0 10px; gap:8px; display:flex; justify-content:space-between; align-items:baseline; }
+    #speicher-status { font-size:11px; color:var(--grau); font-weight:400; }
     .tabs { display:flex; gap:6px; background:var(--karte); padding:5px; border-radius:14px; margin-bottom:14px; }
     .tabs button { flex:1; padding:11px 2px; border:none; border-radius:10px; background:transparent; font-size:14px; color:var(--grau); }
     .tabs button.aktiv { background:var(--akzent); color:#16181d; font-weight:700; }
   </style>
-  <h1>🍺 Promillerechner <span id="speicher-status">lädt …</span></h1>
+  <h1><span style="white-space:nowrap">🍺 Promillerechner</span> <span style="display:flex;align-items:baseline;gap:8px;white-space:nowrap"><span id="speicher-status">lädt …</span><button id="einst-auf" aria-label="Einstellungen" style="background:none;border:none;font-size:22px;padding:0 2px;color:var(--text)">⚙️</button></span></h1>
   <div class="tabs">
     <button data-modus="essen">🍽 Essen</button>
     <button data-modus="schnell">⚡ Schnell</button>
@@ -57,6 +115,13 @@
     details.karte > summary { list-style:none; display:flex; justify-content:space-between; align-items:center; }
     details.karte > summary::-webkit-details-marker { display:none; }
     #profil-kurz { color:var(--text); font-size:15px; text-transform:none; letter-spacing:0; font-weight:400; }
+    .overlay { position:fixed; inset:0; z-index:50; background:rgba(8,9,12,.82); display:flex; align-items:flex-end; justify-content:center; padding:0; }
+    .overlay .blatt { background:var(--karte); width:100%; max-width:520px; max-height:92vh; overflow-y:auto; border-radius:20px 20px 0 0; padding:20px 18px calc(24px + env(safe-area-inset-bottom)); }
+    .overlay h2 { font-size:20px; text-transform:none; letter-spacing:0; color:var(--text); margin:0 0 6px; }
+    .overlay h3 { font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--grau); margin:22px 0 4px; }
+    .overlay .gross { display:block; width:100%; text-align:left; padding:14px; margin-top:10px; border-radius:14px; border:1px solid var(--rand); background:var(--feld); color:var(--text); font-size:16px; }
+    .overlay .gross small { display:block; color:var(--grau); font-size:13px; margin-top:2px; }
+    .overlay .gross:disabled { opacity:.5; }
     .knopfreihe { display:flex; gap:8px; }
     .wahl { flex:1; padding:12px; font-size:16px; border-radius:12px; border:1px solid var(--rand); background:var(--feld); }
     .wahl.aktiv { background:var(--akzent); color:#16181d; border-color:var(--akzent); font-weight:600; }
@@ -93,25 +158,6 @@
     </select>
     <label class="zeile-check" style="display:flex;align-items:center;gap:10px"><input type="checkbox" id="p-auto" style="width:22px;height:22px;-webkit-appearance:checkbox;appearance:auto;padding:0"> automatisch anpassen (aus dem Tagebuch)</label>
     <p class="klein" id="gewohnheit-info"></p>
-  </details>
-
-  <!-- ===================== Speicherort ===================== -->
-  <details class="karte" id="cloud-karte">
-    <summary class="kopf"><span>☁️ Speicherort</span><span id="cloud-kurz"></span></summary>
-    <label for="c-anbieter">Wo sollen deine Daten liegen?</label>
-    <select id="c-anbieter">
-      <option value="lokal">Nur dieses Gerät (Sicherungsdatei im Tagebuch)</option>
-      <option value="dropbox">Dropbox</option>
-      <option value="google">Google Drive</option>
-    </select>
-    <p class="klein" id="c-info"></p>
-    <div class="knopfreihe" style="margin-top:8px">
-      <button class="wahl" id="c-verbinden">Verbinden</button>
-      <button class="wahl" id="c-jetzt">Jetzt abgleichen</button>
-      <button class="wahl" id="c-trennen">Trennen</button>
-    </div>
-    <p class="klein" id="c-status" style="margin-top:8px"></p>
-    <p class="klein">Die Daten liegen in einem App-Ordner in deinem eigenen Konto, nicht bei mir. Mehrere Geräte werden zusammengeführt: Abende aus beiden Quellen bleiben erhalten, gelöschte Abende bleiben gelöscht.</p>
   </details>
 
   <!-- ===================== Schnellmodus ===================== -->
@@ -800,6 +846,7 @@ const STANDARD = {
   letzteSicherung: 0,
   person: { id: "p1", name: "Ich" }, // aktive Person; die anderen liegen in "personen"
   personen: {},
+  standardProfil: null, // Startwerte für neue Personen (null = eingebaute Werte)
   geloescht: {}, // Grabsteine für den Abgleich: "e:<abendId>" / "p:<personId>" -> Zeitpunkt
   personTs: {},  // letzte Änderung je Person
 };
@@ -930,7 +977,8 @@ function personWechseln(id) {
 function personNeu(name) {
   personSpeichern();
   const neu = JSON.parse(JSON.stringify(STANDARD));
-  neu.profil.gewohnheitAb = Math.floor(Date.now() / 60000);
+  Object.assign(neu.profil, JSON.parse(JSON.stringify(zustand.standardProfil || {})));
+  neu.profil.gewohnheitAuto = true; neu.profil.gewohnheitAb = Math.floor(Date.now() / 60000);
   const id = "p" + Date.now().toString(36), k = {}; PERSON_FELDER.forEach(f => k[f] = neu[f]);
   zustand.personen[id] = { name, daten: k };
   personLaden(id); alleEingabenFuellen(); geaendert();
@@ -1931,7 +1979,7 @@ const CLOUD_ANBIETER = { dropbox: DROPBOX, google: GOOGLE };
 const cloudAktiv = () => cloudInApp ? null : CLOUD_ANBIETER[cloudCfg.anbieter] || null;
 
 // ---------- Abgleich ----------
-let cloudLaeuft = false, cloudTimer = null, cloudNochmal = false;
+let cloudLaeuft = false, cloudTimer = null, cloudNochmal = false, cloudEinstellungenOeffnen = false;
 async function cloudAbgleich() {
   const an = cloudAktiv();
   if (!an || !an.bereit() || !an.verbunden()) return;
@@ -1964,8 +2012,7 @@ function cloudPlanen() { // nach jeder Änderung aufgerufen (aus geaendert())
 // ---------- Oberfläche ----------
 function cloudStatus(t) { const e = document.getElementById("c-status"); if (e) e.textContent = t; }
 function cloudZeichnen() {
-  const karte = document.getElementById("cloud-karte");
-  if (cloudInApp) { karte.classList.add("versteckt"); return; }
+  if (cloudInApp) { document.getElementById("cloud-sektion").classList.add("versteckt"); return; }
   const an = cloudAktiv(), sel = document.getElementById("c-anbieter");
   sel.value = cloudCfg.anbieter;
   [...sel.options].forEach(o => { const a = CLOUD_ANBIETER[o.value]; if (a) o.textContent = (o.value === "dropbox" ? "Dropbox" : "Google Drive") + (a.bereit() ? "" : " (noch nicht eingerichtet)"); });
@@ -1992,7 +2039,7 @@ document.getElementById("c-jetzt").addEventListener("click", cloudAbgleich);
 document.getElementById("c-trennen").addEventListener("click", () => { const an = cloudAktiv(); if (an) an.trennen(); cloudCfg.letzter = 0; cloudSichern(); cloudZeichnen(); });
 
 // Rückkehr von der Dropbox-Anmeldung (?code=...&state=...)
-(async function cloudStart() {
+async function cloudStart() {
   if (!cloudInApp) {
     const q = new URLSearchParams(location.search);
     if (q.get("code") && q.get("state")) {
@@ -2003,14 +2050,77 @@ document.getElementById("c-trennen").addEventListener("click", () => { const an 
       } catch (e) { cloudCfg.fehler = e.message; }
       localStorage.removeItem("promille_oauth"); cloudSichern();
       history.replaceState(null, "", location.pathname);
-      document.getElementById("cloud-karte").open = true;
+      cloudEinstellungenOeffnen = true;
     }
   }
   cloudZeichnen();
+  einstellungenFuellen();
+  if (cloudEinstellungenOeffnen) einstellungenOeffnen();
+  else if (ersterStart()) document.getElementById("overlay-start").classList.remove("versteckt");
   setTimeout(cloudAbgleich, 1200);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") cloudAbgleich(); });
   window.addEventListener("online", cloudAbgleich);
-})();
+}
+
+// ---------- Erster Start: Overlay ----------
+function ersterStart() {
+  if (cloudInApp) return false;
+  let fertig = false; try { fertig = localStorage.getItem("promille_start") === "1"; } catch (e) {}
+  const erzwungen = /[?&]einrichtung=1/.test(location.search);
+  if (fertig && !erzwungen) return false;
+  return erzwungen || DROPBOX.bereit() || GOOGLE.bereit(); // ohne eingerichteten Anbieter gäbe es nichts zu wählen
+}
+function startFertig() { try { localStorage.setItem("promille_start", "1"); } catch (e) {} document.getElementById("overlay-start").classList.add("versteckt"); }
+function startFehler(t) { document.getElementById("start-fehler").textContent = t || ""; }
+function startZeichnen() {
+  [["start-dropbox", DROPBOX], ["start-google", GOOGLE]].forEach(([id, a]) => {
+    const b = document.getElementById(id); b.disabled = !a.bereit();
+    const k = b.querySelector("small"); if (!a.bereit() && !k.dataset.alt) { k.dataset.alt = k.textContent; k.textContent = "In dieser Installation noch nicht eingerichtet (siehe docs/CLOUD.md)."; }
+  });
+}
+startZeichnen();
+document.getElementById("start-lokal").addEventListener("click", () => { cloudCfg.anbieter = "lokal"; cloudSichern(); startFertig(); cloudZeichnen();
+  document.getElementById("profil-karte").open = true; });
+document.getElementById("start-dropbox").addEventListener("click", async () => {
+  cloudCfg.anbieter = "dropbox"; cloudSichern(); startFertig(); // geht per Weiterleitung zu Dropbox und kommt zurück
+  try { await DROPBOX.anmelden(); } catch (e) { cloudCfg.fehler = e.message; cloudSichern(); cloudZeichnen(); einstellungenOeffnen(); }
+});
+document.getElementById("start-google").addEventListener("click", async () => {
+  cloudCfg.anbieter = "google"; cloudSichern(); startFehler("");
+  try { await GOOGLE.anmelden(); startFertig(); cloudZeichnen(); cloudAbgleich(); }
+  catch (e) { startFehler(e.message + " Du kannst es nochmal versuchen oder „Nur auf diesem Gerät“ wählen."); }
+});
+
+// ---------- Einstellungen ----------
+function einstellungenOeffnen() { einstellungenFuellen(); cloudZeichnen(); document.getElementById("overlay-einst").classList.remove("versteckt"); }
+function einstellungenSchliessen() { document.getElementById("overlay-einst").classList.add("versteckt"); }
+document.getElementById("einst-auf").addEventListener("click", einstellungenOeffnen);
+document.getElementById("einst-zu").addEventListener("click", einstellungenSchliessen);
+document.getElementById("overlay-einst").addEventListener("click", e => { if (e.target.id === "overlay-einst") einstellungenSchliessen(); });
+
+const STANDARD_FELDER = { groesse: "s-groesse", gewicht: "s-gewicht", alter: "s-alter", koerperfett: "s-kf" };
+function standardProfil() { return Object.assign({}, STANDARD.profil, zustand.standardProfil || {}); }
+function einstellungenFuellen() {
+  const p = standardProfil();
+  Object.keys(STANDARD_FELDER).forEach(k => { document.getElementById(STANDARD_FELDER[k]).value = p[k] || ""; });
+  document.getElementById("s-gewohnheit").value = p.gewohnheit;
+  document.querySelectorAll("[data-sgeschlecht]").forEach(b => b.classList.toggle("aktiv", b.dataset.sgeschlecht === p.geschlecht));
+  document.getElementById("s-info").textContent = zustand.standardProfil ? "" : "Noch kein eigenes Standardprofil festgelegt, es gelten 175 cm, 75 kg, 30 Jahre.";
+}
+function standardSetzen(feld, wert) {
+  zustand.standardProfil = Object.assign({}, standardProfil(), { [feld]: wert });
+  delete zustand.standardProfil.gewohnheitAuto; delete zustand.standardProfil.gewohnheitAb;
+  geaendert(); document.getElementById("s-info").textContent = "Gespeichert.";
+}
+Object.keys(STANDARD_FELDER).forEach(k => document.getElementById(STANDARD_FELDER[k]).addEventListener("change", e => standardSetzen(k, Number(e.target.value) || 0)));
+document.getElementById("s-gewohnheit").addEventListener("change", e => standardSetzen("gewohnheit", e.target.value));
+document.querySelectorAll("[data-sgeschlecht]").forEach(b => b.addEventListener("click", () => { standardSetzen("geschlecht", b.dataset.sgeschlecht); einstellungenFuellen(); }));
+document.getElementById("s-uebernehmen").addEventListener("click", () => {
+  const p = zustand.profil; zustand.standardProfil = { groesse: p.groesse, gewicht: p.gewicht, alter: p.alter, koerperfett: p.koerperfett || 0, geschlecht: p.geschlecht, gewohnheit: p.gewohnheit };
+  geaendert(); einstellungenFuellen(); document.getElementById("s-info").textContent = "Aktuelles Profil ist jetzt der Standard für neue Personen.";
+});
+
+cloudStart(); // erst jetzt, wenn alle Teile oben definiert sind
 </script>
 <script>
 // Offline-Speicher nur auf echten Webadressen (GitHub Pages), nicht lokal als Datei
