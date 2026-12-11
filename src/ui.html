@@ -389,12 +389,14 @@ function migriere(z) {
 // ---------- Adaptive Trinkgewohnheit ----------
 // Idee: Die Abbaurate hängt davon ab, wie viel du zuletzt getrunken hast. Wer lange nichts trinkt, verliert die
 // Gewöhnung nach und nach, wer wieder anfängt, baut sie wieder auf. Wir rechnen einen gleitenden Mittelwert der
-// Wochenmenge in Gramm Alkohol: Startwert = die gewählte Gewohnheit (ab dem Tag, an dem sie gesetzt wurde),
-// dazu jeder Tagebuch-Abend, jeweils mit der Zeit abklingend (Halbwertszeit ca. 3,5 Wochen).
-// ACHTUNG: Zeitkonstante und Stufen sind eine Annahme, keine Studienzahl. Nach unten ist bei „selten“ (0,13) Schluss,
+// Wochenmenge in Gramm Alkohol (je Abend Gewicht so, dass ein Abend pro Woche mit G Gramm genau G g/Woche ergibt): Startwert = die gewählte Gewohnheit (ab dem Tag, an dem sie gesetzt wurde),
+// dazu jeder Tagebuch-Abend, jeweils mit der Zeit abklingend (Halbwertszeit ca. 10 Tage).
+// Grundlage: das alkoholinduzierte Enzym CYP2E1 fällt nach dem Aufhören mit Halbwertszeit ~2,5 Tagen und ist nach 8-21 Tagen
+// auf Kontrollniveau (Hispard/Menez, bei Alkoholkranken). Wir nehmen bewusst langsamer (10 Tage), weil das bei Normaltrinkern
+// nicht gemessen ist. Die Stufen dazwischen (30/80/200/400 g -> 0,13...0,16) sind eine Schätzung. Nach unten ist bei „selten“ (0,13) Schluss,
 // damit „sicher ab“ nie optimistischer wird als bei einer Person, die kaum trinkt.
 const GEWOHNHEIT_START_G = { selten: 30, gelegentlich: 70, regelmaessig: 200, viel: 400 }; // g Alkohol pro Woche
-const GEWOHNHEIT_TAU_WOCHEN = 5;
+const GEWOHNHEIT_TAU_WOCHEN = 2;
 const GEWOHNHEIT_PUNKTE = [[0, 0.13], [30, 0.13], [80, 0.14], [200, 0.147], [400, 0.16]]; // g/Woche -> ‰/h
 function gewohnheitRate(z, jetztMin) {
   const p = z.profil, tau = GEWOHNHEIT_TAU_WOCHEN * 7 * 1440; // Minuten
@@ -402,7 +404,7 @@ function gewohnheitRate(z, jetztMin) {
   let r = GEWOHNHEIT_START_G[p.gewohnheit] * Math.exp(-Math.max(0, jetztMin - ab) / tau);
   (z.tagebuch || []).forEach(a => {
     if (a.beginn < ab || a.beginn > jetztMin) return;
-    r += (a.gramm || 0) / (GEWOHNHEIT_TAU_WOCHEN) * Math.exp(-(jetztMin - a.beginn) / tau);
+    r += (a.gramm || 0) * (1 - Math.exp(-1 / GEWOHNHEIT_TAU_WOCHEN)) * Math.exp(-(jetztMin - a.beginn) / tau);
   });
   return r;
 }
@@ -1277,7 +1279,7 @@ function zeichne() {
   const gb = gewohnheitBeta(zustand);
   $("gewohnheit-info").textContent = GEWOHNHEIT_TEXT[p.gewohnheit] + (gb.rate === null
     ? " Feste Abbaurate " + komma(gb.beta, 3) + " ‰/h."
-    : ` Aktuell rechnet die App mit ${komma(gb.beta, 3)} ‰/h (gleitende Wochenmenge ≈ ${Math.round(gb.rate)} g Alkohol). Die Stufe oben ist der Startwert ab heute, danach zählt das Tagebuch: lange nichts getrunken senkt die Rate bis „selten“, regelmäßige Abende heben sie wieder. Zeitkonstante ist eine Annahme.`);
+    : ` Aktuell rechnet die App mit ${komma(gb.beta, 3)} ‰/h (gleitende Wochenmenge ≈ ${Math.round(gb.rate)} g Alkohol). Die Stufe oben ist der Startwert ab heute, danach zählt das Tagebuch: lange nichts getrunken senkt die Rate bis „selten“, regelmäßige Abende heben sie wieder. Der Zeitverlauf stützt sich auf Studien zum Enzym CYP2E1, die Stufen sind eine Schätzung.`);
   const w = watson(p), k = koerperwasser(p), mitKf = p.koerperfett >= 3 && p.koerperfett <= 60;
   $("kf-info").textContent = mitKf
     ? `Körperwasser ${komma(k, 1)} l (aus Körperfett) statt ${komma(w, 1)} l (Schätzung aus Größe/Gewicht/Alter) → Promille ${k > w ? "ca. " + Math.round((1 - w / k) * 100) + " % niedriger" : "ca. " + Math.round((w / k - 1) * 100) + " % höher"}.`
