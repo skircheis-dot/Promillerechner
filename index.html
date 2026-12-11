@@ -2068,14 +2068,14 @@ function ersterStart() {
   let fertig = false; try { fertig = localStorage.getItem("promille_start") === "1"; } catch (e) {}
   const erzwungen = /[?&]einrichtung=1/.test(location.search);
   if (fertig && !erzwungen) return false;
-  return erzwungen || DROPBOX.bereit() || GOOGLE.bereit(); // ohne eingerichteten Anbieter gäbe es nichts zu wählen
+  return true; // immer fragen; nicht eingerichtete Anbieter sind ausgegraut
 }
 function startFertig() { try { localStorage.setItem("promille_start", "1"); } catch (e) {} document.getElementById("overlay-start").classList.add("versteckt"); }
 function startFehler(t) { document.getElementById("start-fehler").textContent = t || ""; }
 function startZeichnen() {
   [["start-dropbox", DROPBOX], ["start-google", GOOGLE]].forEach(([id, a]) => {
     const b = document.getElementById(id); b.disabled = !a.bereit();
-    const k = b.querySelector("small"); if (!a.bereit() && !k.dataset.alt) { k.dataset.alt = k.textContent; k.textContent = "In dieser Installation noch nicht eingerichtet (siehe docs/CLOUD.md)."; }
+    const k = b.querySelector("small"); if (!a.bereit() && !k.dataset.alt) { k.dataset.alt = k.textContent; k.textContent = "Noch nicht freigeschaltet: Der Betreiber dieser Seite muss die Anmeldung einmalig einrichten."; }
   });
 }
 startZeichnen();
