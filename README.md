@@ -11,7 +11,7 @@ Ein Promillerechner als einzelne Webseite (HTML, CSS, JavaScript), gedacht fürs
 - **Essen**-Reiter: Mahlzeit aus Gerichten zusammenstellen (Döner, Grillwurst, Käsespätzle …), auch halbe Portionen. Kalorien und Fett bestimmen, wie stark das Essen die Aufnahme bremst
 - Ergebnis mit Spanne (günstig / wahrscheinlich / sicher ab) und Kurve
 - **Tagebuch** für abgeschlossene Abende, mit Sicherung als Datei
-- **Testlabor**: Vergleich mit promillerechner.de und mit rund 40 Studienfällen (Männer, Frauen, Alter, Essen). Quellen: [docs/QUELLEN.md](docs/QUELLEN.md)
+- **Testlabor**: Vergleich mit promillerechner.de und mit über 20 Studienfällen (Männer, Frauen, Alter, Essen). Quellen: [docs/QUELLEN.md](docs/QUELLEN.md)
 
 ## Modell, kurz
 
