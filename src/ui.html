@@ -623,6 +623,13 @@ const SPEISEN = {
     pommes: ["Pommes", 400, 20], burger: ["Burger", 550, 28], pizza: ["Pizza (ganz)", 900, 35], pizzastueck: ["Pizzastück", 300, 12],
     haehnchen: ["Halbes Hähnchen", 600, 38], leberkaese: ["Leberkäsbrötchen", 450, 28], fischbroetchen: ["Fischbrötchen", 300, 12],
   },
+  "Berliner Küche": {
+    bulette: ["Bulette mit Schrippe", 450, 28], buletteksalat: ["Bulette mit Kartoffelsalat", 650, 38], currybroetchen: ["Currywurst mit Brötchen", 500, 35],
+    kasseler_erbsen: ["Kasseler mit Erbspüree & Kartoffeln", 750, 35], soleier: ["Soleier (2)", 160, 11], gurke: ["Spreewaldgurke", 20, 0],
+    quarkkeulchen: ["Quarkkeulchen mit Apfelmus", 450, 18], schrippemett: ["Schrippe mit Mett & Zwiebeln", 450, 25],
+    leberberlinerart: ["Leber Berliner Art", 600, 28], eisbein_b: ["Eisbein mit Erbspüree", 1000, 60], senfeier: ["Senfeier mit Kartoffeln", 550, 25],
+    pfannkuchen_b: ["Berliner Pfannkuchen (Marmelade)", 300, 12], hackepeter: ["Hackepeter-Brot", 400, 22], rollmops: ["Rollmops mit Brot", 350, 14],
+  },
   "Festtage": {
     kartoffelsalat: ["Kartoffelsalat mit Würstchen", 650, 40], gans: ["Gans mit Klößen & Rotkohl", 1100, 55],
     ente: ["Ente mit Klößen", 1000, 50], rouladen: ["Rouladen mit Klößen", 900, 40], karpfen: ["Karpfen mit Kartoffeln", 600, 30],
@@ -651,7 +658,7 @@ const SPEISEN = {
     nudelauflauf: ["Nudelauflauf", 800, 35], huehnersuppe: ["Hühnersuppe", 300, 8], kartoffelsuppe: ["Kartoffelsuppe mit Würstchen", 450, 20],
     linseneintopf: ["Linseneintopf mit Wurst", 550, 22], erbsensuppe: ["Erbsensuppe", 500, 20], spinatei: ["Spiegelei mit Spinat & Kartoffeln", 550, 25],
   },
-  "Vegetarisch": {
+  "Vegan & Vegetarisch": {
     pastatomate: ["Nudeln mit Tomatensoße", 600, 12], pastapesto: ["Nudeln mit Pesto", 750, 32], kaesespaetzle: ["Käsespätzle", 900, 45],
     gemueselasagne: ["Gemüselasagne", 600, 28], risotto: ["Risotto", 650, 22], gemuesecurry: ["Gemüsecurry mit Reis", 650, 22],
     linsen: ["Linsencurry / Dal mit Reis", 600, 15], ofengemuese: ["Ofengemüse mit Feta", 500, 30],
@@ -659,6 +666,8 @@ const SPEISEN = {
     reibekuchen: ["Kartoffelpuffer (3)", 450, 22], pizzamarg: ["Pizza Margherita", 800, 28], falafel: ["Falafel-Teller", 650, 30],
     halloumiwrap: ["Halloumi-Wrap", 650, 32], gemuesepfanne: ["Gemüsepfanne mit Reis", 500, 15], eierpfanne: ["Rührei (3 Eier) mit Brot", 450, 25],
     pfannkuchen: ["Pfannkuchen (2)", 500, 18], gemuesesuppe: ["Gemüsesuppe mit Brot", 350, 10], bowl: ["Buddha Bowl", 600, 25],
+    veganburger: ["Veganer Burger mit Pommes", 850, 40], seitandoener: ["Seitan-Döner", 600, 22], veganecurry: ["Vegane Currywurst mit Pommes", 650, 30],
+    tofubowl: ["Tofu-Bowl mit Reis", 550, 20], avocadobrot: ["Avocadobrot (2 Scheiben)", 400, 22], hummusbowl: ["Hummus-Bowl", 550, 25],
   },
   "Frühstück & Bäcker": {
     croissant: ["Croissant", 300, 17], schokocroissant: ["Schokocroissant", 400, 22], laugenstange: ["Laugenstange", 250, 4],
@@ -684,17 +693,74 @@ const SPEISEN = {
     panino: ["Panino", 550, 22], minestrone: ["Minestrone", 250, 8], pizzaprosciutto: ["Pizza Prosciutto (ganz)", 900, 33],
     tiefkuehlpizza: ["Tiefkühlpizza (ganz)", 850, 30],
   },
-  "Asiatisch": {
-    sushi8: ["Sushi (8 Stück)", 400, 8], sushi16: ["Sushi (16 Stück)", 800, 15], gebnudeln: ["Gebratene Nudeln", 800, 28],
-    gebreis: ["Gebratener Reis", 750, 25], ente_knusprig: ["Knusprige Ente mit Reis", 950, 45], suesssauer: ["Hähnchen süß-sauer mit Reis", 850, 28],
-    fruehlingsrollen: ["Frühlingsrollen (2)", 300, 16], ramen: ["Ramen", 600, 22], padthai: ["Pad Thai", 750, 28],
-    thaicurry: ["Thai-Curry mit Reis", 800, 40], teigtaschen: ["Teigtaschen / Dumplings (6)", 350, 12], misosuppe: ["Misosuppe", 80, 3],
-    pho: ["Pho", 500, 12], bowlasia: ["Poke Bowl", 600, 20], currywurstjap: ["Katsu-Curry mit Reis", 900, 35],
+  "Chinesisch": {
+    gebnudeln: ["Gebratene Nudeln", 800, 28], gebreis: ["Gebratener Reis", 750, 25], ente_knusprig: ["Knusprige Ente mit Reis", 950, 45],
+    suesssauer: ["Hähnchen süß-sauer mit Reis", 850, 28], fruehlingsrollen: ["Frühlingsrollen (2)", 300, 16], teigtaschen: ["Teigtaschen / Dumplings (6)", 350, 12],
+    dimsum: ["Dim Sum (6)", 350, 15], pekingente: ["Peking-Ente mit Pfannkuchen", 700, 40], mapotofu: ["Mapo Tofu mit Reis", 700, 30],
+    wontonsuppe: ["Wonton-Suppe", 250, 8], baozi: ["Bao-Buns (2)", 400, 14], hotpot: ["Hot Pot", 800, 45], kungpao: ["Kung Pao Hähnchen mit Reis", 800, 32],
   },
-  "Orient & Mexiko": {
+  "Japanisch & Koreanisch": {
+    sushi8: ["Sushi (8 Stück)", 400, 8], sushi16: ["Sushi (16 Stück)", 800, 15], ramen: ["Ramen", 600, 22], misosuppe: ["Misosuppe", 80, 3],
+    bowlasia: ["Poke Bowl", 600, 20], currywurstjap: ["Katsu-Curry mit Reis", 900, 35], okonomiyaki: ["Okonomiyaki", 600, 28],
+    tonkatsu: ["Tonkatsu mit Reis", 850, 40], onigiri: ["Onigiri (2)", 350, 3], udon: ["Udon-Suppe", 500, 8], yakitori: ["Yakitori-Spieße (3)", 300, 12],
+    bibimbap: ["Bibimbap", 700, 20], koreanchicken: ["Korean Fried Chicken (5 Stück)", 800, 45], kimchijjigae: ["Kimchi-Eintopf mit Reis", 550, 20],
+    tteokbokki: ["Tteokbokki", 450, 8], bulgogi: ["Bulgogi mit Reis", 750, 28], japchae: ["Japchae (Glasnudeln)", 500, 15],
+  },
+  "Thai & Vietnamesisch": {
+    padthai: ["Pad Thai", 750, 28], thaicurry: ["Thai-Curry mit Reis", 800, 40], pho: ["Pho", 500, 12], banhmi: ["Bánh Mì", 550, 20],
+    bunbo: ["Bún-Schüssel mit Fleisch", 650, 18], sommerrollen: ["Sommerrollen (2)", 200, 4], tomkha: ["Tom Kha Gai", 400, 28],
+    papayasalat: ["Papayasalat", 150, 5], klebreismango: ["Klebreis mit Mango", 450, 14], sate: ["Saté-Spieße mit Erdnusssoße", 450, 28],
+    thaibasilikum: ["Pad Kra Pao (Basilikum-Hack) mit Reis", 700, 28], gelbescurry: ["Gelbes Curry mit Reis", 800, 38],
+  },
+  "Indisch & Nepal": {
+    butterchicken: ["Butter Chicken mit Reis", 900, 45], tikkamasala: ["Chicken Tikka Masala mit Reis", 850, 38], palakpaneer: ["Palak Paneer mit Reis", 750, 38],
+    naan: ["Naan", 260, 6], samosa: ["Samosa (2)", 300, 16], biryani: ["Biryani", 800, 25], chana: ["Chana Masala mit Reis", 650, 18],
+    dosa: ["Dosa mit Chutney", 400, 14], pakora: ["Pakora (5)", 350, 20], tandoori: ["Tandoori-Hähnchen mit Naan", 750, 28],
+    aloogobi: ["Aloo Gobi mit Reis", 600, 20], korma: ["Gemüse-Korma mit Reis", 750, 38], momo: ["Momos (8)", 400, 14],
+  },
+  "Türkisch & Mexikanisch": {
     doenerteller: ["Dönerteller mit Pommes", 1000, 55], lahmacun: ["Lahmacun", 350, 12], pide: ["Pide", 700, 30],
     hummus: ["Hummus mit Fladenbrot", 450, 22], burrito: ["Burrito", 800, 30], tacos: ["Tacos (3)", 600, 28],
     quesadilla: ["Quesadilla", 650, 35], shakshuka: ["Shakshuka mit Brot", 500, 25], kebabspiess: ["Kebab-Spieß mit Reis", 700, 28],
+    iskender: ["Iskender", 900, 50], manti: ["Manti", 600, 25], goezleme: ["Gözleme", 500, 22], simit: ["Simit", 330, 9], boerek: ["Börek", 450, 28],
+    koefte: ["Köfte mit Reis", 700, 35], adana: ["Adana-Teller", 850, 45], linsensuppe: ["Linsensuppe (türkisch)", 250, 8],
+    burritobowl: ["Burrito Bowl", 750, 28], enchiladas: ["Enchiladas", 800, 38], guacamole: ["Guacamole mit Tortilla-Chips", 450, 28], fajitas: ["Fajitas", 700, 28],
+  },
+  "Arabisch & Israelisch": {
+    shawarmateller: ["Shawarma-Teller", 850, 38], shawarmawrap: ["Shawarma-Wrap", 650, 30], mezze: ["Mezze-Platte", 700, 40],
+    tabouleh: ["Taboulé", 200, 12], babaganoush: ["Baba Ganoush mit Brot", 350, 22], manakish: ["Manaqish Za'atar", 450, 18], sabich: ["Sabich", 700, 35],
+    kibbeh: ["Kibbeh (3)", 350, 20], fattoush: ["Fattoush", 250, 12], kunafa: ["Kunafa", 450, 22], baklava: ["Baklava (2)", 350, 20],
+    labneh: ["Labneh mit Brot", 350, 18], mujaddara: ["Mujaddara (Linsen mit Reis)", 550, 18],
+  },
+  "Griechisch & Balkan": {
+    gyrosteller: ["Gyros-Teller mit Pommes", 1000, 55], gyrospita: ["Gyros-Pita", 700, 30], souvlaki: ["Souvlaki mit Reis", 750, 30], moussaka: ["Moussaka", 750, 45],
+    tzatziki: ["Tzatziki mit Brot", 350, 20], griechsalat: ["Griechischer Salat", 300, 25], gemista: ["Gefüllte Paprika", 450, 18],
+    spanakopita: ["Spanakopita", 450, 28], saganaki: ["Saganaki (gebackener Käse)", 400, 30], cevapcici: ["Ćevapčići mit Fladenbrot", 800, 45],
+    burek: ["Burek", 500, 28], pljeskavica: ["Pljeskavica", 850, 48], sarma: ["Sarma (Krautwickel)", 450, 18], ajvar: ["Brot mit Ajvar & Käse", 350, 14],
+  },
+  "Osteuropa": {
+    pierogi: ["Pierogi (8)", 600, 20], borschtsch: ["Borschtsch", 250, 10], bigos: ["Bigos", 500, 28], pelmeni: ["Pelmeni", 600, 25],
+    blini: ["Blini mit Schmand (3)", 450, 20], syrniki: ["Syrniki (3)", 400, 16], golabki: ["Gołąbki", 600, 25], chatschapuri: ["Chatschapuri", 600, 32],
+    plow: ["Plow / Pilaw", 750, 28], schaschlik: ["Schaschlik mit Brot", 650, 30], russischsalat: ["Russischer Salat (Olivier)", 350, 25], zurek: ["Żurek", 350, 18],
+  },
+  "Spanien & Frankreich": {
+    tapas: ["Tapas (5 Teller)", 700, 40], paella: ["Paella", 800, 25], tortilla: ["Tortilla Española", 450, 25], bravas: ["Patatas Bravas", 450, 25],
+    jamon: ["Serrano-Schinken mit Brot", 350, 15], croquetas: ["Kroketten (6)", 450, 28], gazpacho: ["Gazpacho", 150, 8],
+    quiche: ["Quiche Lorraine", 550, 38], croque: ["Croque Monsieur", 550, 30], baguettekaese: ["Baguette mit Käse", 450, 20],
+    ratatouille: ["Ratatouille mit Brot", 350, 18], galette: ["Galette mit Ei & Schinken", 500, 25], zwiebelsuppe: ["Französische Zwiebelsuppe", 400, 20],
+    pasteis: ["Pastel de Nata (2)", 300, 16],
+  },
+  "Afrikanisch & Karibisch": {
+    injera: ["Injera mit Wot", 700, 22], jollof: ["Jollof-Reis mit Hähnchen", 800, 28], tajine: ["Tajine mit Couscous", 750, 25], couscous: ["Couscous mit Gemüse", 600, 12],
+    jerk: ["Jerk Chicken mit Reis & Bohnen", 900, 32], kochbananen: ["Kochbananen (frittiert)", 350, 14], maafe: ["Maafe (Erdnusseintopf)", 750, 40],
+    harira: ["Harira", 300, 8], suya: ["Suya-Spieße", 400, 25], fufu: ["Fufu mit Suppe", 650, 15],
+  },
+  "Amerikanisch & Streetfood": {
+    pulledpork: ["Pulled-Pork-Burger", 750, 30], ribs: ["Spareribs mit Pommes", 1100, 65], macncheese: ["Mac & Cheese", 700, 35], hotdog: ["Hot Dog", 350, 20],
+    bagel: ["Bagel mit Frischkäse & Lachs", 450, 15], pancakes: ["Pancakes mit Sirup (3)", 500, 14], eggsbenedict: ["Eggs Benedict", 650, 40],
+    avotoast: ["Avocado-Toast mit Ei", 450, 25], clubsandwich: ["Club Sandwich mit Pommes", 800, 40], caesar: ["Caesar Salad mit Hähnchen", 500, 30],
+    friedchicken: ["Fried Chicken (3 Teile)", 800, 50], loadedfries: ["Loaded Fries", 800, 45], nuggets: ["Chicken Nuggets (9)", 450, 28],
+    doppelburger: ["Doppelburger mit Pommes", 1100, 60], brunch: ["Brunch-Teller (Eier, Speck, Brot)", 800, 45],
   },
   "Fisch": {
     backfisch: ["Backfisch mit Kartoffelsalat", 800, 40], lachs: ["Lachs mit Gemüse & Kartoffeln", 600, 28], matjes: ["Matjes mit Pellkartoffeln", 550, 25],
