@@ -11,7 +11,7 @@ Ein Promillerechner als einzelne Webseite (HTML, CSS, JavaScript), gedacht fürs
 - **Essen**-Reiter: Mahlzeit aus Gerichten zusammenstellen (Döner, Grillwurst, Käsespätzle …), auch halbe Portionen. Kalorien und Fett bestimmen, wie stark das Essen die Aufnahme bremst
 - Ergebnis mit Spanne (günstig / wahrscheinlich / sicher ab) und Kurve
 - **Tagebuch** für abgeschlossene Abende, mit Sicherung als Datei
-- **Testlabor**: Vergleich mit promillerechner.de und mit Studien (Mitchell 2014, Jones 1991/1997 u. a.)
+- **Testlabor**: Vergleich mit promillerechner.de und mit rund 40 Studienfällen (Männer, Frauen, Alter, Essen). Quellen: [docs/QUELLEN.md](docs/QUELLEN.md)
 
 ## Modell, kurz
 
@@ -37,3 +37,13 @@ Nach Änderungen neu bauen (braucht Node.js):
 ```
 node build.js
 ```
+
+## Mitmachen: Messungen melden
+
+Das Modell ist nur so gut wie die Daten dahinter. Wenn du eine Blutprobe oder einen Atemtester-Verlauf hast und genau weißt, was du getrunken und gegessen hast, melde ihn über die Issue-Vorlage **Messung melden**. Details in [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Grenzen
+
+- Schätzung für gesunde Erwachsene, keine Messung und keine Fahrtauglichkeitsprüfung.
+- Abbau und Spitzenwert streuen zwischen Menschen stark. Medikamente, Lebererkrankungen, Schwangerschaft, Magen-Operationen und Müdigkeit sind nicht berücksichtigt.
+- Das Testlabor zeigt offen, wo das Modell von den Studien abweicht.

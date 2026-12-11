@@ -41,9 +41,9 @@
   </style>
   <h1>🍺 Promillerechner <span id="speicher-status">lädt …</span></h1>
   <div class="tabs">
+    <button data-modus="essen">🍽 Essen</button>
     <button data-modus="schnell">⚡ Schnell</button>
     <button data-modus="detail">📋 Detail</button>
-    <button data-modus="essen">🍽 Essen</button>
     <button data-modus="tagebuch">📖 Tagebuch</button>
   </div>
 
@@ -204,7 +204,7 @@
       <div class="knopfreihe" style="margin-top:12px"><button class="abbr" id="korb-leeren">Leeren</button><button class="ok" id="korb-ok">Zum Abend hinzufügen</button></div>
     </section>
     <section class="karte" id="essen-gruppen"></section>
-    <p class="klein" style="margin:0 4px 14px">Kalorien und Fett sind grobe Durchschnittswerte. Daraus schätzt die App, wie voll der Magen wird (~800 kcal = voll) und wie lange er braucht, um sich zu leeren (~2,8 kcal pro Minute, viel Fett etwas länger). Das ist bewusst vorsichtig – in Studien bremst Essen eher noch stärker.</p>
+    <p class="klein" style="margin:0 4px 14px">Kalorien und Fett sind grobe Durchschnittswerte. Daraus schätzt die App, wie voll der Magen wird (~800 kcal = voll) und wie lange er braucht, um sich zu leeren (~2,8 kcal pro Minute, viel Fett etwas länger). Die Wirkung ist an Studien angepasst: Schon eine kleine Mahlzeit bremst die Aufnahme spürbar, eine große senkt den Spitzenwert deutlich. Für „sicher ab“ rechnet die App bewusst mit nur halber Wirkung, weil Menschen hier stark streuen.</p>
   </div>
 
   <!-- ===================== Tagebuch ===================== -->
@@ -294,11 +294,20 @@
   </style>
   <details class="karte rechner">
     <summary class="kopf"><span>🧪 Testlabor</span></summary>
-    <p class="klein">Vergleich mit promillerechner.de (Abfragen vom 10.12.2026): Basis 180 cm, 71 kg, 38 J., Mann, Magen leer, 19–22 Uhr, 3 × 0,5 l Bier mit 5,3 %. Pro Test ist eine Sache geändert. Unser Modell rechnet hier mit Abbau 0,15 ‰/h. Ziel: im Schnitt knapp unter dem Vorbild, das beim stern-TV-Test ~10 % über der Blutprobe lag.</p>
+    <p class="klein">Vergleich mit promillerechner.de (Abfragen vom 10.12.2026): Basis 180 cm, 71 kg, 38 J., Mann, Magen leer, 19–22 Uhr, 3 × 0,5 l Bier mit 5,3 %. Pro Test ist eine Sache geändert. Unser Modell rechnet hier mit Abbau 0,15 ‰/h. Ziel: im Schnitt knapp unter dem Vorbild, das beim stern-TV-Test ~10 % über der Blutprobe lag. Bei vollem Magen liegen wir bewusst deutlich unter dem Vorbild, weil Studien dort stärkere Wirkung zeigen.</p>
     <table><thead><tr><th>Test</th><th>Max PR</th><th>Max wir</th><th>Abw.</th></tr></thead><tbody id="testlabor"></tbody></table>
     <h2 style="margin-top:18px">Fallstudien: Trinkversuche mit Blutmessung</h2>
-    <p class="klein">Gemessene Spitzenwerte (Mittel der Versuchspersonen) aus veröffentlichten Studien, umgerechnet in ‰. Profile sind Studienmittel oder Annahmen, wenn die Studie keine angibt. Grün ±10 %, gelb ±20 %.</p>
+    <p class="klein">Gemessene Spitzenwerte (Mittel der Versuchspersonen) aus veröffentlichten Studien, umgerechnet in ‰. Profile sind Studienmittel oder Annahmen, wenn die Studie keine angibt (Größe bei Kechagias, Alter bei Pepino, Kalorien bei Jones). Werte aus Atemmessungen (US-Promille) sind wie Blutwerte behandelt. Grün ±10 %, gelb ±20 %. Zu viele Treffer nur in eine Richtung wären ein Warnsignal, deshalb steht unter jeder Gruppe der Mittelwert mit Vorzeichen. Bei Essen liegt die App im Mittel über den Messwerten, rechnet also eher zu hoch als zu niedrig. Die Quellen stehen in docs/QUELLEN.md im Repository.</p>
     <table><thead><tr><th>Studie</th><th>Gemessen</th><th>Wir</th><th>Abw.</th></tr></thead><tbody id="fallstudien"></tbody></table>
+  </details>
+
+  <!-- ===================== Über / Hinweise ===================== -->
+  <details class="karte rechner" id="ueber-karte">
+    <summary class="kopf"><span>ℹ️ Hinweise & Grenzen</span></summary>
+    <p class="klein"><b>Das ist eine Schätzung, keine Messung.</b> Die App kann dir nicht sagen, ob du fahren darfst. Wer getrunken hat, fährt nicht. Das gilt auch am nächsten Morgen. Auch ein Atemtester ist ungenau und ersetzt keinen Blutwert.</p>
+    <p class="klein">Die Rechnung gilt für gesunde Erwachsene. Nicht berücksichtigt sind u. a. Medikamente, Lebererkrankungen, Schwangerschaft, Magen-Operationen, Müdigkeit und starke Gewöhnung. Die Streuung zwischen Menschen ist groß: Der Abbau liegt individuell grob zwischen 0,10 und 0,25 ‰ pro Stunde, der Spitzenwert nach gleicher Menge weicht oft um 20 % ab. Darum zeigt die App Bereiche, und für die Fahrentscheidung zählt der ungünstige Fall.</p>
+    <p class="klein">Deine Eingaben bleiben auf deinem Gerät (bzw. in deinem eigenen Konto), es gibt kein Tracking.</p>
+    <p class="klein">Mit Messwerten, die du kennst (Blutprobe oder gutes Messgerät), kannst du die Rechnung verbessern: <a href="https://github.com/skircheis-dot/Promillerechner/issues/new/choose" style="color:var(--akzent)">Messung melden</a>. Quellen und Methode stehen im Repository.</p>
   </details>
 
 </main>
@@ -317,14 +326,14 @@
 // Getränkekatalog: ml, Alkohol %, Standard-Trinktempo, kaFaktor (wie schnell ins Blut, 1 = normal)
 const GETRAENKE = { // eine Zeile pro Sorte, ml = Standardglas (änderbar)
   // Bier
-  pils05:     { gruppe: "Bier", name: "Pils",            ml: 500, pct: 4.8, tempo: "normal" },
-  export05:   { gruppe: "Bier", name: "Export/Helles",   ml: 500, pct: 5.2, tempo: "normal" },
-  weizen05:   { gruppe: "Bier", name: "Weizen",          ml: 500, pct: 5.4, tempo: "normal" },
-  schwarz05:  { gruppe: "Bier", name: "Schwarzbier",     ml: 500, pct: 4.9, tempo: "normal" },
-  koelsch02:  { gruppe: "Bier", name: "Kölsch",          ml: 200, pct: 4.8, tempo: "zuegig" },
-  mass:       { gruppe: "Bier", name: "Festbier/Märzen", ml: 1000, pct: 6.0, tempo: "gemuetlich" },
-  bock05:     { gruppe: "Bier", name: "Bockbier",        ml: 500, pct: 7.0, tempo: "normal" },
-  dbock05:    { gruppe: "Bier", name: "Doppelbock",      ml: 500, pct: 7.5, tempo: "gemuetlich" },
+  pils05:     { gruppe: "Bier", name: "Pils",            ml: 500, pct: 4.8, tempo: "normal", ka: 0.9 },
+  export05:   { gruppe: "Bier", name: "Export/Helles",   ml: 500, pct: 5.2, tempo: "normal", ka: 0.9 },
+  weizen05:   { gruppe: "Bier", name: "Weizen",          ml: 500, pct: 5.4, tempo: "normal", ka: 0.9 },
+  schwarz05:  { gruppe: "Bier", name: "Schwarzbier",     ml: 500, pct: 4.9, tempo: "normal", ka: 0.9 },
+  koelsch02:  { gruppe: "Bier", name: "Kölsch",          ml: 200, pct: 4.8, tempo: "zuegig", ka: 0.9 },
+  mass:       { gruppe: "Bier", name: "Festbier/Märzen", ml: 1000, pct: 6.0, tempo: "gemuetlich", ka: 0.9 },
+  bock05:     { gruppe: "Bier", name: "Bockbier",        ml: 500, pct: 7.0, tempo: "normal", ka: 0.9 },
+  dbock05:    { gruppe: "Bier", name: "Doppelbock",      ml: 500, pct: 7.5, tempo: "gemuetlich", ka: 0.9 },
   radler05:   { gruppe: "Bier", name: "Radler",          ml: 500, pct: 2.5, tempo: "normal" },
   cider:      { gruppe: "Bier", name: "Cider",           ml: 330, pct: 5.0, tempo: "normal", ka: 1.1 },
   alkfrei05:  { gruppe: "Bier", name: "Alkoholfrei",     ml: 500, pct: 0.5, tempo: "normal" },
@@ -532,13 +541,17 @@ const SPEISEN = {
 const SPEISE = {}; for (const gr of Object.values(SPEISEN)) Object.assign(SPEISE, gr);
 // Aus der Zusammenstellung: Magenfüllung f (0..1) und wie lange sie wirkt (Min.).
 // Annahmen: ~800 kcal füllen den Magen, er leert ~2,8 kcal pro Minute, viel Fett bremst etwas länger.
+// kcal + Fettanteil (Anteil der Kalorien aus Fett) -> Magenfüllung f und Wirkdauer in Minuten
+function essenFormel(kcal, fettAnteil = 0.33) {
+  const dauer = Math.round(Math.min(360, Math.max(45, kcal / 2.8)) * (1 + Math.max(-0.1, Math.min(0.15, (fettAnteil - 0.35) * 0.8))));
+  return { f: Math.min(1, kcal / 800), dauer };
+}
 function essenWirkung(teile) {
   let kcal = 0, fett = 0;
   (teile || []).forEach(t => { const s = SPEISE[t.id]; if (s) { kcal += s[1] * t.n; fett += s[2] * t.n; } });
   if (!kcal) return { kcal: 0, fett: 0, f: 0, dauer: 0 };
   const fettAnteil = fett * 9 / kcal;
-  const dauer = Math.round(Math.min(360, Math.max(45, kcal / 2.8)) * (1 + Math.max(-0.1, Math.min(0.15, (fettAnteil - 0.35) * 0.8))));
-  return { kcal, fett, f: Math.min(1, kcal / 800), dauer, fettAnteil };
+  return Object.assign({ kcal, fett, fettAnteil }, essenFormel(kcal, fettAnteil));
 }
 // 0.5 -> "½", 1.5 -> "1½", 2 -> "2"
 const anzahlText = n => (Math.floor(n) || "") + (n % 1 ? "½" : "");
@@ -1382,7 +1395,7 @@ $("sich-text-laden").addEventListener("click", () => sicherungPruefen($("import-
 // ---------- Testlabor ----------
 (function testlabor() {
   const B = { groesse: 180, gewicht: 71, alter: 38, geschlecht: "m" }; // promillerechner.de rechnet mit ganzen kg
-  const BIER = [500, 5.3, 1], B33 = [330, 5.3, 1], WEIN = [200, 12.5, 1], S2 = [20, 40, 0.9], S4 = [40, 40, 0.9];
+  const BIER = [500, 5.3, 0.9], B33 = [330, 5.3, 0.9], WEIN = [200, 12.5, 1], S2 = [20, 40, 0.9], S4 = [40, 40, 0.9];
   // Vergleich mit promillerechner.de: Name, Profil-Änderung, Magen, Trinkende (Min., Beginn 19:00), Getränke, Max laut PR
   const PR = [
     ["Basis: 3 Bier 19–22", {}, "leer", 1320, [[3, BIER]], 0.77], ["Magen ¼", {}, "q14", 1320, [[3, BIER]], 0.74], ["Magen ½", {}, "q12", 1320, [[3, BIER]], 0.70],
@@ -1399,25 +1412,41 @@ $("sich-text-laden").addEventListener("click", () => sicherungPruefen($("import-
     ["4 Bier + 4 Schnaps", {}, "leer", 1320, [[4, BIER], [4, S2]], 1.65], ["6 Wein 19–23", {}, "leer", 1380, [[6, WEIN]], 1.69],
     ["5 × 0,33 l Bier", {}, "leer", 1320, [[5, B33]], 0.89], ["3 Schnaps 4 cl 19–20", {}, "leer", 1200, [[3, S4]], 0.56], ["85 kg, 6 Bier, Magen ½", { gewicht: 85 }, "q12", 1320, [[6, BIER]], 1.60],
   ];
-  // Trinkversuche mit gemessenem Blutalkohol (Mittelwerte; g/L ÷ 1,055 = ‰).
-  // Name, Profil (Studienmittel bzw. Annahme), g Alkohol pro kg, Trinkdauer (Min.), %, ka-Faktor, Essen (kurz vorher), gemessener Spitzenwert in g/L
+  // Trinkversuche mit gemessenem Blutalkohol (Mittelwerte der Gruppen; g/L ÷ 1,055 = ‰).
+  // Gruppe, Name, Profil (Studienmittel bzw. Annahme), g Alkohol pro kg, Trinkdauer (Min.), %, ka-Faktor,
+  // Essen {kcal, Minuten vor Trinkbeginn} oder null, gemessener Spitzenwert in g/L
+  const G1 = "Nüchtern, Männer", G2 = "Alter und Geschlecht (30 g in 15 Min., Atemmessung)", G3 = "Frauen, nüchtern", G4 = "Mit Essen davor";
+  const W = { geschlecht: "w" };
   const STUDIEN = [
-    ["Mitchell 2014: Bier 5 %, nüchtern", { groesse: 178, gewicht: 82.7, alter: 38 }, 0.5, 20, 5.1, 1, null, 0.503],
-    ["Mitchell 2014: Wein 12,5 %, nüchtern", { groesse: 178, gewicht: 82.7, alter: 38 }, 0.5, 20, 12.5, 1, null, 0.617],
-    ["Mitchell 2014: Wodka-Tonic, nüchtern", { groesse: 178, gewicht: 82.7, alter: 38 }, 0.5, 20, 20, 1.2, null, 0.774],
-    ["Jones 1991: 0,8 g/kg Cocktail, nüchtern", { groesse: 178, gewicht: 78, alter: 40 }, 0.8, 30, 22, 1.05, null, 0.970],
-    ["Jones 1997: 0,3 g/kg, nüchtern", { groesse: 178, gewicht: 75, alter: 30 }, 0.3, 15, 22, 1.05, null, 0.308],
-    ["Jones 1997: 0,3 g/kg nach Frühstück", { groesse: 178, gewicht: 75, alter: 30 }, 0.3, 15, 22, 1.05, "mahlzeit", 0.159],
-    ["Studie 2020: Wodka-Tonic, nüchtern", { groesse: 178, gewicht: 77, alter: 38 }, 0.35, 10, 20, 1.2, null, 0.64],
-    ["Studie 2020: nach Snack", { groesse: 178, gewicht: 77, alter: 38 }, 0.35, 10, 20, 1.2, "snack", 0.47],
-    ["Studie 2020: nach Mahlzeit", { groesse: 178, gewicht: 77, alter: 38 }, 0.35, 10, 20, 1.2, "mahlzeit", 0.20],
-    ["Jones: 1,43 g/kg mit 3-Gänge-Menü", { groesse: 178, gewicht: 78, alter: 30 }, 1.43, 90, 15, 1, "fest", 1.19],
+    [G1, "Mitchell 2014: Bier 5 %", { groesse: 178, gewicht: 82.7, alter: 38 }, 0.5, 20, 5.1, 0.9, null, 0.503],
+    [G1, "Mitchell 2014: Wein 12,5 %", { groesse: 178, gewicht: 82.7, alter: 38 }, 0.5, 20, 12.5, 1, null, 0.617],
+    [G1, "Mitchell 2014: Wodka-Tonic", { groesse: 178, gewicht: 82.7, alter: 38 }, 0.5, 20, 20, 1.2, null, 0.774],
+    [G1, "Jones 1991: 0,8 g/kg Cocktail", { groesse: 178, gewicht: 78, alter: 40 }, 0.8, 30, 22, 1.05, null, 0.970],
+    [G1, "Jones 1997: 0,3 g/kg", { groesse: 178, gewicht: 75, alter: 30 }, 0.3, 15, 22, 1.05, null, 0.308],
+    [G1, "Studie 2020: Wodka-Tonic", { groesse: 178, gewicht: 77, alter: 38 }, 0.35, 10, 20, 1.2, null, 0.64],
+    [G1, "Kechagias 1999: 0,3 g/kg", { groesse: 180, gewicht: 81.9, alter: 26 }, 0.30, 5, 20, 1, null, 0.438],
+    [G2, "Männer, 22 J.", { groesse: 179.6, gewicht: 80.9, alter: 21.9 }, 0.378, 15, 20, 1.05, null, 0.581],
+    [G2, "Männer, 42 J.", { groesse: 180.8, gewicht: 93.1, alter: 42.5 }, 0.330, 15, 20, 1.05, null, 0.585],
+    [G2, "Männer, 66 J.", { groesse: 177.7, gewicht: 88.6, alter: 66.4 }, 0.344, 15, 20, 1.05, null, 0.604],
+    [G2, "Frauen, 22 J.", Object.assign({ groesse: 163.6, gewicht: 60.9, alter: 21.7 }, W), 0.506, 15, 20, 1.05, null, 0.811],
+    [G2, "Frauen, 42 J.", Object.assign({ groesse: 163.3, gewicht: 67.9, alter: 42.3 }, W), 0.460, 15, 20, 1.05, null, 0.818],
+    [G2, "Frauen, 69 J.", Object.assign({ groesse: 162.6, gewicht: 70.7, alter: 68.9 }, W), 0.440, 15, 20, 1.05, null, 0.975],
+    [G3, "Pepino 2007: Frauen A, 0,4 g/kg", Object.assign({ groesse: 166, gewicht: 67.2, alter: 30 }, W), 0.4, 10, 15, 1, null, 0.84],
+    [G3, "Pepino 2007: Frauen B, 0,4 g/kg", Object.assign({ groesse: 167, gewicht: 69, alter: 30 }, W), 0.4, 10, 15, 1, null, 0.76],
+    [G3, "Klockhoff 2002: 0,3 g/kg, 95 %", Object.assign({ groesse: 166, gewicht: 78.1, alter: 40 }, W), 0.3, 5, 95, 0.9, null, 0.577],
+    [G4, "Studie 2020: nach Snack (210 kcal)", { groesse: 178, gewicht: 77, alter: 38 }, 0.35, 10, 20, 1.2, { kcal: 210, vor: 15 }, 0.47],
+    [G4, "Studie 2020: nach Mahlzeit (635 kcal)", { groesse: 178, gewicht: 77, alter: 38 }, 0.35, 10, 20, 1.2, { kcal: 635, vor: 15 }, 0.20],
+    [G4, "Jones 1997: nach Frühstück (~650 kcal)", { groesse: 178, gewicht: 75, alter: 30 }, 0.3, 15, 22, 1.05, { kcal: 650, vor: 15 }, 0.159],
+    [G4, "Kechagias 1999: 1 h nach Frühstück (760 kcal)", { groesse: 180, gewicht: 81.9, alter: 26 }, 0.30, 5, 20, 1, { kcal: 762, vor: 75 }, 0.175],
+    [G4, "Pepino 2007: Frauen A nach Frühstück (530 kcal)", Object.assign({ groesse: 166, gewicht: 67.2, alter: 30 }, W), 0.4, 10, 15, 1, { kcal: 530, vor: 80 }, 0.46],
+    [G4, "Pepino 2007: Frauen B nach Frühstück (530 kcal)", Object.assign({ groesse: 167, gewicht: 69, alter: 30 }, W), 0.4, 10, 15, 1, { kcal: 530, vor: 80 }, 0.50],
+    [G4, "Jones 1994: 1,43 g/kg mit Menü (~1200 kcal)", { groesse: 178, gewicht: 78, alter: 30 }, 1.43, 90, 15, 1, { kcal: 1200, vor: 15 }, 1.19],
   ];
   const zeile = (name, soll, ist) => {
     const abw = (ist - soll) / soll * 100, f = Math.abs(abw) <= 10 ? "var(--gruen)" : Math.abs(abw) <= 20 ? "var(--gelb)" : "var(--rot)";
     return { abw, html: `<tr><td>${name}</td><td>${komma(soll)}</td><td>${komma(ist)}</td><td style="color:${f};font-weight:600">${abw > 0 ? "+" : ""}${Math.round(abw)} %</td></tr>` };
   };
-  const mittel = (zeilen, text) => `<tr><td><b>${text}</b></td><td></td><td></td><td><b>${(a => (a > 0 ? "+" : "") + Math.round(a))(zeilen.reduce((s, z) => s + z.abw, 0) / zeilen.length)} %</b></td></tr>`;
+  const mittel = (zeilen, text) => `<tr><td><b>${text}</b></td><td></td><td></td><td><b>${(a => (a > 0 ? "+" : "") + Math.round(a))(zeilen.reduce((s, z) => s + z.abw, 0) / zeilen.length)} %</b><br><span class="klein">±${Math.round(zeilen.reduce((s, z) => s + Math.abs(z.abw), 0) / zeilen.length)} % im Schnitt</span></td></tr>`;
   const prZeilen = PR.map(([name, aend, magen, ende, getr, soll]) => {
     const liste = []; getr.forEach(([n, d]) => { for (let i = 0; i < n; i++) liste.push(d); });
     const ab = (ende - 1140) / liste.length;
@@ -1425,14 +1454,19 @@ $("sich-text-laden").addEventListener("click", () => sicherungPruefen($("import-
     const ist = maximum(simuliere(Object.assign({}, B, aend), { beginn: 1140, startMagen: SKALA[magen], getraenke: g, mahlzeiten: [] }, 0.15)).c;
     return zeile(name, soll, ist);
   });
-  const stZeilen = STUDIEN.map(([name, p, gkg, dauer, pct, ka, essen, gl]) => {
+  const stZeilen = STUDIEN.map(([gruppe, name, p, gkg, dauer, pct, ka, essen, gl]) => {
     const prof = Object.assign({ geschlecht: "m" }, p), gramm = gkg * prof.gewicht, g = [];
     for (let i = 0; i < 6; i++) g.push({ t: 600 + i * dauer / 6, gramm: gramm / 6, dauer: dauer / 6, kaFaktor: ka, stark: pct >= 15 });
-    const ist = maximum(simuliere(prof, { beginn: 600, startMagen: 0, getraenke: g, mahlzeiten: essen ? [{ t: 585, typ: essen }] : [] }, 0.15)).c;
-    return zeile(name, gl / 1.055, ist);
+    const meal = essen ? [Object.assign({ t: 600 - essen.vor }, essenFormel(essen.kcal))] : [];
+    const ist = maximum(simuliere(prof, { beginn: 600, startMagen: 0, getraenke: g, mahlzeiten: meal }, 0.15)).c;
+    return Object.assign(zeile(name, gl / 1.055, ist), { gruppe });
   });
+  const gruppenHtml = [G1, G2, G3, G4].map(gr => {
+    const z = stZeilen.filter(x => x.gruppe === gr);
+    return `<tr><td colspan="4" style="padding-top:12px;color:var(--grau);font-size:12px;text-transform:uppercase;letter-spacing:.04em">${gr}</td></tr>` + z.map(x => x.html).join("") + mittel(z, "Mittel");
+  }).join("");
   $("testlabor").innerHTML = prZeilen.map(z => z.html).join("") + mittel(prZeilen, "Mittel");
-  $("fallstudien").innerHTML = stZeilen.map(z => z.html).join("") + mittel(stZeilen, "Mittel");
+  $("fallstudien").innerHTML = gruppenHtml + mittel(stZeilen, "Alle Studienfälle");
 })();
 
 // ---------- Start ----------
