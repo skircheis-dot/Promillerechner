@@ -290,6 +290,11 @@
     .korb-zeile span { flex:1; } .korb-zeile button { width:38px; height:38px; border:none; border-radius:10px; background:var(--feld); color:inherit; font-size:18px; }
     #korb-wirkung { margin-top:10px; padding:12px; border-radius:12px; background:var(--feld2); font-size:15px; line-height:1.45; }
     #essen-gruppen h2 { margin-top:14px; }
+    #e-treffer { margin-top:8px; max-height:300px; overflow-y:auto; border-radius:12px; }
+    #e-treffer .treffer { display:flex; justify-content:space-between; gap:10px; align-items:center; width:100%; text-align:left; border:1px solid var(--rand2); background:var(--feld2); color:inherit; border-radius:12px; padding:10px 12px; margin-bottom:6px; font:inherit; font-size:15px; }
+    #e-treffer .treffer small { display:block; color:var(--grau); font-size:12px; margin-top:2px; }
+    #e-treffer .treffer .kc { white-space:nowrap; color:var(--grau); font-size:13px; }
+    #e-treffer .leer { color:var(--grau); font-size:14px; padding:6px 2px; }
   </style>
   <div id="ansicht-essen" class="versteckt">
     <section class="karte">
@@ -298,7 +303,10 @@
         <div><label for="korb-zeit">Uhrzeit</label><input id="korb-zeit" type="time"></div>
         <div><label for="e-kat">Kategorie</label><select id="e-kat"></select></div>
       </div>
-      <label for="e-gericht">Gericht (tippen = hinzufügen)</label>
+      <label for="e-suche">Suchen (Gericht oder Kette)</label>
+      <input id="e-suche" type="search" placeholder="z. B. Whopper, Döner, Pizza, Subway …" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      <div id="e-treffer"></div>
+      <label for="e-gericht" id="e-gericht-label">Gericht (tippen = hinzufügen)</label>
       <select id="e-gericht"></select>
       <div id="korb-liste" style="margin-top:10px"></div>
       <div id="korb-wirkung"></div>
@@ -1816,6 +1824,32 @@ function zeichneEssenMenue() {
   gSel.innerHTML = `<option value="">Gericht wählen … (${Object.keys(SPEISEN[essenKat]).length})</option>` +
     Object.entries(SPEISEN[essenKat]).map(([id, [name, kcal]]) => `<option value="${id}">${name} · ${kcal} kcal</option>`).join("");
 }
+function suchNorm(t) {
+  return String(t).toLowerCase().replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ae|oe|ue/g, m => m[0]).replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+}
+let SUCH_INDEX = null;
+function sucheEssen(q) {
+  if (!SUCH_INDEX) SUCH_INDEX = Object.entries(SPEISEN).flatMap(([kat, l]) => Object.entries(l).map(([id, [name, kcal]]) => ({ id, name, kat, kcal, text: suchNorm(name + " " + kat) })));
+  const w = suchNorm(q).split(" ").filter(Boolean);
+  if (!w.length) return [];
+  return SUCH_INDEX.filter(e => w.every(x => e.text.includes(x)))
+    .sort((a, b) => (suchNorm(a.name).startsWith(w[0]) ? 0 : 1) - (suchNorm(b.name).startsWith(w[0]) ? 0 : 1));
+}
+function zeichneTreffer() {
+  const q = $("e-suche").value, box = $("e-treffer");
+  if (!suchNorm(q)) { box.innerHTML = ""; return; }
+  const t = sucheEssen(q), MAX = 40;
+  if (!t.length) { box.innerHTML = `<div class="leer">Nichts gefunden. Probier einen kürzeren Suchbegriff oder die Kategorien unten.</div>`; return; }
+  box.innerHTML = t.slice(0, MAX).map(e => `<button type="button" class="treffer" data-id="${e.id}"><span>${e.name}<small>${e.kat}</small></span><span class="kc">${e.kcal} kcal</span></button>`).join("")
+    + (t.length > MAX ? `<div class="leer">${t.length - MAX} weitere – Suche eingrenzen.</div>` : "");
+}
+$("e-suche").addEventListener("input", zeichneTreffer);
+$("e-treffer").addEventListener("click", ev => {
+  const b = ev.target.closest(".treffer"); if (!b) return;
+  aendereKorb(b.dataset.id, +1);
+  b.style.borderColor = "var(--akzent)"; setTimeout(() => { b.style.borderColor = ""; }, 400);
+});
 $("e-kat").addEventListener("change", () => { essenKat = $("e-kat").value; zeichneEssenMenue(); });
 $("e-gericht").addEventListener("change", () => { const id = $("e-gericht").value; if (id) { aendereKorb(id, +1); $("e-gericht").value = ""; } });
 function aendereKorb(id, d) {
