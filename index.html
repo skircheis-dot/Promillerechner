@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#16181d">
+<meta name="apple-mobile-web-app-title" content="Promille">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Promillerechner</title>
 <meta name="claude:search" content="Ein Promillerechner als Handy-Web-App mit Schnellmodus und Detailmodus. Im Detailmodus trägt man Getränke und Mahlzeiten live mit Uhrzeit ein, im Schnellmodus Trinkzeit und Anzahl. Ausgabe sind aktueller Wert, Höchstwert und Uhrzeiten für 0,5, 0,3 und 0,0 Promille als wahrscheinlicher Wert mit Bereich, dazu Fahrzeitpunkt-Check, Probegetränk und Kurve. Dunkles Design mit großen Knöpfen, ähnlich einem BAK- oder Alkoholrechner.">
 <style>
@@ -1658,6 +1663,10 @@ zeichne();
 verbindeDatenbank();
 setInterval(() => { if (zustand.modus === "detail" && document.visibilityState === "visible") zeichneErgebnis(); }, 60000);
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") zeichneErgebnis(); });
+</script>
+<script>
+// Offline-Speicher nur auf echten Webadressen (GitHub Pages), nicht lokal als Datei
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
 </body>
 </html>
