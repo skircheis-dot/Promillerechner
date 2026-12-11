@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Promillerechner</title>
+<meta name="claude:search" content="Ein Promillerechner als Handy-Web-App mit Schnellmodus und Detailmodus. Im Detailmodus trägt man Getränke und Mahlzeiten live mit Uhrzeit ein, im Schnellmodus Trinkzeit und Anzahl. Ausgabe sind aktueller Wert, Höchstwert und Uhrzeiten für 0,5, 0,3 und 0,0 Promille als wahrscheinlicher Wert mit Bereich, dazu Fahrzeitpunkt-Check, Probegetränk und Kurve. Dunkles Design mit großen Knöpfen, ähnlich einem BAK- oder Alkoholrechner.">
+<style>
+  /* Plan: dunkle Karten, Bier-Gold als Akzent, große Tippflächen fürs Handy */
+  :root { --hg:#16181d; --karte:#22252c; --feld:#2c3038; --rand:#3a3e47; --linie:#333740;
+          --text:#f2efe9; --grau:#9a9ca3; --akzent:#e0a83a; --rot:#e0604a; --gelb:#e8c547; --gruen:#5fbf7a; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:16px 14px 48px; background:var(--hg); color:var(--text);
+         font-family:-apple-system,system-ui,sans-serif; font-size:17px; -webkit-text-size-adjust:100%; }
+  main { max-width:520px; margin:0 auto; }
+  .karte { background:var(--karte); border-radius:16px; padding:14px; margin-bottom:14px; }
+  .karte h2, summary.kopf { font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--grau); margin:0 0 6px; font-weight:600; }
+  label { display:block; margin:10px 0 5px; font-size:14px; color:var(--grau); }
+  input, select { width:100%; padding:12px; font-size:17px; border:1px solid var(--rand); border-radius:12px; background:var(--feld); color:var(--text); -webkit-appearance:none; appearance:none; min-width:0; }
+  button { font:inherit; color:inherit; cursor:pointer; }
+  .zwei { display:grid; grid-template-columns:1fr 1fr; gap:10px; } .zwei > * { min-width:0; }
+  .klein { color:var(--grau); font-size:13px; line-height:1.4; }
+  .versteckt { display:none !important; }
+  .kombi { display:grid; grid-template-columns:1fr 40px; gap:4px; min-width:0; }
+  .rad { position:relative; display:flex; align-items:center; justify-content:center; background:var(--feld); border:1px solid var(--rand); border-radius:12px; color:var(--akzent); font-size:18px; }
+  .rad select { position:absolute; inset:0; width:100%; height:100%; opacity:0; padding:0; border:none; }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+  <!-- ===================== Kopf + Modus-Umschalter ===================== -->
+  <style>
+    h1 { font-size:24px; margin:2px 0 10px; display:flex; justify-content:space-between; align-items:baseline; }
+    #speicher-status { font-size:12px; color:var(--grau); font-weight:400; }
+    .tabs { display:flex; gap:6px; background:var(--karte); padding:5px; border-radius:14px; margin-bottom:14px; }
+    .tabs button { flex:1; padding:11px 2px; border:none; border-radius:10px; background:transparent; font-size:14px; color:var(--grau); }
+    .tabs button.aktiv { background:var(--akzent); color:#16181d; font-weight:700; }
+  </style>
+  <h1>🍺 Promillerechner <span id="speicher-status">lädt …</span></h1>
+  <div class="tabs">
+    <button data-modus="schnell">⚡ Schnell</button>
+    <button data-modus="detail">📋 Detail</button>
+    <button data-modus="essen">🍽 Essen</button>
+    <button data-modus="tagebuch">📖 Tagebuch</button>
+  </div>
+
+  <!-- ===================== Profil ===================== -->
+  <style>
+    details.karte > summary { list-style:none; display:flex; justify-content:space-between; align-items:center; }
+    details.karte > summary::-webkit-details-marker { display:none; }
+    #profil-kurz { color:var(--text); font-size:15px; text-transform:none; letter-spacing:0; font-weight:400; }
+    .knopfreihe { display:flex; gap:8px; }
+    .wahl { flex:1; padding:12px; font-size:16px; border-radius:12px; border:1px solid var(--rand); background:var(--feld); }
+    .wahl.aktiv { background:var(--akzent); color:#16181d; border-color:var(--akzent); font-weight:600; }
+  </style>
+  <details class="karte" id="profil-karte">
+    <summary class="kopf"><span>Profil</span><span id="profil-kurz"></span></summary>
+    <div class="zwei">
+      <div><label for="p-groesse">Größe (cm)</label><input id="p-groesse" type="number" inputmode="numeric" data-rad="groesse"></div>
+      <div><label for="p-gewicht">Gewicht (kg)</label><input id="p-gewicht" type="number" inputmode="decimal" step="0.1" data-rad="gewicht"></div>
+    </div>
+    <div class="zwei">
+      <div><label for="p-alter">Alter</label><input id="p-alter" type="number" inputmode="numeric" data-rad="alter"></div>
+      <div><label for="p-kf">Körperfett (%)</label><input id="p-kf" type="number" inputmode="decimal" step="0.5" placeholder="optional" data-rad="kf"></div>
+    </div>
+    <p class="klein" id="kf-info"></p>
+    <label>Geschlecht</label>
+    <div class="knopfreihe"><button class="wahl" data-geschlecht="m">Mann</button><button class="wahl" data-geschlecht="w">Frau</button></div>
+    <label for="p-gewohnheit">Trinkgewohnheit</label>
+    <select id="p-gewohnheit">
+      <option value="selten">selten</option><option value="gelegentlich">gelegentlich</option>
+      <option value="regelmaessig">regelmäßig</option><option value="viel">viel</option>
+    </select>
+    <p class="klein" id="gewohnheit-info"></p>
+  </details>
+
+  <!-- ===================== Schnellmodus ===================== -->
+  <style>
+    .zeile-getraenk { display:grid; grid-template-columns:1fr 100px 40px 40px; gap:6px; margin-bottom:8px; align-items:center; }
+    .stern { border:none; background:var(--feld); border-radius:10px; height:46px; font-size:20px; color:var(--grau); }
+    .stern.an { color:var(--akzent); }
+    .zeile-getraenk input[data-feld=anzahl] { text-align:center; padding:12px 4px; }
+    .mixbox { display:grid; grid-template-columns:1fr 1fr; gap:4px 10px; } .mixbox label { margin:6px 0 4px; }
+    .zeile-getraenk .mixbox { grid-column:1 / 5; background:#262a31; border-radius:12px; padding:4px 10px 10px; }
+    .zeile-getraenk .gr { grid-column:1 / 5; display:flex; align-items:center; gap:10px; margin-top:-2px; }
+    .zeile-getraenk .gr .kombi { width:130px; } .zeile-getraenk .gr input { padding:8px; }
+    .zeile-getraenk .eigen { grid-column:1 / 5; display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .x { border:none; background:var(--feld); border-radius:10px; height:46px; font-size:18px; color:var(--grau); }
+    .x.sicher { background:var(--rot); color:#fff; font-size:13px; }
+    .link-knopf { border:1px dashed var(--rand); background:transparent; border-radius:12px; padding:11px; width:100%; color:var(--grau); font-size:15px; margin-top:4px; }
+    .uebernehmen { width:100%; padding:11px; border-radius:12px; border:1px solid var(--akzent); background:transparent; color:var(--akzent); font-size:15px; margin-bottom:14px; }
+  </style>
+  <div id="ansicht-schnell">
+    <button class="uebernehmen versteckt" id="aus-detail">↙ Abend aus dem Detailmodus übernehmen</button>
+    <section class="karte">
+      <h2>Wann</h2>
+      <div class="zwei">
+        <div><label for="s-start">Trinkbeginn</label><input id="s-start" type="time"></div>
+        <div><label for="s-ende">Trinkende</label><input id="s-ende" type="time"></div>
+      </div>
+      <label for="s-magen">Magen bei Trinkbeginn</label>
+      <select id="s-magen"></select>
+      <p class="klein" id="s-magen-info"></p>
+    </section>
+    <section class="karte">
+      <h2>Was</h2>
+      <div id="s-zeilen"></div>
+      <button class="link-knopf" id="s-plus">+ weiteres Getränk</button>
+    </section>
+  </div>
+
+  <!-- ===================== Detailmodus ===================== -->
+  <style>
+    .aktionen { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px; }
+    .gross { grid-column:1 / 3; padding:18px; font-size:19px; font-weight:700; border:none; border-radius:14px; background:var(--akzent); color:#16181d; }
+    .gross:disabled { opacity:.35; }
+    .nochmal-wahl { display:flex; flex-wrap:wrap; gap:8px; margin:-4px 0 14px; align-items:center; }
+    .nochmal-wahl button { border:1px solid #3a3f48; background:#262a31; color:inherit; border-radius:999px; padding:8px 12px; font-size:14px; }
+    .mixbox .mix-plus { border:1px dashed #4a505a; background:transparent; color:var(--akzent); border-radius:10px; padding:8px; margin-top:8px; font-size:14px; }
+    .mixbox .mini-weg { border:none; background:transparent; color:var(--grau); font-size:14px; padding:0 0 0 6px; }
+    .mixbox .vergessen { border:none; background:transparent; color:var(--grau); font-size:13px; padding:6px 0; text-align:right; }
+    .mittel { padding:14px; font-size:16px; border-radius:14px; border:1px solid var(--rand); background:var(--karte); }
+    .panel { border:1px solid var(--akzent); }
+    .panel .knopfreihe { margin-top:12px; }
+    .ok { flex:2; padding:13px; border:none; border-radius:12px; background:var(--akzent); color:#16181d; font-weight:700; }
+    .abbr { flex:1; padding:13px; border:1px solid var(--rand); border-radius:12px; background:transparent; }
+    .eintrag { display:grid; grid-template-columns:86px 1fr 40px; gap:8px; align-items:center; padding:7px 0; border-top:1px solid var(--linie); }
+    .eintrag:first-child { border-top:none; }
+    .eintrag input[type=time] { padding:8px 6px; font-size:15px; text-align:center; }
+    .eintrag .was { font-size:15px; line-height:1.25; cursor:pointer; }
+    .eintrag .was small::after { content:" · ändern ›"; color:var(--akzent); }
+    .eintrag .was small { color:var(--grau); display:block; font-size:12px; }
+    .eintrag.essen .was { color:#cdb6ff; }
+    .leer-hinweis { color:var(--grau); font-size:15px; text-align:center; padding:12px 0; }
+    .fuss { display:flex; justify-content:space-between; align-items:center; margin-top:10px; gap:8px; }
+    .fuss button { border:none; background:transparent; color:var(--grau); font-size:14px; padding:6px 0; }
+    .fuss button.sicher { color:var(--rot); font-weight:600; }
+  </style>
+  <div id="ansicht-detail">
+    <button class="uebernehmen versteckt" id="aus-schnell">↙ Werte aus dem Schnellmodus übernehmen</button>
+    <div class="aktionen">
+      <button class="gross" id="d-nochmal">🍺 Nochmal das Gleiche</button>
+      <button class="mittel" id="d-plus-getraenk">+ Getränk</button>
+      <button class="mittel" id="d-plus-essen">+ Essen</button>
+    </div>
+    <div class="nochmal-wahl versteckt" id="d-nochmal-wahl"></div>
+
+    <section class="karte panel versteckt" id="panel-getraenk">
+      <h2 id="g-titel">Getränk eintragen</h2>
+      <label for="g-art">Was?</label><select id="g-art"></select>
+      <div class="versteckt" id="g-mix"></div>
+      <div class="versteckt" id="g-groesse"></div>
+      <div class="zwei versteckt" id="g-eigen">
+        <div><label for="g-ml">Menge (ml)</label><input id="g-ml" type="number" inputmode="decimal" value="330" data-rad="ml"></div>
+        <div><label for="g-pct">Alkohol (%)</label><input id="g-pct" type="number" inputmode="decimal" value="5" step="0.1" data-rad="pct"></div>
+      </div>
+      <div class="zwei">
+        <div><label for="g-tempo">Getrunken</label><select id="g-tempo"></select></div>
+        <div><label for="g-zeit">Uhrzeit (Beginn)</label><input id="g-zeit" type="time"></div>
+      </div>
+      <div class="knopfreihe"><button class="abbr" data-zu="panel-getraenk">Abbrechen</button><button class="ok" id="g-ok">Eintragen</button></div>
+    </section>
+
+    <section class="karte panel versteckt" id="panel-essen">
+      <h2 id="e-titel">Essen eintragen</h2>
+      <label for="e-typ">Was?</label><select id="e-typ"></select>
+      <p class="klein" id="e-info"></p>
+      <label for="e-zeit">Uhrzeit</label><input id="e-zeit" type="time">
+      <button class="link-knopf" id="e-zum-reiter" style="margin-top:10px">🍽 Lieber genau zusammenstellen …</button>
+      <div class="knopfreihe"><button class="abbr" data-zu="panel-essen">Abbrechen</button><button class="ok" id="e-ok">Eintragen</button></div>
+    </section>
+
+    <section class="karte">
+      <h2>Der Abend</h2>
+      <label for="d-magen" style="margin-top:4px">Magen beim ersten Getränk</label>
+      <select id="d-magen"></select>
+      <div class="klein" id="d-magen-info" style="margin-top:6px"></div>
+      <div id="d-liste" style="margin-top:10px"></div>
+      <div class="fuss"><span class="klein" id="d-summe"></span><button id="d-neu">Abend abschließen</button></div>
+    </section>
+  </div>
+
+  <!-- ===================== Fahrzeitpunkt ===================== -->
+  <!-- ===================== Essen ===================== -->
+  <style>
+    .speisen { display:flex; flex-wrap:wrap; gap:8px; margin-top:6px; }
+    .speise { position:relative; border:1px solid #3a3f48; background:#262a31; color:inherit; border-radius:999px; padding:9px 13px; font-size:14px; }
+    .speise.an { border-color:var(--akzent); background:#3a3520; }
+    .speise .zahl { display:inline-block; min-width:20px; margin-left:6px; padding:0 5px; border-radius:999px; background:var(--akzent); color:#16181d; font-weight:700; font-size:12px; }
+    .korb-zeile { display:flex; align-items:center; gap:8px; padding:6px 0; border-top:1px solid var(--linie); font-size:15px; }
+    .korb-zeile span { flex:1; } .korb-zeile button { width:38px; height:38px; border:none; border-radius:10px; background:var(--feld); color:inherit; font-size:18px; }
+    #korb-wirkung { margin-top:10px; padding:12px; border-radius:12px; background:#262a31; font-size:15px; line-height:1.45; }
+    #essen-gruppen h2 { margin-top:14px; }
+  </style>
+  <div id="ansicht-essen" class="versteckt">
+    <section class="karte">
+      <h2 id="korb-titel">Essen zusammenstellen</h2>
+      <label for="korb-zeit">Uhrzeit</label><input id="korb-zeit" type="time">
+      <div id="korb-liste" style="margin-top:10px"></div>
+      <div id="korb-wirkung"></div>
+      <div class="knopfreihe" style="margin-top:12px"><button class="abbr" id="korb-leeren">Leeren</button><button class="ok" id="korb-ok">Zum Abend hinzufügen</button></div>
+    </section>
+    <section class="karte" id="essen-gruppen"></section>
+    <p class="klein" style="margin:0 4px 14px">Kalorien und Fett sind grobe Durchschnittswerte. Daraus schätzt die App, wie voll der Magen wird (~800 kcal = voll) und wie lange er braucht, um sich zu leeren (~2,8 kcal pro Minute, viel Fett etwas länger). Das ist bewusst vorsichtig – in Studien bremst Essen eher noch stärker.</p>
+  </div>
+
+  <!-- ===================== Tagebuch ===================== -->
+  <style>
+    #sicherung { padding:12px; border-radius:12px; background:#262a31; font-size:14px; line-height:1.4; margin-bottom:10px; }
+    #sicherung.warnung { background:#3d3519; color:#f1dc8f; }
+    .tb-abend { border-top:1px solid var(--linie); padding:10px 0; }
+    .tb-kopf { display:flex; justify-content:space-between; gap:10px; cursor:pointer; }
+    .tb-kopf b { font-variant-numeric:tabular-nums; white-space:nowrap; }
+    .tb-detail { margin-top:8px; font-size:14px; }
+    .tb-detail .zeile { display:flex; gap:10px; padding:3px 0; color:var(--grau); } .tb-detail .zeile span:first-child { width:46px; font-variant-numeric:tabular-nums; }
+    .tb-detail textarea, #import-text { width:100%; min-height:70px; margin-top:8px; padding:10px; border-radius:10px; border:1px solid var(--rand); background:#1d2026; color:inherit; font:inherit; font-size:15px; box-sizing:border-box; }
+    .tb-knoepfe { display:flex; gap:8px; margin-top:8px; } .tb-knoepfe button, .sich-knoepfe button { flex:1; padding:11px; border-radius:12px; border:1px solid var(--rand); background:transparent; color:inherit; font-size:15px; }
+    .tb-knoepfe button.sicher { color:var(--rot); border-color:var(--rot); }
+    .sich-knoepfe { display:flex; gap:8px; margin-top:10px; } .sich-knoepfe button.haupt { background:var(--akzent); color:#16181d; border:none; font-weight:700; }
+  </style>
+  <div id="ansicht-tagebuch" class="versteckt">
+    <section class="karte">
+      <h2>Sicherung</h2>
+      <div id="sicherung"></div>
+      <div class="sich-knoepfe"><button class="haupt" id="sich-export">💾 Sichern</button><button id="sich-import">📂 Wiederherstellen</button></div>
+      <input type="file" id="sich-datei" accept="application/json,.json,text/plain" class="versteckt">
+      <div id="sich-frage" class="versteckt" style="margin-top:10px"></div>
+      <details style="margin-top:10px"><summary class="klein">Klappt die Datei nicht? Als Text sichern …</summary>
+        <div class="sich-knoepfe"><button id="sich-kopieren">Als Text kopieren</button><button id="sich-text-laden">Text einfügen &amp; laden</button></div>
+        <textarea id="import-text" placeholder="Hier gesicherten Text einfügen …"></textarea>
+      </details>
+      <p class="klein" style="margin-top:10px">Das Tagebuch liegt auf diesem Gerät (mit Pro zusätzlich in deinem Claude-Konto). Die Sicherungsdatei ist deine eigene Kopie – leg sie z. B. in iCloud Drive ab.</p>
+    </section>
+    <section class="karte">
+      <h2>Vergangene Abende</h2>
+      <div id="tb-liste"></div>
+      <p class="klein" style="margin-top:8px">Ein Abend landet hier, wenn du im Detailmodus „Abend abschließen“ tippst.</p>
+    </section>
+  </div>
+
+  <style>
+    #fahrt-status { margin-top:12px; padding:12px; border-radius:12px; font-size:15px; line-height:1.4; }
+    .st-ok { background:#1f3a29; color:#a9e6bb; } .st-knapp { background:#3d3519; color:#f1dc8f; } .st-nein { background:#4a2620; color:#ffb4a6; }
+  </style>
+  <section class="karte rechner">
+    <h2>Ich will fahren</h2>
+    <div class="zwei">
+      <div><label for="f-tag">Tag</label><select id="f-tag"><option value="">– kein Termin –</option><option value="0">heute</option><option value="1">morgen</option><option value="2">übermorgen</option></select></div>
+      <div><label for="f-zeit">Uhrzeit</label><input id="f-zeit" type="time" value="07:00"></div>
+    </div>
+    <label for="f-ziel">Zielwert</label>
+    <select id="f-ziel"><option value="0.05">0,0 ‰ (nüchtern)</option><option value="0.3">unter 0,3 ‰</option><option value="0.5">unter 0,5 ‰</option></select>
+    <div id="fahrt-status" class="versteckt"></div>
+  </section>
+
+  <!-- ===================== Ergebnis ===================== -->
+  <style>
+    .gross-zahl { font-size:54px; font-weight:800; text-align:center; margin:4px 0 0; font-variant-numeric:tabular-nums; }
+    .unter { color:var(--grau); text-align:center; font-size:14px; margin-bottom:10px; }
+    .erg-zeile { display:flex; justify-content:space-between; align-items:baseline; gap:10px; padding:10px 0; border-top:1px solid var(--linie); font-size:16px; }
+    .erg-zeile b { font-variant-numeric:tabular-nums; text-align:right; }
+    .erg-zeile .bereich { display:block; color:var(--grau); font-size:12px; font-weight:400; }
+    .tag { color:var(--grau); font-size:12px; font-weight:400; }
+    #probe-knopf { width:100%; margin-top:12px; padding:14px; border-radius:14px; border:1px solid var(--akzent); background:transparent; color:var(--akzent); font-size:16px; font-weight:600; }
+    #probe-box { margin-top:12px; padding:12px; border-radius:12px; background:#2b2a22; border:1px dashed var(--akzent); font-size:15px; line-height:1.45; }
+  </style>
+  <section class="karte rechner" id="ergebnis">
+    <h2 id="erg-titel">Ergebnis</h2>
+    <div class="gross-zahl" id="erg-zahl">–</div>
+    <div class="unter" id="erg-unter">Noch nichts eingetragen.</div>
+    <div id="erg-zeilen"></div>
+    <button id="probe-knopf" class="versteckt">🤔 Geht noch eins?</button>
+    <div id="probe-box" class="versteckt"></div>
+    <p class="klein" style="margin-top:12px">Wahrscheinlicher Wert, darunter der Bereich bei schnellerem bzw. langsamerem Abbau. Für die Fahrentscheidung zählt der ungünstige Fall. Schätzung aus einem Modell, keine Messung.</p>
+  </section>
+
+  <!-- ===================== Kurve ===================== -->
+  <style>
+    #kurve-svg { width:100%; height:auto; display:block; margin-top:8px; }
+    #kurve-svg text { fill:var(--grau); font-size:10px; font-family:-apple-system,system-ui,sans-serif; }
+  </style>
+  <details class="karte rechner" id="kurve-karte">
+    <summary class="kopf"><span>📈 Kurve</span><span class="klein" style="text-transform:none;letter-spacing:0">antippen zum Zeigen</span></summary>
+    <svg id="kurve-svg" viewBox="0 0 340 190" role="img" aria-label="Promillekurve über die Zeit"></svg>
+  </details>
+
+  <!-- ===================== Testlabor ===================== -->
+  <style>
+    table { width:100%; border-collapse:collapse; font-size:13px; margin-top:8px; font-variant-numeric:tabular-nums; }
+    th, td { padding:6px 4px; text-align:left; border-top:1px solid var(--linie); } th { color:var(--grau); font-weight:500; }
+  </style>
+  <details class="karte rechner">
+    <summary class="kopf"><span>🧪 Testlabor</span></summary>
+    <p class="klein">Vergleich mit promillerechner.de (Abfragen vom 10.12.2026): Basis 180 cm, 71 kg, 38 J., Mann, Magen leer, 19–22 Uhr, 3 × 0,5 l Bier mit 5,3 %. Pro Test ist eine Sache geändert. Unser Modell rechnet hier mit Abbau 0,15 ‰/h. Ziel: im Schnitt knapp unter dem Vorbild, das beim stern-TV-Test ~10 % über der Blutprobe lag.</p>
+    <table><thead><tr><th>Test</th><th>Max PR</th><th>Max wir</th><th>Abw.</th></tr></thead><tbody id="testlabor"></tbody></table>
+    <h2 style="margin-top:18px">Fallstudien: Trinkversuche mit Blutmessung</h2>
+    <p class="klein">Gemessene Spitzenwerte (Mittel der Versuchspersonen) aus veröffentlichten Studien, umgerechnet in ‰. Profile sind Studienmittel oder Annahmen, wenn die Studie keine angibt. Grün ±10 %, gelb ±20 %.</p>
+    <table><thead><tr><th>Studie</th><th>Gemessen</th><th>Wir</th><th>Abw.</th></tr></thead><tbody id="fallstudien"></tbody></table>
+  </details>
+
+</main>
+
+<!-- =====================================================================
+     JAVASCRIPT TEIL A: DIE RECHEN-ENGINE
+     ===================================================================== -->
+<script>
+// =====================================================================
+// RECHEN-ENGINE (Etappe 3/4)
+// Weiß nichts vom Bildschirm. Bekommt Person + Ereignisse, liefert Kurven.
+// =====================================================================
+
+// Magen: Füllung 0 (leer) bis 1 (voll) -> Aufnahmegeschwindigkeit ka (pro Stunde)
+// und Anteil F, der im Blut ankommt. Kalibriert gegen promillerechner.de (71,5-kg-Reihe).
+const MAGEN_STUFEN = [
+  { f: 0.00, ka: 4.0, F: 1.00 },
+  { f: 0.25, ka: 3.0, F: 0.98 },
+  { f: 0.50, ka: 2.4, F: 0.96 },
+  { f: 0.75, ka: 2.0, F: 0.94 },
+  { f: 1.00, ka: 1.6, F: 0.92 },
+];
+const SKALA = { leer: 0, q14: 0.25, q12: 0.5, q34: 0.75, voll: 1 };
+
+// Mahlzeiten: wie voll sie den Magen machen und wie lange sie wirken (Minuten).
+// Grobe Annahmen, keine Messwerte.
+const MAHLZEITEN = {
+  klein:    { f: 0.25, dauer: 60,  name: "Kleiner Snack" },
+  snack:    { f: 0.50, dauer: 120, name: "Snack" },
+  mahlzeit: { f: 0.80, dauer: 210, name: "Mahlzeit" },
+  fest:     { f: 1.00, dauer: 330, name: "Festessen" },
+};
+
+// Trinkgewohnheit -> Abbau in ‰/h (bei 1 ‰)
+const GEWOHNHEIT = { selten: 0.13, gelegentlich: 0.14, regelmaessig: 0.147, viel: 0.16 }; // regelmäßig so gewählt: 4 Pils leerer Magen → sicher ab 12,5 h
+const SPITZE_K = 0.5;    // Anflutungsspitze: Anteil, der bei starken Getränken kurz zusätzlich im Blut auftaucht
+const SPITZE_TAU = 20;   // ... und mit dieser Zeitkonstante (Min.) wieder verschwindet
+const KM = 0.08;          // Michaelis-Konstante in ‰
+const BAND_BETA = 0.015;  // Abbau im günstigen Fall: + 0,015
+const BAND_BETA_LANGSAM = 0.025; // Abbau im ungünstigen Fall: − 0,025 (vorsichtiger, zählt für die Fahrt)
+const BAND_F = 0.015;     // Unsicherheit bei der Aufnahme (±)
+
+function watson(p) { // Watson, Liter
+  if (p.geschlecht === "w") return -2.097 + 0.1069 * p.groesse + 0.2466 * p.gewicht;
+  return 2.447 - 0.09516 * p.alter + 0.1074 * p.groesse + 0.3362 * p.gewicht;
+}
+// Mit bekanntem Körperfett: fettfreie Masse besteht zu ~73 % aus Wasser (Pace & Rathbun)
+function koerperwasser(p) {
+  const kf = Number(p.koerperfett);
+  return kf >= 3 && kf <= 60 ? 0.73 * p.gewicht * (1 - kf / 100) : watson(p);
+}
+
+function magenWerte(f) { // zwischen den Stufen geradlinig interpolieren
+  f = Math.max(0, Math.min(1, f));
+  for (let i = 1; i < MAGEN_STUFEN.length; i++) {
+    const a = MAGEN_STUFEN[i - 1], b = MAGEN_STUFEN[i];
+    if (f <= b.f) {
+      const x = (f - a.f) / (b.f - a.f);
+      return { ka: a.ka + x * (b.ka - a.ka), F: a.F + x * (b.F - a.F) };
+    }
+  }
+  return MAGEN_STUFEN[MAGEN_STUFEN.length - 1];
+}
+
+// Magenfüllung zur Minute t. Startfüllung hält 3 h und läuft dann über 3 h aus.
+function fuellung(t, plan) {
+  let f = 0;
+  if (plan.startMagen > 0) {
+    const seit = t - plan.beginn;
+    f += seit <= 180 ? plan.startMagen : plan.startMagen * Math.max(0, 1 - (seit - 180) / 180);
+  }
+  for (const e of plan.mahlzeiten) {
+    if (t < e.t) continue;
+    const m = e.f !== undefined ? e : MAHLZEITEN[e.typ]; // zusammengestelltes Essen bringt f/dauer selbst mit
+    f += m.f * Math.max(0, 1 - (t - e.t) / m.dauer);
+  }
+  return Math.min(1, f);
+}
+
+// plan = { beginn, startMagen (0..1), getraenke:[{t, gramm, dauer, kaFaktor}], mahlzeiten:[{t, typ}] }
+// Zeiten in Minuten (beliebiger Nullpunkt). Liefert {t0, c:[Promille je Minute]}.
+function simuliere(p, plan, beta, fKorr = 0) {
+  const umrechnung = 0.8 / (1.055 * koerperwasser(p));
+  const vmax = beta * (KM + 1);
+  const g = plan.getraenke;
+  if (!g.length) return { t0: plan.beginn, c: [0] };
+  const t0 = Math.min(plan.beginn, ...g.map(x => x.t));
+  const letzteZufuhr = Math.max(...g.map(x => x.t + x.dauer));
+  let imMagen = 0, imMagenStark = 0, c = 0, spitze = 0, kaGewicht = 0;
+  const abkling = Math.exp(-1 / SPITZE_TAU);
+  const kurve = [];
+  for (let t = t0; t < letzteZufuhr + 72 * 60; t++) {
+    let zufuhr = 0, kaSumme = 0;
+    for (const d of g) {
+      if (t >= d.t && t < d.t + d.dauer) { const z = d.gramm / d.dauer; zufuhr += z; kaSumme += z * d.kaFaktor; if (d.stark) imMagenStark += z; }
+    }
+    // Getränkeart wirkt als gewichteter Mittelwert auf die Aufnahmegeschwindigkeit
+    kaGewicht = (kaGewicht * imMagen + kaSumme) / Math.max(1e-9, imMagen + zufuhr) || 1;
+    imMagen += zufuhr;
+    const m = magenWerte(fuellung(t, plan));
+    const rate = m.ka * kaGewicht / 60;
+    const insBlut = imMagen * rate, insStark = imMagenStark * rate;
+    imMagen -= insBlut; imMagenStark -= insStark;
+    const F = Math.min(1, m.F + fKorr);
+    c += insBlut * F * umrechnung;
+    c -= (vmax * c / (KM + c)) / 60;
+    if (c < 0) c = 0;
+    // Schnell aufgenommener starker Alkohol ist kurz höher im Blut, bevor er sich im Körper verteilt hat
+    spitze = spitze * abkling + insStark * F * umrechnung * SPITZE_K * (1 - abkling) * SPITZE_TAU;
+    kurve.push(c + spitze);
+    if (t > letzteZufuhr + 30 && c < 0.001 && imMagen < 0.01) break;
+  }
+  return { t0, c: kurve };
+}
+
+// Drei Läufe: wahrscheinlich, günstig (schneller Abbau), ungünstig (langsamer Abbau)
+function simuliereBereich(p, plan, beta) {
+  return {
+    mitte: simuliere(p, plan, beta),
+    tief:  simuliere(p, plan, beta + BAND_BETA, -BAND_F),
+    hoch:  simuliere(p, plan, Math.max(0.08, beta - BAND_BETA_LANGSAM), +BAND_F),
+  };
+}
+
+// Hilfsfunktionen zum Auslesen einer Kurve
+function wertBei(k, t) { const i = t - k.t0; return i < 0 ? 0 : i >= k.c.length ? 0 : k.c[i]; }
+function maximum(k) { let i = 0; k.c.forEach((v, j) => { if (v > k.c[i]) i = j; }); return { c: k.c[i], t: k.t0 + i }; }
+// Ab wann dauerhaft unter der Schwelle (letzte Minute darüber + 1); null = nie darüber
+function unterAb(k, schwelle) {
+  for (let i = k.c.length - 1; i >= 0; i--) if (k.c[i] >= schwelle) return k.t0 + i + 1;
+  return null;
+}
+
+if (typeof module !== "undefined") module.exports = {
+  MAGEN_STUFEN, SKALA, MAHLZEITEN, GEWOHNHEIT, koerperwasser, watson, magenWerte, fuellung,
+  simuliere, simuliereBereich, wertBei, maximum, unterAb,
+};
+
+</script>
+
+<!-- =====================================================================
+     JAVASCRIPT TEIL B: DATEN (Getränke, Tempo, Texte)
+     ===================================================================== -->
+<script>
+// Getränkekatalog: ml, Alkohol %, Standard-Trinktempo, kaFaktor (wie schnell ins Blut, 1 = normal)
+const GETRAENKE = { // eine Zeile pro Sorte, ml = Standardglas (änderbar)
+  // Bier
+  pils05:     { gruppe: "Bier", name: "Pils",            ml: 500, pct: 4.8, tempo: "normal" },
+  export05:   { gruppe: "Bier", name: "Export/Helles",   ml: 500, pct: 5.2, tempo: "normal" },
+  weizen05:   { gruppe: "Bier", name: "Weizen",          ml: 500, pct: 5.4, tempo: "normal" },
+  schwarz05:  { gruppe: "Bier", name: "Schwarzbier",     ml: 500, pct: 4.9, tempo: "normal" },
+  koelsch02:  { gruppe: "Bier", name: "Kölsch",          ml: 200, pct: 4.8, tempo: "zuegig" },
+  mass:       { gruppe: "Bier", name: "Festbier/Märzen", ml: 1000, pct: 6.0, tempo: "gemuetlich" },
+  bock05:     { gruppe: "Bier", name: "Bockbier",        ml: 500, pct: 7.0, tempo: "normal" },
+  dbock05:    { gruppe: "Bier", name: "Doppelbock",      ml: 500, pct: 7.5, tempo: "gemuetlich" },
+  radler05:   { gruppe: "Bier", name: "Radler",          ml: 500, pct: 2.5, tempo: "normal" },
+  cider:      { gruppe: "Bier", name: "Cider",           ml: 330, pct: 5.0, tempo: "normal", ka: 1.1 },
+  alkfrei05:  { gruppe: "Bier", name: "Alkoholfrei",     ml: 500, pct: 0.5, tempo: "normal" },
+  // Wein & Co
+  wein02:     { gruppe: "Wein & Co", name: "Wein",         ml: 200, pct: 12,  tempo: "gemuetlich" },
+  rose02:     { gruppe: "Wein & Co", name: "Rosé",         ml: 200, pct: 11.5, tempo: "gemuetlich" },
+  schorle:    { gruppe: "Wein & Co", name: "Weinschorle",  ml: 250, pct: 6,   tempo: "normal", ka: 1.1 },
+  sekt01:     { gruppe: "Wein & Co", name: "Sekt/Prosecco", ml: 100, pct: 11, tempo: "zuegig", ka: 1.2 },
+  champ01:    { gruppe: "Wein & Co", name: "Champagner",   ml: 100, pct: 12,  tempo: "zuegig", ka: 1.2 },
+  gluehwein:  { gruppe: "Wein & Co", name: "Glühwein",     ml: 200, pct: 9.5, tempo: "normal" },
+  alcopop:    { gruppe: "Wein & Co", name: "Alcopop",      ml: 275, pct: 5,   tempo: "zuegig", ka: 1.1 },
+  // Schnaps & Likör
+  schnaps2:   { gruppe: "Schnaps & Likör", name: "Schnaps (allg.)", ml: 20, pct: 40, tempo: "ex" },
+  wodka2:     { gruppe: "Schnaps & Likör", name: "Wodka",        ml: 20, pct: 40, tempo: "ex" },
+  korn2:      { gruppe: "Schnaps & Likör", name: "Korn",         ml: 20, pct: 32, tempo: "ex" },
+  obstler2:   { gruppe: "Schnaps & Likör", name: "Obstler",      ml: 20, pct: 40, tempo: "ex" },
+  tequila2:   { gruppe: "Schnaps & Likör", name: "Tequila",      ml: 20, pct: 38, tempo: "ex" },
+  ouzo2:      { gruppe: "Schnaps & Likör", name: "Ouzo",         ml: 20, pct: 38, tempo: "ex" },
+  kraeuter:   { gruppe: "Schnaps & Likör", name: "Kräuterlikör", ml: 20, pct: 35, tempo: "ex" },
+  weinbrand2: { gruppe: "Schnaps & Likör", name: "Weinbrand",    ml: 20, pct: 36, tempo: "zuegig" },
+  rum4:       { gruppe: "Schnaps & Likör", name: "Rum",          ml: 40, pct: 40, tempo: "zuegig" },
+  gin4:       { gruppe: "Schnaps & Likör", name: "Gin",          ml: 40, pct: 40, tempo: "zuegig" },
+  whisky:     { gruppe: "Schnaps & Likör", name: "Whisky",       ml: 40, pct: 40, tempo: "gemuetlich", ka: 0.9 },
+  pastis:     { gruppe: "Schnaps & Likör", name: "Pastis",       ml: 40, pct: 45, tempo: "zuegig", ka: 0.9 },
+  amaretto2:  { gruppe: "Schnaps & Likör", name: "Amaretto",     ml: 20, pct: 28, tempo: "ex" },
+  eierlikoer: { gruppe: "Schnaps & Likör", name: "Eierlikör",    ml: 20, pct: 20, tempo: "ex", ka: 1.1 },
+  cremelik4:  { gruppe: "Schnaps & Likör", name: "Sahnelikör",   ml: 40, pct: 17, tempo: "zuegig" },
+  // frei
+  mix:        { gruppe: "Longdrinks & Spritz", name: "🍹 Selbst mixen …", ml: 240, pct: 6.7, tempo: "normal" },
+  eigen:      { gruppe: "Sonstiges", name: "Eigenes Getränk …", ml: 330, pct: 5, tempo: "normal" },
+};
+const katalogGetraenk = id => id !== "eigen" && id !== "mix";
+// Alte Einträge (frühere Versionen hatten Sorten doppelt mit Größe) auf Sorte + Glasgröße umstellen
+const ALT_IDS = { pils033: ["pils05", 330], pils04: ["pils05", 400], wein01: ["wein02", 100], schnaps4: ["schnaps2", 40],
+                  wodka4: ["wodka2", 40], jaeger2: ["kraeuter", 20], pastisw: ["ld_pastis", 0] };
+function migriere(z) {
+  const um = e => {
+    if (ALT_IDS[e.id]) { const [id, ml] = ALT_IDS[e.id]; if (!e.groesse) e.groesse = ml; e.id = id; if (!Number(e.groesse) || Number(e.groesse) === GETRAENKE[id].ml) delete e.groesse; }
+    if (e.id === "longdrink") { e.id = "mix"; e.mix = { sp: "wodka", cl: 4, mischer: "cola", mml: 200 }; }
+  };
+  ((z.detail || {}).eintraege || []).forEach(e => { if (e.art === "g") um(e); });
+  if (z.detail && z.detail.magen === "leer") z.detail.magen = "auto"; // rechnet identisch, zeigt aber das Essen an
+  ((z.schnell || {}).zeilen || []).forEach(um);
+  return z;
+}
+// Baukasten für Mischgetränke
+const SPIRITUOSEN = {
+  wodka: { name: "Wodka", pct: 40 }, rum: { name: "Rum", pct: 40 }, gin: { name: "Gin", pct: 40 }, whisky: { name: "Whisky", pct: 40 },
+  tequila: { name: "Tequila", pct: 38 }, korn: { name: "Korn", pct: 32 }, weinbrand: { name: "Weinbrand", pct: 36 },
+  pastis: { name: "Pastis", pct: 45 }, kraeuter: { name: "Kräuterlikör", pct: 35 }, amaretto: { name: "Amaretto", pct: 28 },
+  likoer: { name: "Likör (allg.)", pct: 20 }, aperitif: { name: "Aperol", pct: 11 }, campari: { name: "Campari", pct: 25 },
+  kaffeelikoer: { name: "Kaffeelikör", pct: 20 }, orangenlikoer: { name: "Orangenlikör (Triple Sec)", pct: 40 },
+  cachaca: { name: "Cachaça", pct: 40 }, wermut: { name: "Wermut", pct: 15 }, kokoslikoer: { name: "Kokoslikör", pct: 21 },
+  sambuca: { name: "Sambuca", pct: 38 }, eierlikoer: { name: "Eierlikör", pct: 20 },
+};
+const MISCHER = {
+  keiner:   { name: "nichts (pur)", co2: false, pct: 0 },
+  cola:     { name: "Cola", co2: true, pct: 0 },     energy: { name: "Energy", co2: true, pct: 0 },
+  tonic:    { name: "Tonic", co2: true, pct: 0 },    limo:   { name: "Limo/Sprite", co2: true, pct: 0 },
+  ginger:   { name: "Ginger Ale", co2: true, pct: 0 }, soda: { name: "Soda/Sprudel", co2: true, pct: 0 },
+  wasser:   { name: "Wasser (still)", co2: false, pct: 0 }, saft: { name: "Saft", co2: false, pct: 0 },
+  prosecco: { name: "Prosecco/Sekt", co2: true, pct: 11 },
+  champagner: { name: "Champagner", co2: true, pct: 12 },
+  gluehwein: { name: "Glühwein", co2: false, pct: 9.5 }, espresso: { name: "Espresso/Kaffee", co2: false, pct: 0 },
+  sahne: { name: "Sahne/Milch", co2: false, pct: 0 },
+};
+const STANDARD_MIX = { teile: [{ sp: "wodka", cl: 4 }], mischer: "energy", mml: 200 };
+// Mix in einheitliche Form bringen (ältere Mixe hatten nur eine Spirituose) – liefert immer eine Kopie
+function normMix(m) {
+  m = m || STANDARD_MIX;
+  const teile = m.teile ? m.teile.map(t => ({ sp: t.sp, cl: Number(t.cl) })) : m.sp ? [{ sp: m.sp, cl: Number(m.cl) || 4 }] : [];
+  return { teile, mischer: m.mischer || "keiner", mml: Number(m.mml) || 0, extra: (m.extra || []).map(x => ({ m: x.m, ml: Number(x.ml) })) };
+}
+// Aus den Zutaten Menge, Alkoholgehalt und Aufnahme-Faktor berechnen
+function mixZahlen(m) {
+  m = normMix(m);
+  let ml = 0, alk = 0, co2 = false;
+  m.teile.forEach(t => { const sp = SPIRITUOSEN[t.sp] || SPIRITUOSEN.wodka; ml += t.cl * 10; alk += t.cl * 10 * sp.pct / 100; });
+  const dazu = (m.mischer !== "keiner" && m.mml > 0 ? [{ m: m.mischer, ml: m.mml }] : []).concat(m.extra);
+  dazu.forEach(x => { const mi = MISCHER[x.m] || MISCHER.wasser; ml += x.ml; alk += x.ml * mi.pct / 100; if (mi.co2 && x.ml > 0) co2 = true; });
+  ml = Math.max(1, ml);
+  const pct = alk / ml * 100;
+  let ka = pct > 30 ? 0.9 : pct >= 15 ? 1.05 : 1;   // pur bremst den Magen, 15–30 % geht am schnellsten
+  if (co2) ka *= 1.15;                              // Kohlensäure beschleunigt (Annahme)
+  return { ml, pct, ka, co2 };
+}
+function mixWerte(m) {
+  m = normMix(m);
+  const sp = m.teile.map(t => `${(SPIRITUOSEN[t.sp] || SPIRITUOSEN.wodka).name} ${komma(t.cl, t.cl % 1 ? 1 : 0)} cl`).join(" + ");
+  const mi = m.mischer !== "keiner" && m.mml > 0 ? `${m.mml} ml ${MISCHER[m.mischer].name}` : "";
+  return Object.assign(mixZahlen(m), { name: sp && mi ? sp + " + " + mi : sp ? sp + " pur" : mi || "Mix" });
+}
+
+// ---------- Longdrink- und Cocktailkarte: Rezepte (cl Spirituose, ml Rest) ----------
+// Eis-Schmelzwasser ist bei geschüttelten/gerührten Drinks als "wasser" dabei
+const REZEPTE = {
+  "Longdrinks & Spritz": {
+    ld_wodka_e:  ["Wodka-E",           [["wodka", 4]], "energy", 200],
+    ld_cuba:     ["Cuba Libre / Rum-Cola", [["rum", 4]], "cola", 200],
+    ld_gin:      ["Gin Tonic",         [["gin", 4]], "tonic", 200],
+    ld_whisky:   ["Whisky-Cola",       [["whisky", 4]], "cola", 200],
+    ld_wodka_o:  ["Wodka-O",           [["wodka", 4]], "saft", 200],
+    ld_kraeuter: ["Kräuterlikör-E",    [["kraeuter", 4]], "energy", 200],
+    ld_mule:     ["Moscow Mule",       [["wodka", 5]], "ginger", 150, [["saft", 10]]],
+    ld_campari:  ["Campari-O",         [["campari", 4]], "saft", 150],
+    ld_pastis:   ["Pastis mit Wasser", [["pastis", 4]], "wasser", 200],
+    aperol:      ["Aperol Spritz",     [["aperitif", 6]], "prosecco", 90, [["soda", 30]]],
+    hugo:        ["Hugo",              [], "prosecco", 150, [["saft", 20], ["soda", 50]]],
+    ld_glueh:    ["Glühwein mit Schuss", [["rum", 2]], "gluehwein", 200],
+  },
+  "Cocktails": {
+    c_espresso:  ["Espresso Martini",  [["wodka", 5], ["kaffeelikoer", 2.5]], "espresso", 30, [["wasser", 20]]],
+    c_mojito:    ["Mojito",            [["rum", 5]], "soda", 100, [["saft", 30]]],
+    c_caipi:     ["Caipirinha",        [["cachaca", 5]], "saft", 40, [["wasser", 40]]],
+    c_pina:      ["Piña Colada",       [["rum", 5]], "saft", 100, [["sahne", 30]]],
+    c_longisland:["Long Island Iced Tea", [["wodka", 1.5], ["gin", 1.5], ["rum", 1.5], ["tequila", 1.5], ["orangenlikoer", 1.5]], "cola", 100, [["saft", 30]]],
+    c_margarita: ["Margarita",         [["tequila", 5], ["orangenlikoer", 2]], "saft", 20, [["wasser", 20]]],
+    c_daiquiri:  ["Daiquiri",          [["rum", 5]], "saft", 25, [["wasser", 20]]],
+    c_cosmo:     ["Cosmopolitan",      [["wodka", 4], ["orangenlikoer", 1.5]], "saft", 45, [["wasser", 20]]],
+    c_maitai:    ["Mai Tai",           [["rum", 6], ["orangenlikoer", 1.5]], "saft", 35, [["wasser", 20]]],
+    c_sotb:      ["Sex on the Beach",  [["wodka", 4], ["likoer", 2]], "saft", 80],
+    c_sunrise:   ["Tequila Sunrise",   [["tequila", 4.5]], "saft", 105],
+    c_white:     ["White Russian",     [["wodka", 5], ["kaffeelikoer", 2]], "sahne", 30],
+    c_negroni:   ["Negroni",           [["gin", 3], ["campari", 3], ["wermut", 3]], "wasser", 20, [], "gemuetlich"],
+    c_oldfash:   ["Old Fashioned",     [["whisky", 6]], "wasser", 20, [], "gemuetlich"],
+    c_martini:   ["Martini (Dry)",     [["gin", 6], ["wermut", 1]], "wasser", 20, [], "gemuetlich"],
+  },
+};
+for (const [gruppe, liste] of Object.entries(REZEPTE))
+  for (const [id, [name, teile, mischer, mml, extra, tempo]] of Object.entries(liste)) {
+    const rezept = { teile: teile.map(([sp, cl]) => ({ sp, cl })), mischer, mml, extra: (extra || []).map(([m, ml]) => ({ m, ml })) };
+    const z = mixZahlen(rezept);
+    GETRAENKE[id] = { gruppe, name, ml: Math.round(z.ml), pct: z.pct, ka: z.ka, tempo: tempo || "normal", rezept };
+  }
+// Reihenfolge der Gruppen in der Auswahl
+const GRUPPEN = ["Bier", "Wein & Co", "Longdrinks & Spritz", "Cocktails", "Schnaps & Likör", "Sonstiges"];
+Object.entries(GETRAENKE).sort((a, b) => GRUPPEN.indexOf(a[1].gruppe) - GRUPPEN.indexOf(b[1].gruppe))
+  .forEach(([id, g]) => { delete GETRAENKE[id]; GETRAENKE[id] = g; });
+const TEMPO = {
+  ex:         { min: 2,  name: "auf ex" },
+  zuegig:     { min: 15, name: "zügig (~15 min)" },
+  normal:     { min: 30, name: "normal (~30 min)" },
+  gemuetlich: { min: 60, name: "gemütlich (~60 min)" },
+};
+const MAGEN_TEXT = {
+  leer: ["leer", "Letzte Mahlzeit vor über 4 Stunden, Magen knurrt."],
+  q14:  ["¼ voll", "Kleiner Snack in der letzten Stunde, oder Essen vor 3–4 Stunden."],
+  q12:  ["½ voll", "Normale Mahlzeit vor 2–3 Stunden."],
+  q34:  ["¾ voll", "Normale Mahlzeit in der letzten Stunde."],
+  voll: ["voll", "Gerade richtig gegessen, Hose spannt."],
+};
+const ESSEN_TEXT = {
+  klein:    "Paar Plätzchen, Handvoll Nüsse, Mandarine.",
+  snack:    "Belegtes Brötchen, Stück Stollen, Kaffee & Kuchen.",
+  mahlzeit: "Normales Mittag- oder Abendessen, ein Teller.",
+  fest:     "Gans mit Klößen und Rotkohl, Nachschlag, Dessert.",
+};
+// Speisekarte für den Essen-Reiter: kcal und Fett (g) pro Portion – grobe typische Werte
+const SPEISEN = {
+  "Imbiss": {
+    doener: ["Döner", 650, 30], duerum: ["Dürüm", 700, 32], currypommes: ["Currywurst mit Pommes", 800, 45],
+    curry: ["Currywurst", 450, 35], bratwurst: ["Bratwurst im Brötchen", 400, 25], bockwurst: ["Bockwurst", 250, 22],
+    pommes: ["Pommes", 400, 20], burger: ["Burger", 550, 28], pizza: ["Pizza (ganz)", 900, 35], pizzastueck: ["Pizzastück", 300, 12],
+    haehnchen: ["Halbes Hähnchen", 600, 38], leberkaese: ["Leberkäsbrötchen", 450, 28], fischbroetchen: ["Fischbrötchen", 300, 12],
+  },
+  "Festtage": {
+    kartoffelsalat: ["Kartoffelsalat mit Würstchen", 650, 40], gans: ["Gans mit Klößen & Rotkohl", 1100, 55],
+    ente: ["Ente mit Klößen", 1000, 50], rouladen: ["Rouladen mit Klößen", 900, 40], karpfen: ["Karpfen mit Kartoffeln", 600, 30],
+    raclette: ["Raclette (Abend)", 1100, 65], fondue: ["Fondue (Abend)", 1000, 55], stollen: ["Stollen (Scheibe)", 200, 8],
+    plaetzchen: ["Plätzchen (5 Stück)", 250, 12], lebkuchen: ["Lebkuchen", 150, 4],
+  },
+  "Sommer & Grill": {
+    grillwurst: ["Grillwurst (Thüringer)", 300, 25], steak: ["Nackensteak", 450, 30], grillhaehnchen: ["Hähnchenspieß", 250, 8],
+    grillkaese: ["Grillkäse / Halloumi", 330, 26], maiskolben: ["Maiskolben mit Butter", 200, 8],
+    nudelsalat: ["Nudelsalat (Schüssel)", 450, 25], kartoffelsalat_s: ["Kartoffelsalat (Schüssel)", 350, 20],
+    baguette: ["Kräuterbutter-Baguette", 300, 15], grillgemuese: ["Grillgemüse", 150, 9],
+    flammkuchen: ["Flammkuchen", 750, 38], brezel: ["Brezel", 230, 3], steckerlfisch: ["Steckerlfisch", 400, 22],
+    wassermelone: ["Wassermelone (2 Stücke)", 90, 0], eis: ["Eis (2 Kugeln)", 230, 12], softeis: ["Eisbecher", 450, 22],
+  },
+  "Alltag & Hausmannskost": {
+    schnitzel: ["Schnitzel mit Pommes", 1000, 55], nudeln: ["Nudeln mit Soße", 700, 22], bratkartoffeln: ["Bratkartoffeln mit Ei", 600, 30],
+    eintopf: ["Eintopf", 450, 18], suppe: ["Suppe (Teller)", 250, 10], abendbrot: ["Abendbrot (2 Scheiben)", 400, 16],
+    broetchen: ["Belegtes Brötchen", 300, 12], salat: ["Salat", 150, 8],
+    bolognese: ["Spaghetti Bolognese", 750, 25], carbonara: ["Spaghetti Carbonara", 850, 38], lasagne: ["Lasagne", 700, 35],
+    gulasch: ["Gulasch mit Nudeln", 750, 30], frikadellen: ["Frikadellen mit Kartoffeln", 700, 38],
+    hackbraten: ["Hackbraten mit Kartoffeln", 750, 40], haehnchenreis: ["Hähnchen mit Reis", 600, 15],
+    chili: ["Chili con Carne", 550, 22], kassler: ["Kassler mit Sauerkraut", 650, 32], fischstaebchen: ["Fischstäbchen mit Kartoffeln", 550, 22],
+    bratwurstpueree: ["Bratwurst mit Kartoffelbrei", 750, 45], wraps: ["Wraps (2 Stück)", 600, 25], toast: ["Toast Hawaii (2)", 500, 22],
+    muesli: ["Müsli mit Milch", 350, 10], brot: ["Brot mit Butter (Scheibe)", 150, 6],
+  },
+  "Vegetarisch": {
+    pastatomate: ["Nudeln mit Tomatensoße", 600, 12], pastapesto: ["Nudeln mit Pesto", 750, 32], kaesespaetzle: ["Käsespätzle", 900, 45],
+    gemueselasagne: ["Gemüselasagne", 600, 28], risotto: ["Risotto", 650, 22], gemuesecurry: ["Gemüsecurry mit Reis", 650, 22],
+    linsen: ["Linsencurry / Dal mit Reis", 600, 15], ofengemuese: ["Ofengemüse mit Feta", 500, 30],
+    kartoffelauflauf: ["Kartoffelgratin", 650, 38], kartoffelquark: ["Pellkartoffeln mit Quark", 450, 12],
+    reibekuchen: ["Kartoffelpuffer (3)", 450, 22], pizzamarg: ["Pizza Margherita", 800, 28], falafel: ["Falafel-Teller", 650, 30],
+    halloumiwrap: ["Halloumi-Wrap", 650, 32], gemuesepfanne: ["Gemüsepfanne mit Reis", 500, 15], eierpfanne: ["Rührei (3 Eier) mit Brot", 450, 25],
+    pfannkuchen: ["Pfannkuchen (2)", 500, 18], gemuesesuppe: ["Gemüsesuppe mit Brot", 350, 10], bowl: ["Buddha Bowl", 600, 25],
+  },
+  "Snacks": {
+    chips: ["Chips (½ Tüte)", 530, 34], erdnuesse: ["Erdnüsse (Handvoll)", 300, 25], salzstangen: ["Salzstangen (Handvoll)", 120, 1],
+    kaese: ["Käsewürfel", 200, 16], schoki: ["Schokolade (½ Tafel)", 270, 15], obst: ["Obst", 80, 0], kuchen: ["Stück Kuchen", 350, 15],
+  },
+};
+const SPEISE = {}; for (const gr of Object.values(SPEISEN)) Object.assign(SPEISE, gr);
+// Aus der Zusammenstellung: Magenfüllung f (0..1) und wie lange sie wirkt (Min.).
+// Annahmen: ~800 kcal füllen den Magen, er leert ~2,8 kcal pro Minute, viel Fett bremst etwas länger.
+function essenWirkung(teile) {
+  let kcal = 0, fett = 0;
+  (teile || []).forEach(t => { const s = SPEISE[t.id]; if (s) { kcal += s[1] * t.n; fett += s[2] * t.n; } });
+  if (!kcal) return { kcal: 0, fett: 0, f: 0, dauer: 0 };
+  const fettAnteil = fett * 9 / kcal;
+  const dauer = Math.round(Math.min(360, Math.max(45, kcal / 2.8)) * (1 + Math.max(-0.1, Math.min(0.15, (fettAnteil - 0.35) * 0.8))));
+  return { kcal, fett, f: Math.min(1, kcal / 800), dauer, fettAnteil };
+}
+// 0.5 -> "½", 1.5 -> "1½", 2 -> "2"
+const anzahlText = n => (Math.floor(n) || "") + (n % 1 ? "½" : "");
+const essenName = e => e.teile
+  ? e.teile.map(t => (t.n !== 1 ? anzahlText(t.n) + "× " : "") + (SPEISE[t.id] || ["?"])[0]).join(", ")
+  : MAHLZEITEN[e.typ].name;
+const GEWOHNHEIT_TEXT = {
+  selten:       "Weniger als 1 Trinktag pro Woche (z. B. Bier auf Geburtstagen).",
+  gelegentlich: "1–3 Trinktage, bis ~100 g Alkohol pro Woche (z. B. 2–3 Bier am Wochenende).",
+  regelmaessig: "Fast täglich, ~100–300 g pro Woche (z. B. 1 Bier täglich, am Wochenende mehr).",
+  viel:         "Über ~300 g pro Woche (z. B. täglich mehrere).",
+};
+</script>
+
+<!-- =====================================================================
+     JAVASCRIPT TEIL C: ZUSTAND + SPEICHERN
+     Alles, was du eingibst, steckt in einem einzigen Objekt "zustand".
+     ===================================================================== -->
+<script>
+const STANDARD = {
+  version: 1, geaendert: 0, modus: "detail",
+  profil: { groesse: 175, gewicht: 75, alter: 30, geschlecht: "m", gewohnheit: "gelegentlich" },
+  schnell: { start: "19:00", ende: "22:00", magen: "leer", zeilen: [{ id: "pils05", anzahl: 3, ml: 330, pct: 5 }] },
+  detail: { magen: "auto", eintraege: [] },
+  fahrt: { tag: "", zeit: "07:00", ziel: "0.05" },
+  mixe: [], // gemerkte Mischgetränke, neueste zuerst
+  tagebuch: [], // abgeschlossene Abende, neueste zuerst
+  letzteSicherung: 0,
+};
+let zustand = JSON.parse(JSON.stringify(STANDARD));
+
+// 1. Schnell: was dieses Gerät zuletzt hatte
+try { const s = localStorage.getItem("promillerechner"); if (s) zustand = migriere(Object.assign(zustand, JSON.parse(s))); } catch (e) {}
+
+// 2. Sicher: die private Datenbank in deinem Claude-Konto
+let dbDoc = null, dbBereit = false, schreibt = Promise.resolve(), schreibTimer = null;
+const status = text => { document.getElementById("speicher-status").textContent = text; };
+
+async function verbindeDatenbank() {
+  if (!window.claude || !window.claude.use) { status("nur auf diesem Gerät"); return; }
+  try {
+    const db = await window.claude.use("db"), user = await window.claude.use("user");
+    if (!db || !user) { status("nur auf diesem Gerät"); return; }
+    const id = await user.id();
+    dbDoc = db.collection("data/users/" + id).doc("zustand");
+    const timer = setTimeout(() => status("offline – lokal gespeichert"), 10000);
+    dbDoc.onSnapshot(snap => {
+      clearTimeout(timer);
+      if (snap.metadata && snap.metadata.fromCache && !snap.exists) return; // noch keine echte Antwort
+      const warSchonBereit = dbBereit;
+      dbBereit = true;
+      if (snap.exists) {
+        const d = snap.data();
+        if (d.geaendert > zustand.geaendert) {
+          try { zustand = migriere(Object.assign(JSON.parse(JSON.stringify(STANDARD)), JSON.parse(d.zustand))); lokalSichern(); alleEingabenFuellen(); zeichne(); } catch (e) {}
+        } else if (zustand.geaendert > d.geaendert) speichernPlanen();
+      } else if (!warSchonBereit && zustand.geaendert > 0) speichernPlanen();
+      status("☁️ gespeichert");
+    }, () => status("offline – lokal gespeichert"));
+  } catch (e) { status("nur auf diesem Gerät"); }
+}
+
+function lokalSichern() { try { localStorage.setItem("promillerechner", JSON.stringify(zustand)); } catch (e) {} }
+
+function speichernPlanen() {
+  if (!dbDoc || !dbBereit) return;
+  clearTimeout(schreibTimer);
+  status("speichert …");
+  schreibTimer = setTimeout(() => {
+    const daten = { zustand: JSON.stringify(zustand), geaendert: zustand.geaendert };
+    schreibt = schreibt.then(() => dbDoc.set(daten)).then(() => status("☁️ gespeichert"), () => status("offline – lokal gespeichert"));
+  }, 800);
+}
+
+// Nach jeder Änderung aufrufen
+function geaendert() {
+  zustand.geaendert = Date.now();
+  lokalSichern();
+  speichernPlanen();
+  zeichne();
+}
+</script>
+
+<!-- =====================================================================
+     JAVASCRIPT TEIL D: OBERFLÄCHE
+     ===================================================================== -->
+<script>
+const $ = id => document.getElementById(id);
+const komma = (x, n = 2) => x.toFixed(n).replace(".", ",");
+const jetzt = () => Math.floor(Date.now() / 60000);           // Minuten seit 1970
+const heute0 = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return Math.floor(d.getTime() / 60000); };
+const hhmm = min => { const d = new Date(min * 60000); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); };
+const ausHHMM = s => { const [h, m] = s.split(":").map(Number); return h * 60 + m; };
+function tagText(min) {
+  const d = new Date(min * 60000); d.setHours(0, 0, 0, 0);
+  const diff = Math.round((Math.floor(d.getTime() / 60000) - heute0()) / 1440);
+  return { "-1": "gestern", 0: "", 1: "morgen", 2: "übermorgen" }[diff] ?? d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" });
+}
+const uhr = min => { const t = tagText(min); return hhmm(min) + (t ? ' <span class="tag">' + t + "</span>" : ""); };
+// Uhrzeit "HH:MM" -> Zeitpunkt, der am nächsten an "bezug" liegt (±12 h). So klappt 23:50 vs. 00:10.
+function naechsterZeitpunkt(s, bezug) {
+  const tag0 = Math.floor((bezug - (new Date(bezug * 60000).getHours() * 60 + new Date(bezug * 60000).getMinutes())));
+  let t = tag0 + ausHHMM(s);
+  if (t - bezug > 720) t -= 1440;
+  if (bezug - t > 720) t += 1440;
+  return t;
+}
+const gramm = g => g.ml * g.pct / 100 * 0.8;
+function getraenkInfo(e) { // Katalog + eigene Werte zusammenführen
+  const k = GETRAENKE[e.id] || GETRAENKE.eigen;
+  if (e.id === "mix") return Object.assign({}, k, mixWerte(e.mix));
+  if (katalogGetraenk(e.id)) {
+    const ml = Number(e.groesse) || k.ml;
+    return Object.assign({}, k, { ml, name: k.rezept ? k.name + (ml !== k.ml ? ` (${ml} ml)` : "") : k.name + " " + groesseText(ml) });
+  }
+  return e.id === "eigen" ? Object.assign({}, k, { ml: Number(e.ml), pct: Number(e.pct), name: Number(e.ml) + " ml mit " + komma(Number(e.pct), 1) + " %" }) : k;
+}
+
+// ---------- Auswahllisten einmal füllen ----------
+function fuelleSelect(el, eintraege) { el.innerHTML = eintraege.map(([v, t]) => `<option value="${v}">${t}</option>`).join(""); }
+function getraenkOptionen() {
+  const gruppen = {};
+  for (const [id, g] of Object.entries(GETRAENKE))
+    (gruppen[g.gruppe] = gruppen[g.gruppe] || []).push(`<option value="${id}">${g.name}${!katalogGetraenk(id) ? "" : g.rezept ? " · ≈ " + Math.round(g.pct) + " %" : " · " + String(g.pct).replace(".", ",") + " %"}</option>`);
+  return Object.entries(gruppen).map(([n, o]) => `<optgroup label="${n}">${o.join("")}</optgroup>`).join("");
+}
+const magenOpt = Object.entries(MAGEN_TEXT).map(([k, v]) => [k, v[0]]);
+fuelleSelect($("s-magen"), magenOpt);
+fuelleSelect($("d-magen"), [["auto", "automatisch aus deinem Essen"]].concat(magenOpt));
+fuelleSelect($("g-tempo"), Object.entries(TEMPO).map(([k, v]) => [k, v.name]));
+fuelleSelect($("e-typ"), Object.entries(MAHLZEITEN).map(([k, v]) => [k, v.name]));
+$("e-typ").value = "mahlzeit";
+$("g-art").innerHTML = getraenkOptionen();
+
+// ---------- Eingabefelder aus dem Zustand befüllen ----------
+function alleEingabenFuellen() {
+  const p = zustand.profil;
+  $("p-groesse").value = p.groesse; $("p-gewicht").value = p.gewicht; $("p-alter").value = p.alter; $("p-kf").value = p.koerperfett || ""; $("p-gewohnheit").value = p.gewohnheit;
+  $("s-start").value = zustand.schnell.start; $("s-ende").value = zustand.schnell.ende; $("s-magen").value = zustand.schnell.magen;
+  $("d-magen").value = zustand.detail.magen;
+  $("f-tag").value = zustand.fahrt.tag; $("f-zeit").value = zustand.fahrt.zeit; $("f-ziel").value = zustand.fahrt.ziel;
+}
+
+// ---------- Profil ----------
+[["p-groesse", "groesse"], ["p-gewicht", "gewicht"], ["p-alter", "alter"]].forEach(([id, feld]) =>
+  $(id).addEventListener("change", () => { zustand.profil[feld] = Number($(id).value); geaendert(); }));
+$("p-kf").addEventListener("change", () => { const v = Number($("p-kf").value); zustand.profil.koerperfett = v || 0; geaendert(); });
+$("p-gewohnheit").addEventListener("change", () => { zustand.profil.gewohnheit = $("p-gewohnheit").value; geaendert(); });
+document.querySelectorAll("[data-geschlecht]").forEach(k => k.addEventListener("click", () => { zustand.profil.geschlecht = k.dataset.geschlecht; geaendert(); }));
+function profilFehler() {
+  const p = zustand.profil;
+  if (!(p.groesse >= 120 && p.groesse <= 230)) return "Größe bitte zwischen 120 und 230 cm.";
+  if (!(p.gewicht >= 30 && p.gewicht <= 250)) return "Gewicht bitte zwischen 30 und 250 kg.";
+  if (!(p.alter >= 16 && p.alter <= 100)) return "Alter bitte zwischen 16 und 100.";
+  if (p.koerperfett && !(p.koerperfett >= 3 && p.koerperfett <= 60)) return "Körperfett bitte zwischen 3 und 60 % – oder leer lassen.";
+  return "";
+}
+
+// ---------- Modus ----------
+document.querySelectorAll("[data-modus]").forEach(k => k.addEventListener("click", () => { zustand.modus = k.dataset.modus; probe = null; geaendert(); }));
+
+// ---------- Schnellmodus ----------
+["s-start", "s-ende", "s-magen"].forEach(id => $(id).addEventListener("change", () => {
+  zustand.schnell[{ "s-start": "start", "s-ende": "ende", "s-magen": "magen" }[id]] = $(id).value; geaendert(); }));
+$("s-plus").addEventListener("click", () => { zustand.schnell.zeilen.push({ id: "pils05", anzahl: 1, ml: 330, pct: 5 }); geaendert(); });
+
+// ---------- Kombi-Felder: Zahl tippen ODER Drehrad (⇅) ----------
+// Ein unsichtbares Auswahlfeld liegt über dem ⇅-Knopf. Auf dem iPhone öffnet ein Tipp darauf das Drehrad.
+const reihe = (von, bis, schritt) => { const a = []; for (let v = von; v <= bis + 1e-9; v += schritt) a.push(Math.round(v * 10) / 10); return a; };
+const RAD_WERTE = {
+  kf: reihe(5, 45, 0.5),
+  groesse: reihe(140, 215, 1), gewicht: reihe(40, 160, 0.5), alter: reihe(16, 99, 1), anzahl: reihe(0, 40, 1),
+  ml: [20, 40, 100, 125, 150, 200, 250, 300, 330, 400, 440, 500, 750, 1000], pct: reihe(0.5, 60, 0.5),
+  cl: [1, 2, 3, 4, 5, 6, 8, 10], mml: [0, 20, 40, 60, 80, 100, 150, 200, 250, 300, 330, 400, 500],
+  // Glasgrößen je Getränkegruppe (ml)
+  gr_bier: [200, 250, 284, 300, 330, 400, 473, 500, 568, 750, 1000],
+  gr_wein: [100, 125, 150, 175, 200, 250, 300, 500],
+  gr_schnaps: [20, 25, 30, 40, 50, 60, 80],
+  gr_sonst: [100, 200, 250, 275, 330, 400, 500],
+  gr_long: [100, 150, 200, 250, 300, 330, 400, 500],
+  gr_cocktail: [50, 60, 80, 100, 120, 150, 180, 200, 250, 300, 400],
+};
+const RAD_TEXT = { 284: "284 (½ Pint)", 473: "473 (US-Pint)", 568: "568 (Pint)", 25: "25 (UK-Shot)", 175: "175 (UK-Glas)" };
+const GRUPPE_RAD = { "Bier": "gr_bier", "Wein & Co": "gr_wein", "Schnaps & Likör": "gr_schnaps", "Longdrinks & Spritz": "gr_long", "Cocktails": "gr_cocktail" };
+const radFuer = id => GRUPPE_RAD[(GETRAENKE[id] || {}).gruppe] || "gr_sonst";
+const groesseText = ml => ml < 100 ? komma(ml / 10, ml % 10 ? 1 : 0) + " cl" : String(ml / 1000).replace(".", ",") + " l";
+function drehraeder(bereich) {
+  bereich.querySelectorAll("input[data-rad]").forEach(input => {
+    if (input.parentElement.classList.contains("kombi")) return; // schon fertig
+    const werte = RAD_WERTE[input.dataset.rad];
+    const kombi = document.createElement("div"); kombi.className = "kombi";
+    input.parentNode.insertBefore(kombi, input); kombi.appendChild(input);
+    const rad = document.createElement("span"); rad.className = "rad"; rad.textContent = "⇅";
+    const sel = document.createElement("select");
+    sel.setAttribute("aria-label", (input.getAttribute("aria-label") || "Wert") + " per Drehrad");
+    sel.innerHTML = werte.map(v => `<option value="${v}">${(input.dataset.rad.startsWith("gr_") && RAD_TEXT[v]) || String(v).replace(".", ",")}</option>`).join("");
+    rad.appendChild(sel); kombi.appendChild(rad);
+    // Vor dem Öffnen: Drehrad auf den nächstliegenden Wert stellen
+    const abgleich = () => { const x = Number(input.value); sel.value = werte.reduce((a, b) => Math.abs(b - x) < Math.abs(a - x) ? b : a); };
+    sel.addEventListener("focus", abgleich); sel.addEventListener("pointerdown", abgleich);
+    sel.addEventListener("change", () => { input.value = sel.value; input.dispatchEvent(new Event("change", { bubbles: true })); });
+  });
+}
+const optionen = (obj, wahl) => Object.entries(obj).map(([k, v]) => `<option value="${k}"${k === wahl ? " selected" : ""}>${v.name}${obj === SPIRITUOSEN ? " (" + v.pct + " %)" : ""}</option>`).join("");
+// HTML-Block für den Mix-Baukasten (attr = data-Attribut-Basis, damit Schnell- und Detailmodus ihn teilen)
+function mixFelder(attr, m) {
+  m = normMix(m);
+  const gem = zustand.mixe || [], hier = gem.findIndex(g => mixSchluessel(g) === mixSchluessel(m));
+  return `<div class="mixbox">
+    ${gem.length ? `<div style="grid-column:1 / 3"><label>Gemerkte Mixe</label><select ${attr}="gemerkt">
+      <option value="">– neu mixen –</option>${gem.map((g, i) => `<option value="${i}"${i === hier ? " selected" : ""}>${mixWerte(g).name}</option>`).join("")}</select></div>` : ""}
+    ${m.teile.map((t, n) => `
+    <div><label>${n ? "+ Spirituose" : "Spirituose"}</label><select ${attr}="sp" data-n="${n}">${optionen(SPIRITUOSEN, t.sp)}</select></div>
+    <div><label>Menge (cl)${m.teile.length > 1 ? ` <button type="button" class="mini-weg" ${attr}="weg" data-n="${n}" aria-label="Spirituose entfernen">✕</button>` : ""}</label>
+      <input ${attr}="cl" data-n="${n}" type="number" inputmode="decimal" value="${t.cl}" data-rad="cl" aria-label="Spirituose in cl"></div>`).join("")}
+    ${m.teile.length < 5 ? `<button type="button" class="mix-plus" style="grid-column:1 / 3" ${attr}="plus">+ weitere Spirituose</button>` : ""}
+    <div><label>Dazu</label><select ${attr}="mischer">${optionen(MISCHER, m.mischer)}</select></div>
+    <div><label>Menge (ml)</label><input ${attr}="mml" type="number" inputmode="decimal" value="${m.mml}" data-rad="mml" aria-label="Mischer in ml"></div>
+    <div class="mixinfo klein" style="grid-column:1 / 3">${mixInfo(m)}</div>
+    ${hier >= 0 ? `<button type="button" class="vergessen" style="grid-column:1 / 3" ${attr}="vergessen" data-nr="${hier}">✕ diesen Mix nicht mehr merken</button>` : ""}</div>`;
+}
+const mixSchluessel = m => JSON.stringify(normMix(m));
+// Mix vorne in die Merkliste (ohne Doppelte, max. 10). ersetze = Mix, der dadurch abgelöst wird
+function merkeMix(m, ersetze) {
+  const neu = normMix(m);
+  let liste = (zustand.mixe || []).filter(g => mixSchluessel(g) !== mixSchluessel(neu));
+  if (ersetze) liste = liste.filter(g => mixSchluessel(g) !== mixSchluessel(ersetze));
+  zustand.mixe = [neu].concat(liste).slice(0, 10);
+}
+// Gemeinsame Bedienung der Mix-Felder; ziel = Mix-Objekt, neu = nach Änderung neu zeichnen
+function mixAenderung(el, key, ziel) { // true = Felder neu aufbauen
+  const n = Number(el.dataset.n || 0);
+  switch (key) {
+    case "gemerkt": if (el.value === "") return false; Object.assign(ziel, normMix(zustand.mixe[Number(el.value)])); return true;
+    case "vergessen": zustand.mixe.splice(Number(el.dataset.nr), 1); return true;
+    case "plus": ziel.teile.push({ sp: "likoer", cl: 2 }); return true;
+    case "weg": ziel.teile.splice(n, 1); return true;
+    case "sp": ziel.teile[n].sp = el.value; return false;
+    case "cl": ziel.teile[n].cl = Number(el.value); return false;
+    case "mischer": ziel.mischer = el.value; return false;
+    case "mml": ziel.mml = Number(el.value); return false;
+  }
+  return false;
+}
+const mixInfo = m => { const w = mixZahlen(m); return `= ${Math.round(w.ml)} ml mit ${komma(w.pct, 1)} % · ${Math.round(w.ml * w.pct / 100 * 0.8)} g Alkohol${w.co2 ? " · Kohlensäure: geht schneller ins Blut" : ""}`; };
+const hauptIndex = () => Math.min(zustand.schnell.haupt || 0, zustand.schnell.zeilen.length - 1);
+function zeichneSchnellZeilen() {
+  const box = $("s-zeilen"), haupt = hauptIndex();
+  box.innerHTML = zustand.schnell.zeilen.map((z, i) => `
+    <div class="zeile-getraenk">
+      <select data-i="${i}" data-feld="id">${getraenkOptionen()}</select>
+      <input data-i="${i}" data-feld="anzahl" type="number" inputmode="numeric" min="0" value="${Number(z.anzahl)}" aria-label="Anzahl" data-rad="anzahl">
+      <button class="stern ${haupt === i ? "an" : ""}" data-haupt="${i}" aria-label="Als Hauptgetränk markieren">${haupt === i ? "★" : "☆"}</button>
+      <button class="x" data-weg="${i}" aria-label="Zeile entfernen">✕</button>
+      ${z.id === "mix" ? mixFelder(`data-i="${i}" data-mix`, z.mix) : ""}
+      ${katalogGetraenk(z.id) ? `<div class="gr"><span class="klein">Glas (ml)</span><input data-i="${i}" data-feld="groesse" type="number" inputmode="numeric" value="${Number(z.groesse) || GETRAENKE[z.id].ml}" aria-label="Glasgröße in ml" data-rad="${radFuer(z.id)}"><span class="klein">${z.groesse && Number(z.groesse) !== GETRAENKE[z.id].ml ? "Standard: " + GETRAENKE[z.id].ml : ""}</span></div>` : ""}
+      ${z.id === "eigen" ? `<div class="eigen"><input data-i="${i}" data-feld="ml" type="number" inputmode="decimal" value="${Number(z.ml)}" aria-label="ml" data-rad="ml"><input data-i="${i}" data-feld="pct" type="number" inputmode="decimal" step="0.1" value="${Number(z.pct)}" aria-label="Prozent" data-rad="pct"></div>` : ""}
+    </div>`).join("");
+  box.querySelectorAll("select[data-feld=id]").forEach(s => { s.value = zustand.schnell.zeilen[s.dataset.i].id; });
+  box.querySelectorAll("[data-mix]").forEach(el => el.addEventListener(el.tagName === "BUTTON" ? "click" : "change", () => {
+    const z = zustand.schnell.zeilen[el.dataset.i], key = el.dataset.mix;
+    const alt = normMix(z.mix);
+    z.mix = normMix(alt);
+    mixAenderung(el, key, z.mix);
+    if (key !== "vergessen") merkeMix(z.mix, key === "gemerkt" ? null : alt);
+    geaendert(); }));
+  drehraeder(box);
+  box.querySelectorAll("[data-haupt]").forEach(b => b.addEventListener("click", () => { zustand.schnell.haupt = Number(b.dataset.haupt); geaendert(); }));
+  box.querySelectorAll("[data-feld]").forEach(el => el.addEventListener("change", () => {
+    const z = zustand.schnell.zeilen[el.dataset.i];
+    if (el.dataset.feld === "groesse" && !(Number(el.value) >= 10 && Number(el.value) <= 3000)) { el.value = Number(z.groesse) || GETRAENKE[z.id].ml; return; }
+    z[el.dataset.feld] = el.dataset.feld === "id" ? el.value : Number(el.value);
+    if (el.dataset.feld === "id") delete z.groesse;
+    if (z.id === "mix" && !z.mix) z.mix = normMix();
+    geaendert(); }));
+  box.querySelectorAll("[data-weg]").forEach(b => b.addEventListener("click", () => {
+    const i = Number(b.dataset.weg);
+    if (zustand.schnell.zeilen.length > 1) {
+      zustand.schnell.zeilen.splice(i, 1);
+      if (hauptIndex() > i || (zustand.schnell.haupt || 0) >= zustand.schnell.zeilen.length) zustand.schnell.haupt = Math.max(0, (zustand.schnell.haupt || 0) - 1);
+    } else zustand.schnell.zeilen[0].anzahl = 0;
+    geaendert(); }));
+}
+
+// Schnellmodus -> Plan für die Engine. Getränke gleichmäßig über die Trinkzeit verteilt.
+function schnellZeiten() {
+  const s = heute0() + ausHHMM(zustand.schnell.start);
+  let e = heute0() + ausHHMM(zustand.schnell.ende);
+  if (e <= s) e += 1440;
+  return [s, e];
+}
+function schnellPlan(zeilen = zustand.schnell.zeilen) {
+  const [s, e] = schnellZeiten();
+  const liste = [];
+  zeilen.forEach(z => { for (let i = 0; i < z.anzahl; i++) liste.push(getraenkInfo(z)); });
+  const abstand = (e - s) / Math.max(1, liste.length);
+  return {
+    beginn: s, startMagen: SKALA[zustand.schnell.magen], mahlzeiten: [],
+    getraenke: liste.map((g, i) => ({ t: Math.round(s + i * abstand), gramm: gramm(g), dauer: Math.max(1, Math.round(abstand)), kaFaktor: g.ka || 1, stark: g.pct >= 15 })),
+  };
+}
+
+// ---------- Detailmodus ----------
+$("d-magen").addEventListener("change", () => { zustand.detail.magen = $("d-magen").value; geaendert(); });
+const sortiert = () => zustand.detail.eintraege.slice().sort((a, b) => a.ts - b.ts);
+const letztesGetraenk = () => sortiert().filter(e => e.art === "g").pop();
+
+let bearbeite = null; // Index des Eintrags, der gerade geändert wird (null = neuer Eintrag)
+function modusText(neu) {
+  $("g-titel").textContent = neu ? "Getränk eintragen" : "Getränk ändern"; $("g-ok").textContent = neu ? "Eintragen" : "Speichern";
+  $("e-titel").textContent = neu ? "Essen eintragen" : "Essen ändern"; $("e-ok").textContent = neu ? "Eintragen" : "Speichern";
+}
+function oeffne(panel) {
+  bearbeite = null; modusText(true);
+  ["panel-getraenk", "panel-essen"].forEach(p => $(p).classList.toggle("versteckt", p !== panel));
+  $("g-zeit").value = hhmm(jetzt()); $("e-zeit").value = hhmm(jetzt());
+  if ($(panel).scrollIntoView) $(panel).scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+document.querySelectorAll("[data-zu]").forEach(b => b.addEventListener("click", () => $(b.dataset.zu).classList.add("versteckt")));
+$("d-plus-getraenk").addEventListener("click", () => {
+  const l = letztesGetraenk(); if (l) { $("g-art").value = l.id; $("g-tempo").value = l.tempo; } else { $("g-art").value = "pils05"; $("g-tempo").value = "normal"; }
+  panelMix = normMix(l && l.mix);
+  panelGroesse = l && l.groesse ? Number(l.groesse) : null;
+  panelSonderfelder();
+  oeffne("panel-getraenk");
+});
+$("d-plus-essen").addEventListener("click", () => { $("e-info").textContent = ESSEN_TEXT[$("e-typ").value]; oeffne("panel-essen"); });
+$("g-art").addEventListener("change", () => { $("g-tempo").value = GETRAENKE[$("g-art").value].tempo; panelGroesse = null; panelSonderfelder(); });
+let panelGroesse = null;
+// Im Getränke-Panel: Eigen- bzw. Mix-Felder ein-/ausblenden
+let panelMix = normMix();
+function panelSonderfelder() {
+  const art = $("g-art").value;
+  $("g-eigen").classList.toggle("versteckt", art !== "eigen");
+  $("g-mix").classList.toggle("versteckt", art !== "mix");
+  $("g-groesse").classList.toggle("versteckt", !katalogGetraenk(art));
+  if (katalogGetraenk(art)) {
+    const std = GETRAENKE[art].ml;
+    $("g-groesse").innerHTML = `<label for="g-gr">Glasgröße (ml)</label><input id="g-gr" type="number" inputmode="numeric" value="${panelGroesse || std}" data-rad="${radFuer(art)}"><div class="klein" id="g-gr-info"></div>`;
+    drehraeder($("g-groesse"));
+    const info = () => { const v = Number($("g-gr").value); $("g-gr-info").textContent = v && v !== std ? `Standard wäre ${std} ml · zurück: Feld auf ${std} stellen` : ""; };
+    $("g-gr").addEventListener("change", () => { panelGroesse = Number($("g-gr").value) || null; info(); });
+    info();
+  }
+  if (art !== "mix") return;
+  $("g-mix").innerHTML = mixFelder("data-pmix", panelMix);
+  drehraeder($("g-mix"));
+  $("g-mix").querySelectorAll("[data-pmix]").forEach(el => el.addEventListener(el.tagName === "BUTTON" ? "click" : "change", () => {
+    if (mixAenderung(el, el.dataset.pmix, panelMix)) { if (el.dataset.pmix === "vergessen") geaendert(); panelSonderfelder(); }
+    else $("g-mix").querySelector(".mixinfo").textContent = mixInfo(panelMix); }));
+}
+$("e-typ").addEventListener("change", () => { $("e-info").textContent = ESSEN_TEXT[$("e-typ").value]; });
+
+$("g-ok").addEventListener("click", () => {
+  const alt = bearbeite !== null ? zustand.detail.eintraege[bearbeite] : null;
+  const e = { art: "g", id: $("g-art").value, tempo: $("g-tempo").value, ts: naechsterZeitpunkt($("g-zeit").value, alt ? alt.ts : jetzt()) };
+  if (e.id === "mix") {
+    if (!(panelMix.teile.every(t => t.cl > 0 && t.cl <= 30) && panelMix.mml >= 0 && panelMix.mml <= 2000)) return;
+    e.mix = normMix(panelMix);
+    merkeMix(e.mix);
+  }
+  if (katalogGetraenk(e.id)) {
+    const v = Number($("g-gr").value);
+    if (!(v >= 10 && v <= 3000)) { $("g-gr").focus(); return; }
+    if (v !== GETRAENKE[e.id].ml) e.groesse = v;
+  }
+  if (e.id === "eigen") {
+    e.ml = Number($("g-ml").value); e.pct = Number($("g-pct").value);
+    if (!(e.ml > 0 && e.ml <= 3000 && e.pct >= 0 && e.pct <= 80)) { $("g-ml").focus(); return; }
+  }
+  if (alt) zustand.detail.eintraege[bearbeite] = e; else zustand.detail.eintraege.push(e);
+  bearbeite = null; $("panel-getraenk").classList.add("versteckt"); probe = null; geaendert();
+});
+$("e-ok").addEventListener("click", () => {
+  const alt = bearbeite !== null ? zustand.detail.eintraege[bearbeite] : null;
+  const neu = { art: "e", typ: $("e-typ").value, ts: naechsterZeitpunkt($("e-zeit").value, alt ? alt.ts : jetzt()) };
+  if (alt) zustand.detail.eintraege[bearbeite] = neu; else zustand.detail.eintraege.push(neu);
+  bearbeite = null;
+  $("panel-essen").classList.add("versteckt"); probe = null; geaendert();
+});
+function nochmal(vorlage) {
+  if (!vorlage) return;
+  zustand.detail.eintraege.push(Object.assign(JSON.parse(JSON.stringify(vorlage)), { ts: jetzt() })); probe = null; geaendert();
+}
+$("d-nochmal").addEventListener("click", () => nochmal(letztesGetraenk()));
+const symbol = e => e.id === "mix" ? "🍹" : ({ "Bier": "🍺", "Wein & Co": "🍷", "Schnaps & Likör": "🥃", "Longdrinks & Spritz": "🍹", "Cocktails": "🍸" })[(GETRAENKE[e.id] || {}).gruppe] || "🥤";
+const getraenkSchluessel = e => e.id + "|" + (e.groesse || "") + "|" + (e.mix ? mixSchluessel(e.mix) : "") + "|" + (e.id === "eigen" ? e.ml + "|" + e.pct : "");
+// Verschiedene Getränke des Abends, zuletzt getrunkenes zuerst
+function verschiedeneGetraenke() {
+  const gesehen = new Set();
+  return sortiert().filter(e => e.art === "g").reverse().filter(e => { const k = getraenkSchluessel(e); if (gesehen.has(k)) return false; gesehen.add(k); return true; });
+}
+function zeichneNochmal() {
+  const l = letztesGetraenk(), arten = verschiedeneGetraenke();
+  $("d-nochmal").disabled = !l;
+  $("d-nochmal").textContent = l ? `${symbol(l)} Nochmal: ${getraenkInfo(l).name}` : "🍺 Nochmal das Gleiche";
+  const box = $("d-nochmal-wahl");
+  box.classList.toggle("versteckt", arten.length < 2);
+  if (arten.length < 2) { box.innerHTML = ""; return; }
+  box.innerHTML = '<span class="klein">oder nochmal:</span>' + arten.slice(1, 7).map((e, i) => `<button data-nochmal="${i + 1}">${symbol(e)} ${getraenkInfo(e).name}</button>`).join("");
+  box.querySelectorAll("[data-nochmal]").forEach(b => b.addEventListener("click", () => nochmal(arten[Number(b.dataset.nochmal)])));
+}
+
+let loeschKandidat = null, neuKandidat = false;
+function zeichneDetailListe() {
+  const liste = sortiert();
+  zeichneNochmal();
+  zeichneMagenInfo();
+  if (!liste.length) { $("d-liste").innerHTML = '<div class="leer-hinweis">Noch nichts eingetragen.<br>Tipp auf „+ Getränk“ oder „+ Essen“.</div>'; $("d-summe").textContent = ""; return; }
+  $("d-liste").innerHTML = liste.map(e => {
+    const i = zustand.detail.eintraege.indexOf(e);
+    const tag = tagText(e.ts);
+    const was = e.art === "g"
+      ? `${symbol(e)} ${getraenkInfo(e).name}<small>${TEMPO[e.tempo].name}${tag ? " · " + tag : ""}</small>`
+      : `🍽 ${essenName(e)}<small>${e.teile ? "≈ " + essenWirkung(e.teile).kcal + " kcal" + (tag ? " · " + tag : "") : tag || "&nbsp;"}</small>`;
+    return `<div class="eintrag ${e.art === "e" ? "essen" : ""}">
+      <input type="time" value="${hhmm(e.ts)}" data-zeit="${i}" aria-label="Uhrzeit ändern">
+      <div class="was" data-bearbeite="${i}" role="button">${was}</div>
+      <button class="x ${loeschKandidat === i ? "sicher" : ""}" data-loesch="${i}" aria-label="Löschen">${loeschKandidat === i ? "weg?" : "✕"}</button></div>`;
+  }).join("");
+  const g = liste.filter(e => e.art === "g");
+  $("d-summe").textContent = g.length + " Getränk" + (g.length === 1 ? "" : "e") + " · " + Math.round(g.reduce((s, e) => s + gramm(getraenkInfo(e)), 0)) + " g Alkohol";
+  // Erst übernehmen, wenn die Uhrzeit-Auswahl geschlossen wird (iOS meldet sonst jedes Einrasten der Walze)
+  $("d-liste").querySelectorAll("[data-zeit]").forEach(el => el.addEventListener("blur", () => {
+    const e = zustand.detail.eintraege[el.dataset.zeit]; if (!el.value || el.value === hhmm(e.ts)) return;
+    e.ts = naechsterZeitpunkt(el.value, e.ts); probe = null; geaendert(); }));
+  $("d-liste").querySelectorAll("[data-bearbeite]").forEach(el => el.addEventListener("click", () => bearbeiteEintrag(Number(el.dataset.bearbeite))));
+  $("d-liste").querySelectorAll("[data-loesch]").forEach(b => b.addEventListener("click", () => {
+    const i = Number(b.dataset.loesch);
+    if (loeschKandidat === i) { zustand.detail.eintraege.splice(i, 1); loeschKandidat = null; probe = null; geaendert(); }
+    else { loeschKandidat = i; zeichneDetailListe(); setTimeout(() => { if (loeschKandidat === i) { loeschKandidat = null; zeichneDetailListe(); } }, 3000); }
+  }));
+}
+// Eintrag antippen: Panel mit seinen Werten öffnen, Speichern ersetzt ihn
+function bearbeiteEintrag(i) {
+  const e = zustand.detail.eintraege[i]; if (!e) return;
+  if (e.art === "g") {
+    $("g-art").value = GETRAENKE[e.id] ? e.id : "eigen"; $("g-tempo").value = e.tempo;
+    panelMix = normMix(e.mix); panelGroesse = e.groesse ? Number(e.groesse) : null;
+    if (e.id === "eigen") { $("g-ml").value = e.ml; $("g-pct").value = e.pct; }
+    panelSonderfelder(); oeffne("panel-getraenk"); $("g-zeit").value = hhmm(e.ts);
+  } else if (e.teile) {
+    korb = { teile: JSON.parse(JSON.stringify(e.teile)), zeit: hhmm(e.ts), index: i };
+    zustand.modus = "essen"; zeichne(); window.scrollTo && window.scrollTo(0, 0); return;
+  } else {
+    $("e-typ").value = e.typ; $("e-info").textContent = ESSEN_TEXT[e.typ]; oeffne("panel-essen"); $("e-zeit").value = hhmm(e.ts);
+  }
+  bearbeite = i; modusText(false);
+}
+$("d-neu").addEventListener("click", () => {
+  const hatEtwas = zustand.detail.eintraege.length > 0;
+  if (!hatEtwas) return;
+  if (neuKandidat) {
+    ablegen(); zustand.detail.eintraege = []; neuKandidat = false; probe = null; neuText(); geaendert(); return; }
+  neuKandidat = true; neuText();
+  setTimeout(() => { neuKandidat = false; neuText(); }, 3000);
+});
+function neuText() {
+  const g = zustand.detail.eintraege.some(e => e.art === "g");
+  $("d-neu").classList.toggle("sicher", neuKandidat);
+  $("d-neu").textContent = neuKandidat ? (g ? "Ins Tagebuch & leeren?" : "Wirklich leeren?") : "Abend abschließen";
+}
+// Aktuellen Abend (Detailmodus) ins Tagebuch legen
+function ablegen() {
+  const e = sortiert(), g = e.filter(x => x.art === "g");
+  if (!g.length) return;
+  const plan = detailPlan();
+  const k = simuliere(zustand.profil, plan, GEWOHNHEIT[zustand.profil.gewohnheit]);
+  const ende = Math.max(...g.map(x => x.ts + TEMPO[x.tempo].min));
+  zustand.tagebuch = [{
+    id: Date.now().toString(36), beginn: e[0].ts, ende, magen: zustand.detail.magen,
+    eintraege: JSON.parse(JSON.stringify(e)), profil: Object.assign({}, zustand.profil),
+    gramm: Math.round(g.reduce((s, x) => s + gramm(getraenkInfo(x)), 0)), max: maximum(k).c, notiz: "",
+  }].concat(zustand.tagebuch || []);
+}
+
+// Zeigt, wie voll der Magen beim ersten Getränk durch das eingetragene Essen ist
+function zeichneMagenInfo() {
+  const plan = detailPlan(), hatGetraenk = zustand.detail.eintraege.some(e => e.art === "g");
+  const essenVorher = plan.mahlzeiten.filter(m => m.t <= plan.beginn);
+  const auto = zustand.detail.magen === "auto";
+  if (!hatGetraenk || !plan.mahlzeiten.length) {
+    $("d-magen-info").textContent = auto ? "Ohne eingetragenes Essen wird mit leerem Magen gerechnet." : ""; return; }
+  const f = fuellung(plan.beginn, Object.assign({}, plan, { startMagen: 0 }));
+  const stufe = ["leer", "q14", "q12", "q34", "voll"][Math.round(f * 4)];
+  let text = `Durch dein Essen beim ersten Getränk (${hhmm(plan.beginn)}): ≈ ${MAGEN_TEXT[stufe][0]}.`;
+  if (!essenVorher.length) text = "Dein Essen kommt erst nach dem ersten Getränk – zählt ab dann.";
+  if (!auto) text += " Achtung: Das Essen wird zusätzlich zur Auswahl oben gerechnet. Bei „automatisch“ zählt nur das Essen.";
+  $("d-magen-info").textContent = text;
+}
+function detailPlan(eintraege = zustand.detail.eintraege) {
+  const g = eintraege.filter(e => e.art === "g"), m = eintraege.filter(e => e.art === "e");
+  const beginn = g.length ? Math.min(...g.map(e => e.ts)) : jetzt();
+  return {
+    beginn, startMagen: SKALA[zustand.detail.magen] || 0, // "auto": nur das eingetragene Essen zählt
+    mahlzeiten: m.map(e => e.teile ? Object.assign({ t: e.ts }, essenWirkung(e.teile)) : { t: e.ts, typ: e.typ }),
+    getraenke: g.map(e => { const k = getraenkInfo(e); return { t: e.ts, gramm: gramm(k), dauer: TEMPO[e.tempo].min, kaFaktor: k.ka || 1, stark: k.pct >= 15 }; }),
+  };
+}
+
+// ---------- Umschalten mit Übernahme ----------
+$("aus-detail").addEventListener("click", () => { // Detail -> Schnell: zusammenfassen
+  const g = sortiert().filter(e => e.art === "g"); if (!g.length) return;
+  const zaehler = {};
+  g.forEach(e => {
+    const key = getraenkSchluessel(e);
+    (zaehler[key] = zaehler[key] || Object.assign({ id: e.id, anzahl: 0, ml: e.ml || 330, pct: e.pct || 5 }, e.mix ? { mix: normMix(e.mix) } : {}, e.groesse ? { groesse: e.groesse } : {})).anzahl++; });
+  const plan = detailPlan();
+  const f = fuellung(g[0].ts, plan);
+  const stufen = ["leer", "q14", "q12", "q34", "voll"];
+  zustand.schnell = { start: hhmm(g[0].ts), ende: hhmm(g[g.length - 1].ts + TEMPO[g[g.length - 1].tempo].min),
+                      magen: stufen[Math.round(f * 4)], zeilen: Object.values(zaehler) };
+  alleEingabenFuellen(); geaendert();
+});
+$("aus-schnell").addEventListener("click", () => { // Schnell -> Detail: gleichmäßig verteilen
+  const [s, e] = schnellZeiten();
+  const liste = []; zustand.schnell.zeilen.forEach(z => { for (let i = 0; i < z.anzahl; i++) liste.push(z); });
+  const abstand = (e - s) / Math.max(1, liste.length);
+  zustand.detail = { magen: zustand.schnell.magen, eintraege: liste.map((z, i) => {
+    const eintrag = { art: "g", id: z.id, tempo: GETRAENKE[z.id].tempo, ts: Math.round(s + i * abstand) };
+    if (z.id === "eigen") { eintrag.ml = z.ml; eintrag.pct = z.pct; }
+    if (z.id === "mix") eintrag.mix = normMix(z.mix);
+    if (katalogGetraenk(z.id) && z.groesse && Number(z.groesse) !== GETRAENKE[z.id].ml) eintrag.groesse = Number(z.groesse);
+    return eintrag; }) };
+  alleEingabenFuellen(); geaendert();
+});
+
+// ---------- Fahrzeitpunkt ----------
+["f-tag", "f-zeit", "f-ziel"].forEach(id => $(id).addEventListener("change", () => {
+  zustand.fahrt[{ "f-tag": "tag", "f-zeit": "zeit", "f-ziel": "ziel" }[id]] = $(id).value; geaendert(); }));
+const fahrtZeit = () => zustand.fahrt.tag === "" || !zustand.fahrt.zeit ? null : heute0() + Number(zustand.fahrt.tag) * 1440 + ausHHMM(zustand.fahrt.zeit);
+const zielText = s => ({ 0.05: "0,0 ‰", 0.3: "0,3 ‰", 0.5: "0,5 ‰" })[s];
+
+// Bewertet eine Fahrt: ok / knapp / nein, plus "sicher ab"
+function fahrtCheck(band, ft, schwelle) {
+  const hoch = wertBei(band.hoch, ft), mitte = wertBei(band.mitte, ft);
+  const sicherAb = unterAb(band.hoch, schwelle);
+  const sicherText = schwelle === 0.05 ? "auch im ungünstigen Fall nüchtern" : "auch im ungünstigen Fall unter " + zielText(schwelle);
+  if (hoch < schwelle) return { klasse: "st-ok", text: `✅ <b>Passt.</b> Um ${uhr(ft)} wahrscheinlich ${komma(mitte)} ‰, ${sicherText}.` };
+  if (mitte < schwelle) return { klasse: "st-knapp", text: `⚠️ <b>Knapp.</b> Wahrscheinlich ja (${komma(mitte)} ‰), aber im ungünstigen Fall noch ${komma(hoch)} ‰. Sicher erst ab ${uhr(sicherAb)}.` };
+  return { klasse: "st-nein", text: `❌ <b>Passt nicht.</b> Um ${uhr(ft)} wahrscheinlich noch ${komma(mitte)} ‰. ${schwelle === 0.05 ? "Sicher nüchtern" : "Sicher unter " + zielText(schwelle)} erst ab ${uhr(sicherAb)}.` };
+}
+
+// ---------- Probegetränk ----------
+let probe = null;
+$("probe-knopf").addEventListener("click", () => {
+  const l = letztesGetraenk() || { art: "g", id: "pils05", tempo: "normal" };
+  const ab = Math.max(jetzt(), l.ts ? l.ts + Math.min(TEMPO[l.tempo].min, 30) : jetzt());
+  probe = Object.assign({}, l, { ts: ab });
+  zeichne();
+});
+
+function zeichneProbe(p, beta, bandOhne) {
+  const box = $("probe-box");
+  if (!probe || zustand.modus !== "detail") { box.classList.add("versteckt"); return; }
+  const bandMit = simuliereBereich(p, detailPlan(zustand.detail.eintraege.concat([probe])), beta);
+  const ohne = unterAb(bandOhne.hoch, 0.05), mit = unterAb(bandMit.hoch, 0.05);
+  const ft = fahrtZeit(), schwelle = Number(zustand.fahrt.ziel);
+  let fahrt = "";
+  if (ft) { const c = fahrtCheck(bandMit, ft, schwelle); fahrt = `<div style="margin-top:8px">${c.text}</div>`; }
+  box.innerHTML = `<b>Mit noch einem ${getraenkInfo(probe).name}</b> (ab ${hhmm(probe.ts)}):<br>
+    Höchstwert ${komma(maximum(bandMit.mitte).c)} ‰ statt ${komma(maximum(bandOhne.mitte).c)} ‰<br>
+    Sicher nüchtern ${uhr(mit)} statt ${uhr(ohne)} (+${komma((mit - ohne) / 60, 1)} h)${fahrt}
+    <div class="knopfreihe" style="margin-top:10px"><button class="abbr" id="probe-nein">Lass ich</button><button class="ok" id="probe-ja">Getrunken ✓</button></div>`;
+  box.classList.remove("versteckt");
+  $("probe-nein").addEventListener("click", () => { probe = null; zeichne(); });
+  $("probe-ja").addEventListener("click", () => { zustand.detail.eintraege.push(probe); probe = null; geaendert(); });
+}
+
+// ---------- Ergebnis ----------
+function zeile(titel, band, schwelle, jetztMin) {
+  const m = unterAb(band.mitte, schwelle), t = unterAb(band.tief, schwelle), h = unterAb(band.hoch, schwelle);
+  let wert;
+  if (h === null) wert = "nie erreicht";
+  else if (jetztMin !== null && h <= jetztMin) wert = "schon drunter ✓";
+  else wert = (m === null ? "–" : uhr(m)) + `<span class="bereich">${t === null ? "nie" : hhmm(t)} – ${hhmm(h)} ${tagText(h)}</span>`;
+  return `<div class="erg-zeile"><span>${titel}</span><b>${wert}</b></div>`;
+}
+function farbe(c) { return c >= 0.5 ? "var(--rot)" : c >= 0.3 ? "var(--gelb)" : c >= 0.05 ? "var(--akzent)" : "var(--gruen)"; }
+
+function zeichneErgebnis() {
+  const fehler = profilFehler();
+  const istDetail = zustand.modus === "detail";
+  const plan = istDetail ? detailPlan() : schnellPlan();
+  const beta = GEWOHNHEIT[zustand.profil.gewohnheit];
+  $("probe-knopf").classList.toggle("versteckt", !istDetail);
+  if (fehler || !plan.getraenke.length) {
+    $("erg-zahl").textContent = "–"; $("erg-zahl").style.color = "";
+    $("erg-unter").textContent = fehler || "Noch nichts eingetragen.";
+    $("erg-zeilen").innerHTML = ""; $("fahrt-status").classList.add("versteckt"); $("probe-box").classList.add("versteckt");
+    zeichneKurve(null); return null;
+  }
+  const band = simuliereBereich(zustand.profil, plan, beta);
+  const max = maximum(band.mitte), nun = jetzt();
+  let html = "";
+  if (istDetail) {
+    const c = wertBei(band.mitte, nun);
+    $("erg-titel").textContent = "Jetzt (" + hhmm(nun) + " Uhr)";
+    $("erg-zahl").textContent = komma(c) + " ‰"; $("erg-zahl").style.color = farbe(c);
+    $("erg-unter").textContent = "Bereich " + komma(wertBei(band.tief, nun)) + " – " + komma(wertBei(band.hoch, nun)) + " ‰";
+    html += `<div class="erg-zeile"><span>Höchstwert</span><b>${komma(max.c)} ‰ <span class="tag">um ${hhmm(max.t)} ${tagText(max.t)}</span></b></div>`;
+  } else {
+    $("erg-titel").textContent = "Höchstwert";
+    $("erg-zahl").textContent = komma(max.c) + " ‰"; $("erg-zahl").style.color = farbe(max.c);
+    $("erg-unter").innerHTML = "um " + uhr(max.t) + " · Bereich " + komma(maximum(band.tief).c) + " – " + komma(maximum(band.hoch).c) + " ‰";
+  }
+  const nurZukunft = istDetail ? nun : null;
+  html += zeile("Unter 0,5 ‰", band, 0.5, nurZukunft) + zeile("Unter 0,3 ‰", band, 0.3, nurZukunft) + zeile("Nüchtern (unter 0,05 ‰)", band, 0.05, nurZukunft);
+  html += `<div class="erg-zeile"><span>Reiner Alkohol</span><b>${Math.round(plan.getraenke.reduce((s, g) => s + g.gramm, 0))} g</b></div>`;
+
+  // Schnellmodus rückwärts: wie viele vom Hauptgetränk (★) gehen bis zur Fahrt?
+  const ft = fahrtZeit(), schwelle = Number(zustand.fahrt.ziel);
+  if (!istDetail && ft) {
+    const h = hauptIndex(), zh = zustand.schnell.zeilen[h], name = getraenkInfo(zh).name;
+    const passt = zeilen => wertBei(simuliereBereich(zustand.profil, schnellPlan(zeilen), beta).hoch, ft) < schwelle;
+    // Wie viele vom Hauptgetränk gehen? nebenFaktor 1 = Nebengetränke wie eingetragen, 0 = ohne
+    const maxHaupt = nebenFaktor => {
+      let n = -1;
+      for (let k = 0; k <= 40; k++) {
+        const z = zustand.schnell.zeilen.map((y, j) => Object.assign({}, y, { anzahl: j === h ? k : y.anzahl * nebenFaktor }));
+        if (passt(z)) n = k; else break;
+      }
+      return n;
+    };
+    const mitNeben = maxHaupt(1), hatNeben = zustand.schnell.zeilen.some((y, j) => j !== h && y.anzahl > 0);
+    const ohneNeben = hatNeben ? maxHaupt(0) : mitNeben;
+    let text;
+    if (mitNeben < 0) text = `<b style="color:var(--rot)">Schon die Nebengetränke sind zu viel.</b> Ohne sie gingen höchstens ${ohneNeben} × ${name}.`;
+    else {
+      const ok = zh.anzahl <= mitNeben;
+      text = `<b style="color:${ok ? "var(--gruen)" : "var(--rot)"}">Höchstens ${mitNeben} × ${name} ${ok ? "✅" : "❌"}</b> (geplant: ${Number(zh.anzahl)})`;
+      if (hatNeben) text += `<br><span class="klein">mit den Nebengetränken wie eingetragen · ohne sie: ${ohneNeben}</span>`;
+    }
+    html += `<div class="erg-zeile" style="display:block"><span style="color:var(--grau);font-size:14px">Bis zur Fahrt (★ = Hauptgetränk):</span><div style="margin-top:4px">${text}</div></div>`;
+  }
+  $("erg-zeilen").innerHTML = html;
+
+  if (ft) { const c = fahrtCheck(band, ft, schwelle); $("fahrt-status").className = c.klasse; $("fahrt-status").innerHTML = c.text; }
+  else $("fahrt-status").className = "versteckt";
+
+  zeichneProbe(zustand.profil, beta, band);
+  zeichneKurve(band, istDetail ? nun : null, ft);
+  return band;
+}
+
+// ---------- Kurve (SVG) ----------
+function zeichneKurve(band, nun, ft) {
+  const svg = $("kurve-svg");
+  if (!band) { svg.innerHTML = '<text x="170" y="95" text-anchor="middle">Noch keine Daten</text>'; return; }
+  const W = 340, H = 190, L = 30, R = 8, O = 10, U = 22;
+  const t0 = band.hoch.t0, t1 = Math.max(unterAb(band.hoch, 0.01) || t0 + 60, ft || 0, nun || 0) + 30;
+  const cMax = Math.max(0.6, maximum(band.hoch).c * 1.1);
+  const x = t => L + (t - t0) / (t1 - t0) * (W - L - R), y = c => H - U - c / cMax * (H - U - O);
+  const pfad = (k, von, bis) => { const pkt = []; const schritt = Math.max(1, Math.round((t1 - t0) / 160));
+    for (let t = von; t <= bis; t += schritt) pkt.push(x(t).toFixed(1) + "," + y(wertBei(k, t)).toFixed(1)); return pkt; };
+  const oben = pfad(band.hoch, t0, t1), unten = pfad(band.tief, t0, t1).reverse();
+  let s = `<polygon points="${oben.concat(unten).join(" ")}" fill="rgba(224,168,58,.18)" />`;
+  s += `<polyline points="${pfad(band.mitte, t0, t1).join(" ")}" fill="none" stroke="#e0a83a" stroke-width="2" />`;
+  [[0.5, "#e0604a"], [0.3, "#e8c547"]].forEach(([c, f]) => { if (c < cMax) s += `<line x1="${L}" x2="${W - R}" y1="${y(c)}" y2="${y(c)}" stroke="${f}" stroke-dasharray="3 3" stroke-width="1" /><text x="${L - 4}" y="${y(c) + 3}" text-anchor="end">${komma(c, 1)}</text>`; });
+  s += `<line x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}" stroke="#3a3e47" />`;
+  const dauer = t1 - t0, takt = dauer > 1440 ? 360 : dauer > 600 ? 180 : dauer > 240 ? 60 : 30;
+  for (let t = Math.ceil(t0 / takt) * takt; t <= t1; t += takt) s += `<text x="${x(t)}" y="${H - 6}" text-anchor="middle">${hhmm(t)}</text>`;
+  if (nun && nun > t0 && nun < t1) s += `<line x1="${x(nun)}" x2="${x(nun)}" y1="${O}" y2="${H - U}" stroke="#f2efe9" stroke-width="1" /><text x="${x(nun)}" y="${O + 8}" text-anchor="middle" style="fill:#f2efe9">jetzt</text>`;
+  if (ft && ft > t0 && ft < t1) s += `<line x1="${x(ft)}" x2="${x(ft)}" y1="${O}" y2="${H - U}" stroke="#5fbf7a" stroke-dasharray="4 3" /><text x="${x(ft)}" y="${O + 8}" text-anchor="middle" style="fill:#5fbf7a">Fahrt</text>`;
+  svg.innerHTML = s;
+}
+
+// ---------- Alles neu zeichnen ----------
+function zeichne() {
+  const istDetail = zustand.modus === "detail", istTb = zustand.modus === "tagebuch";
+  document.querySelectorAll("[data-modus]").forEach(k => k.classList.toggle("aktiv", k.dataset.modus === zustand.modus));
+  $("ansicht-schnell").classList.toggle("versteckt", zustand.modus !== "schnell");
+  $("ansicht-detail").classList.toggle("versteckt", !istDetail);
+  $("ansicht-tagebuch").classList.toggle("versteckt", !istTb);
+  $("ansicht-essen").classList.toggle("versteckt", zustand.modus !== "essen");
+  document.querySelectorAll(".rechner").forEach(el => el.classList.toggle("versteckt", istTb || zustand.modus === "essen"));
+  zeichneEssen();
+  zeichneTagebuch();
+  const hatDetail = zustand.detail.eintraege.some(e => e.art === "g");
+  const hatSchnell = zustand.schnell.zeilen.some(z => z.anzahl > 0);
+  $("aus-detail").classList.toggle("versteckt", istDetail || !hatDetail);
+  $("aus-schnell").classList.toggle("versteckt", !istDetail || !hatSchnell);
+  const p = zustand.profil;
+  $("profil-kurz").textContent = `${p.groesse} cm · ${komma(Number(p.gewicht), p.gewicht % 1 ? 1 : 0)} kg · ${p.alter} J.`;
+  document.querySelectorAll("[data-geschlecht]").forEach(k => k.classList.toggle("aktiv", k.dataset.geschlecht === p.geschlecht));
+  $("gewohnheit-info").textContent = GEWOHNHEIT_TEXT[p.gewohnheit];
+  const w = watson(p), k = koerperwasser(p), mitKf = p.koerperfett >= 3 && p.koerperfett <= 60;
+  $("kf-info").textContent = mitKf
+    ? `Körperwasser ${komma(k, 1)} l (aus Körperfett) statt ${komma(w, 1)} l (Schätzung aus Größe/Gewicht/Alter) → Promille ${k > w ? "ca. " + Math.round((1 - w / k) * 100) + " % niedriger" : "ca. " + Math.round((w / k - 1) * 100) + " % höher"}.`
+    : `Leer lassen = Schätzung aus Größe, Gewicht, Alter (${komma(w, 1)} l Körperwasser).`;
+  $("s-magen-info").textContent = MAGEN_TEXT[zustand.schnell.magen][1];
+  zeichneSchnellZeilen();
+  zeichneDetailListe();
+  if (!istTb && zustand.modus !== "essen") zeichneErgebnis();
+}
+
+// ---------- Essen zusammenstellen ----------
+let korb = { teile: [], zeit: "", index: null }; // index: Eintrag im Abend, der geändert wird
+const MAGEN_WORT = f => f < 0.15 ? "kaum gefüllt" : f < 0.375 ? "¼ voll" : f < 0.625 ? "½ voll" : f < 0.875 ? "¾ voll" : "voll";
+function zeichneEssen() {
+  if (zustand.modus !== "essen") return;
+  if (!korb.zeit) korb.zeit = hhmm(jetzt());
+  if (document.activeElement !== $("korb-zeit")) $("korb-zeit").value = korb.zeit;
+  $("korb-titel").textContent = korb.index !== null ? "Essen ändern" : "Essen zusammenstellen";
+  $("korb-ok").textContent = korb.index !== null ? "Speichern" : "Zum Abend hinzufügen";
+  // Auswahl
+  const anzahl = id => (korb.teile.find(t => t.id === id) || { n: 0 }).n;
+  $("essen-gruppen").innerHTML = Object.entries(SPEISEN).map(([gr, liste]) => `<h2>${gr}</h2><div class="speisen">${
+    Object.entries(liste).map(([id, [name]]) => `<button class="speise ${anzahl(id) ? "an" : ""}" data-speise="${id}">${name}${anzahl(id) ? `<span class="zahl">${anzahlText(anzahl(id))}</span>` : ""}</button>`).join("")}</div>`).join("");
+  $("essen-gruppen").querySelectorAll("[data-speise]").forEach(b => b.addEventListener("click", () => aendereKorb(b.dataset.speise, +1)));
+  // Korb
+  $("korb-liste").innerHTML = korb.teile.length ? korb.teile.map(t => `<div class="korb-zeile"><span>${anzahlText(t.n)}× ${SPEISE[t.id][0]} <small class="klein">${Math.round(SPEISE[t.id][1] * t.n)} kcal</small></span>
+      <button data-korb="${t.id}" data-d="-0.5" aria-label="eine halbe weniger">−½</button><button data-korb="${t.id}" data-d="0.5" aria-label="eine halbe mehr">+½</button></div>`).join("")
+    : '<div class="leer-hinweis">Tipp unten auf das, was du isst.<br>Mehrfach tippen = mehr davon, halbe Portionen mit −½ / +½.</div>';
+  $("korb-liste").querySelectorAll("[data-korb]").forEach(b => b.addEventListener("click", () => aendereKorb(b.dataset.korb, Number(b.dataset.d))));
+  const w = essenWirkung(korb.teile);
+  $("korb-wirkung").innerHTML = w.kcal
+    ? `≈ <b>${Math.round(w.kcal)} kcal</b>${w.fettAnteil > 0.45 ? " · ziemlich fettig" : ""}<br>Magen danach <b>${MAGEN_WORT(w.f)}</b>, bremst den Alkohol etwa <b>${komma(w.dauer / 60, 1)} Stunden</b> lang (nachlassend).`
+    : "Noch nichts ausgewählt.";
+  $("korb-ok").disabled = !w.kcal;
+}
+function aendereKorb(id, d) {
+  const t = korb.teile.find(x => x.id === id);
+  if (t) { t.n += d; if (t.n <= 0) korb.teile = korb.teile.filter(x => x !== t); }
+  else if (d > 0) korb.teile.push({ id, n: 1 });
+  zeichneEssen();
+}
+$("korb-zeit").addEventListener("blur", () => { if ($("korb-zeit").value) korb.zeit = $("korb-zeit").value; });
+$("korb-leeren").addEventListener("click", () => { korb = { teile: [], zeit: "", index: null }; zeichneEssen(); });
+$("korb-ok").addEventListener("click", () => {
+  if (!essenWirkung(korb.teile).kcal) return;
+  korb.zeit = $("korb-zeit").value || korb.zeit;
+  const alt = korb.index !== null ? zustand.detail.eintraege[korb.index] : null;
+  const eintrag = { art: "e", typ: "mahlzeit", teile: JSON.parse(JSON.stringify(korb.teile)), ts: naechsterZeitpunkt(korb.zeit, alt ? alt.ts : jetzt()) };
+  if (alt) zustand.detail.eintraege[korb.index] = eintrag; else zustand.detail.eintraege.push(eintrag);
+  korb = { teile: [], zeit: "", index: null };
+  zustand.modus = "detail"; probe = null; geaendert();
+});
+$("e-zum-reiter").addEventListener("click", () => {
+  $("panel-essen").classList.add("versteckt");
+  korb = { teile: [], zeit: $("e-zeit").value || "", index: null };
+  zustand.modus = "essen"; geaendert();
+});
+
+// ---------- Tagebuch ----------
+let tbOffen = null, tbLoeschen = null;
+const datumText = min => new Date(min * 60000).toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit", year: "2-digit" });
+function zeichneTagebuch() {
+  const tb = zustand.tagebuch || [];
+  // Sicherungs-Hinweis
+  const tage = zustand.letzteSicherung ? Math.floor((Date.now() - zustand.letzteSicherung) / 86400000) : null;
+  const warn = tb.length > 0 && (tage === null || tage >= 14);
+  $("sicherung").classList.toggle("warnung", warn);
+  $("sicherung").textContent = (tage === null ? "Noch nie gesichert." : tage === 0 ? "Zuletzt heute gesichert." : `Zuletzt vor ${tage} Tag${tage === 1 ? "" : "en"} gesichert.`)
+    + ` ${tb.length} Abend${tb.length === 1 ? "" : "e"} im Tagebuch.` + (warn ? " Zeit für eine Sicherung!" : "");
+  if (!tb.length) { $("tb-liste").innerHTML = '<div class="leer-hinweis">Noch keine Abende.</div>'; return; }
+  $("tb-liste").innerHTML = tb.map(a => {
+    const g = a.eintraege.filter(e => e.art === "g");
+    const offen = tbOffen === a.id;
+    return `<div class="tb-abend">
+      <div class="tb-kopf" data-tb="${a.id}"><div>${datumText(a.beginn)} · ${hhmm(a.beginn)}–${hhmm(a.ende)}${a.notiz ? " 📝" : ""}</div><span class="klein">${offen ? "▲" : "▼"}</span></div>
+      ${offen ? `<div class="tb-detail">
+        <div class="klein" style="margin-bottom:6px">${g.length} Getränk${g.length === 1 ? "" : "e"} · ${a.gramm} g Alkohol · max ${komma(a.max)} ‰</div>
+        ${a.eintraege.map(e => `<div class="zeile"><span>${hhmm(e.ts)}</span><span>${e.art === "g" ? symbol(e) + " " + getraenkInfo(e).name : "🍽 " + essenName(e)}</span></div>`).join("")}
+        <textarea data-notiz="${a.id}" placeholder="Notiz, z. B. Anlass, wie ging's dir am nächsten Morgen …">${(a.notiz || "").replace(/</g, "&lt;")}</textarea>
+        <div class="tb-knoepfe"><button data-tb-oeffnen="${a.id}">Wieder öffnen</button>
+        <button data-tb-weg="${a.id}" class="${tbLoeschen === a.id ? "sicher" : ""}">${tbLoeschen === a.id ? "Wirklich löschen?" : "Löschen"}</button></div></div>` : ""}</div>`;
+  }).join("");
+  $("tb-liste").querySelectorAll("[data-tb]").forEach(el => el.addEventListener("click", () => { tbOffen = tbOffen === el.dataset.tb ? null : el.dataset.tb; zeichneTagebuch(); }));
+  $("tb-liste").querySelectorAll("[data-notiz]").forEach(el => el.addEventListener("blur", () => {
+    const a = tb.find(x => x.id === el.dataset.notiz); if (a && a.notiz !== el.value) { a.notiz = el.value; geaendert(); } }));
+  $("tb-liste").querySelectorAll("[data-tb-weg]").forEach(b => b.addEventListener("click", () => {
+    const id = b.dataset.tbWeg;
+    if (tbLoeschen === id) { zustand.tagebuch = tb.filter(x => x.id !== id); tbLoeschen = null; geaendert(); return; }
+    tbLoeschen = id; zeichneTagebuch(); setTimeout(() => { if (tbLoeschen === id) { tbLoeschen = null; zeichneTagebuch(); } }, 3000); }));
+  $("tb-liste").querySelectorAll("[data-tb-oeffnen]").forEach(b => b.addEventListener("click", () => {
+    const a = tb.find(x => x.id === b.dataset.tbOeffnen); if (!a) return;
+    ablegen(); // laufenden Abend vorher sichern, falls vorhanden
+    zustand.tagebuch = zustand.tagebuch.filter(x => x.id !== a.id);
+    zustand.detail = { magen: a.magen || "auto", eintraege: JSON.parse(JSON.stringify(a.eintraege)) };
+    zustand.modus = "detail"; tbOffen = null; alleEingabenFuellen(); geaendert(); }));
+}
+
+// Sicherung: alles als JSON-Datei
+function sicherungsText() {
+  return JSON.stringify({ app: "promillerechner", exportiert: new Date().toISOString(), zustand }, null, 1);
+}
+function gesichert() { zustand.letzteSicherung = Date.now(); geaendert(); }
+$("sich-export").addEventListener("click", async () => {
+  const name = "promillerechner-sicherung-" + new Date().toISOString().slice(0, 10) + ".json";
+  const text = sicherungsText();
+  // 1. Weg über Claude (fragt dich, ob gespeichert werden soll)
+  try {
+    const dl = window.claude && window.claude.use ? await window.claude.use("downloads") : null;
+    if (dl) {
+      try { await dl.save({ filename: name, data: text }); gesichert(); }
+      catch (e) { $("sicherung").textContent = "Nicht gesichert (abgebrochen). Du kannst es jederzeit nochmal versuchen."; }
+      return; // abgebrochen heißt abgebrochen – keine weiteren Versuche
+    }
+  } catch (e) { /* Claude-Weg nicht verfügbar: nächster Weg */ }
+  // 2. Teilen-Menü des iPhones (z. B. „In Dateien sichern“)
+  try {
+    const datei = new File([text], name, { type: "application/json" });
+    if (navigator.canShare && navigator.canShare({ files: [datei] })) { await navigator.share({ files: [datei], title: name }); gesichert(); return; }
+  } catch (e) { if (e && e.name === "AbortError") return; }
+  // 3. Notlösung: als Text
+  $("import-text").value = text; $("import-text").closest("details").open = true; $("import-text").select();
+  $("sicherung").textContent = "Datei-Speichern klappt hier nicht – der Text unten ist markiert. Kopieren und z. B. in einer Notiz ablegen.";
+});
+$("sich-kopieren").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(sicherungsText()); $("sich-kopieren").textContent = "✓ kopiert"; gesichert(); }
+  catch (e) { $("import-text").value = sicherungsText(); $("import-text").select(); $("sich-kopieren").textContent = "Text unten markiert – kopieren"; }
+});
+// Wiederherstellen: erst prüfen, dann nachfragen
+let wartendeSicherung = null;
+function sicherungPruefen(text) {
+  let d; try { d = JSON.parse(text); } catch (e) { d = null; }
+  const z = d && (d.zustand || d);
+  if (!z || !z.detail || !z.profil) { frage("Das sieht nicht nach einer Promillerechner-Sicherung aus."); return; }
+  wartendeSicherung = z;
+  const n = (z.tagebuch || []).length;
+  frage(`Sicherung${d.exportiert ? " vom " + new Date(d.exportiert).toLocaleString("de-DE") : ""} mit ${n} Abend${n === 1 ? "" : "en"} laden? Das ersetzt alles, was gerade hier gespeichert ist.`, true);
+}
+function frage(text, mitKnopf) {
+  $("sich-frage").classList.remove("versteckt");
+  $("sich-frage").innerHTML = `<div class="klein">${text}</div>` + (mitKnopf ? '<div class="sich-knoepfe"><button id="sich-nein">Abbrechen</button><button class="haupt" id="sich-ja">Ja, laden</button></div>' : "");
+  if (!mitKnopf) return;
+  $("sich-nein").addEventListener("click", () => { wartendeSicherung = null; $("sich-frage").classList.add("versteckt"); });
+  $("sich-ja").addEventListener("click", () => {
+    zustand = migriere(Object.assign(JSON.parse(JSON.stringify(STANDARD)), wartendeSicherung));
+    zustand.modus = "tagebuch"; wartendeSicherung = null; $("sich-frage").classList.add("versteckt"); $("import-text").value = "";
+    alleEingabenFuellen(); geaendert(); });
+}
+$("sich-import").addEventListener("click", () => $("sich-datei").click());
+$("sich-datei").addEventListener("change", () => {
+  const f = $("sich-datei").files[0]; if (!f) return;
+  f.text().then(sicherungPruefen); $("sich-datei").value = "";
+});
+$("sich-text-laden").addEventListener("click", () => sicherungPruefen($("import-text").value));
+
+// ---------- Testlabor ----------
+(function testlabor() {
+  const B = { groesse: 180, gewicht: 71, alter: 38, geschlecht: "m" }; // promillerechner.de rechnet mit ganzen kg
+  const BIER = [500, 5.3, 1], B33 = [330, 5.3, 1], WEIN = [200, 12.5, 1], S2 = [20, 40, 0.9], S4 = [40, 40, 0.9];
+  // Vergleich mit promillerechner.de: Name, Profil-Änderung, Magen, Trinkende (Min., Beginn 19:00), Getränke, Max laut PR
+  const PR = [
+    ["Basis: 3 Bier 19–22", {}, "leer", 1320, [[3, BIER]], 0.77], ["Magen ¼", {}, "q14", 1320, [[3, BIER]], 0.74], ["Magen ½", {}, "q12", 1320, [[3, BIER]], 0.70],
+    ["Magen ¾", {}, "q34", 1320, [[3, BIER]], 0.66], ["Magen voll", {}, "voll", 1320, [[3, BIER]], 0.60], ["in 1 h getrunken", {}, "leer", 1200, [[3, BIER]], 1.04],
+    ["in 2 h getrunken", {}, "leer", 1260, [[3, BIER]], 0.90], ["in 5 h getrunken", {}, "leer", 1440, [[3, BIER]], 0.50], ["2 Bier", {}, "leer", 1320, [[2, BIER]], 0.37],
+    ["4 Bier", {}, "leer", 1320, [[4, BIER]], 1.17], ["6 Bier", {}, "leer", 1320, [[6, BIER]], 1.96], ["9 Bier", {}, "leer", 1320, [[9, BIER]], 3.16],
+    ["6 Bier, Magen voll", {}, "voll", 1320, [[6, BIER]], 1.67], ["3 Wein 0,2 l", {}, "leer", 1320, [[3, WEIN]], 0.70], ["6 Schnaps 2 cl", {}, "leer", 1320, [[6, S2]], 0.29],
+    ["60 kg", { gewicht: 60 }, "leer", 1320, [[3, BIER]], 0.92], ["85 kg", { gewicht: 85 }, "leer", 1320, [[3, BIER]], 0.64],
+    ["100 kg", { gewicht: 100 }, "leer", 1320, [[3, BIER]], 0.58], ["120 kg", { gewicht: 120 }, "leer", 1320, [[3, BIER]], 0.51],
+    ["165 cm", { groesse: 165 }, "leer", 1320, [[3, BIER]], 0.84], ["195 cm", { groesse: 195 }, "leer", 1320, [[3, BIER]], 0.74],
+    ["22 Jahre", { alter: 22 }, "leer", 1320, [[3, BIER]], 0.74], ["60 Jahre", { alter: 60 }, "leer", 1320, [[3, BIER]], 0.81],
+    ["Frau 165 cm/60 kg", { geschlecht: "w", groesse: 165, gewicht: 60 }, "leer", 1320, [[3, BIER]], 1.23], ["Frau 170 cm/71 kg", { geschlecht: "w", groesse: 170 }, "leer", 1320, [[3, BIER]], 1.06],
+    ["6 Bier 19–01", {}, "leer", 1500, [[6, BIER]], 1.56], ["8 Bier 19–02, voll", {}, "voll", 1560, [[8, BIER]], 1.85], ["12 Bier 19–02", {}, "leer", 1560, [[12, BIER]], 3.82],
+    ["4 Bier + 4 Schnaps", {}, "leer", 1320, [[4, BIER], [4, S2]], 1.65], ["6 Wein 19–23", {}, "leer", 1380, [[6, WEIN]], 1.69],
+    ["5 × 0,33 l Bier", {}, "leer", 1320, [[5, B33]], 0.89], ["3 Schnaps 4 cl 19–20", {}, "leer", 1200, [[3, S4]], 0.56], ["85 kg, 6 Bier, Magen ½", { gewicht: 85 }, "q12", 1320, [[6, BIER]], 1.60],
+  ];
+  // Trinkversuche mit gemessenem Blutalkohol (Mittelwerte; g/L ÷ 1,055 = ‰).
+  // Name, Profil (Studienmittel bzw. Annahme), g Alkohol pro kg, Trinkdauer (Min.), %, ka-Faktor, Essen (kurz vorher), gemessener Spitzenwert in g/L
+  const STUDIEN = [
+    ["Mitchell 2014: Bier 5 %, nüchtern", { groesse: 178, gewicht: 82.7, alter: 38 }, 0.5, 20, 5.1, 1, null, 0.503],
+    ["Mitchell 2014: Wein 12,5 %, nüchtern", { groesse: 178, gewicht: 82.7, alter: 38 }, 0.5, 20, 12.5, 1, null, 0.617],
+    ["Mitchell 2014: Wodka-Tonic, nüchtern", { groesse: 178, gewicht: 82.7, alter: 38 }, 0.5, 20, 20, 1.2, null, 0.774],
+    ["Jones 1991: 0,8 g/kg Cocktail, nüchtern", { groesse: 178, gewicht: 78, alter: 40 }, 0.8, 30, 22, 1.05, null, 0.970],
+    ["Jones 1997: 0,3 g/kg, nüchtern", { groesse: 178, gewicht: 75, alter: 30 }, 0.3, 15, 22, 1.05, null, 0.308],
+    ["Jones 1997: 0,3 g/kg nach Frühstück", { groesse: 178, gewicht: 75, alter: 30 }, 0.3, 15, 22, 1.05, "mahlzeit", 0.159],
+    ["Studie 2020: Wodka-Tonic, nüchtern", { groesse: 178, gewicht: 77, alter: 38 }, 0.35, 10, 20, 1.2, null, 0.64],
+    ["Studie 2020: nach Snack", { groesse: 178, gewicht: 77, alter: 38 }, 0.35, 10, 20, 1.2, "snack", 0.47],
+    ["Studie 2020: nach Mahlzeit", { groesse: 178, gewicht: 77, alter: 38 }, 0.35, 10, 20, 1.2, "mahlzeit", 0.20],
+    ["Jones: 1,43 g/kg mit 3-Gänge-Menü", { groesse: 178, gewicht: 78, alter: 30 }, 1.43, 90, 15, 1, "fest", 1.19],
+  ];
+  const zeile = (name, soll, ist) => {
+    const abw = (ist - soll) / soll * 100, f = Math.abs(abw) <= 10 ? "var(--gruen)" : Math.abs(abw) <= 20 ? "var(--gelb)" : "var(--rot)";
+    return { abw, html: `<tr><td>${name}</td><td>${komma(soll)}</td><td>${komma(ist)}</td><td style="color:${f};font-weight:600">${abw > 0 ? "+" : ""}${Math.round(abw)} %</td></tr>` };
+  };
+  const mittel = (zeilen, text) => `<tr><td><b>${text}</b></td><td></td><td></td><td><b>${(a => (a > 0 ? "+" : "") + Math.round(a))(zeilen.reduce((s, z) => s + z.abw, 0) / zeilen.length)} %</b></td></tr>`;
+  const prZeilen = PR.map(([name, aend, magen, ende, getr, soll]) => {
+    const liste = []; getr.forEach(([n, d]) => { for (let i = 0; i < n; i++) liste.push(d); });
+    const ab = (ende - 1140) / liste.length;
+    const g = liste.map(([ml, pct, ka], i) => ({ t: 1140 + i * ab, gramm: ml * pct / 100 * 0.8, dauer: Math.min(30, ab), kaFaktor: ka, stark: pct >= 15 }));
+    const ist = maximum(simuliere(Object.assign({}, B, aend), { beginn: 1140, startMagen: SKALA[magen], getraenke: g, mahlzeiten: [] }, 0.15)).c;
+    return zeile(name, soll, ist);
+  });
+  const stZeilen = STUDIEN.map(([name, p, gkg, dauer, pct, ka, essen, gl]) => {
+    const prof = Object.assign({ geschlecht: "m" }, p), gramm = gkg * prof.gewicht, g = [];
+    for (let i = 0; i < 6; i++) g.push({ t: 600 + i * dauer / 6, gramm: gramm / 6, dauer: dauer / 6, kaFaktor: ka, stark: pct >= 15 });
+    const ist = maximum(simuliere(prof, { beginn: 600, startMagen: 0, getraenke: g, mahlzeiten: essen ? [{ t: 585, typ: essen }] : [] }, 0.15)).c;
+    return zeile(name, gl / 1.055, ist);
+  });
+  $("testlabor").innerHTML = prZeilen.map(z => z.html).join("") + mittel(prZeilen, "Mittel");
+  $("fallstudien").innerHTML = stZeilen.map(z => z.html).join("") + mittel(stZeilen, "Mittel");
+})();
+
+// ---------- Start ----------
+drehraeder(document);
+alleEingabenFuellen();
+zeichne();
+verbindeDatenbank();
+setInterval(() => { if (zustand.modus === "detail" && document.visibilityState === "visible") zeichneErgebnis(); }, 60000);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") zeichneErgebnis(); });
+</script>
+</body>
+</html>

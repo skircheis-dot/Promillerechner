@@ -1,0 +1,39 @@
+# Promillerechner
+
+Ein Promillerechner als einzelne Webseite (HTML, CSS, JavaScript), gedacht fürs Handy. Er schätzt den Blutalkohol über den Abend und sagt, ab wann man voraussichtlich wieder bei 0,0 ‰ ist.
+
+> **Nur eine Schätzung.** Der Rechner ersetzt keinen Atem- oder Bluttest. Ob du fahren darfst, kann er nicht sagen. Im Zweifel: nicht fahren.
+
+## Was er kann
+
+- **Schnell** und **Detail**: entweder grob „3 Bier von 19 bis 22 Uhr“ oder jedes Getränk mit Uhrzeit
+- Große Getränkekarte (Bier, Wein, Sekt, Schnaps, Longdrinks, Cocktails), Glasgröße änderbar, eigene Mischungen mit mehreren Spirituosen
+- **Essen**-Reiter: Mahlzeit aus Gerichten zusammenstellen (Döner, Grillwurst, Käsespätzle …), auch halbe Portionen. Kalorien und Fett bestimmen, wie stark das Essen die Aufnahme bremst
+- Ergebnis mit Spanne (günstig / wahrscheinlich / sicher ab) und Kurve
+- **Tagebuch** für abgeschlossene Abende, mit Sicherung als Datei
+- **Testlabor**: Vergleich mit promillerechner.de und mit Studien (Mitchell 2014, Jones 1991/1997 u. a.)
+
+## Modell, kurz
+
+- Körperwasser nach Watson, wahlweise aus dem Körperfett
+- Promille = 0,8 · Alkohol (g) / (1,055 · Körperwasser)
+- Simulation Minute für Minute: Magen → Blut, je nach Mageninhalt schneller oder langsamer, Abbau nach Michaelis-Menten
+- Starke Getränke (ab 15 %) bekommen eine kurze Anflutungsspitze
+- Abbaurate nach Trinkgewohnheit (0,13–0,16 ‰/h), „sicher ab“ rechnet bewusst vorsichtig
+
+## Benutzen
+
+`index.html` im Browser öffnen, fertig. Daten bleiben lokal im Browser (localStorage).
+
+## Selbst ändern
+
+Quelltext liegt in `src/`:
+
+- `src/engine.js` – die Rechnung
+- `src/ui.html` – Oberfläche, Getränke- und Speisekarte
+
+Nach Änderungen neu bauen (braucht Node.js):
+
+```
+node build.js
+```
