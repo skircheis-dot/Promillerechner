@@ -1,0 +1,34 @@
+# Quellen und Annahmen
+
+Die Studienfälle im Testlabor der App stammen aus diesen Arbeiten. Werte sind von g/L Blut in ‰ umgerechnet (÷ 1,055). Wo eine Studie etwas nicht angibt, steht die Annahme dabei. Alle Zahlen sind aus den Veröffentlichungen übernommen, bitte bei Verwendung im Original prüfen.
+
+## Nüchtern, Männer, schnelle Gabe
+- Mitchell et al. 2014, Alcohol Clin Exp Res: Bier und Spirituosen, Spitzenwerte nach Gewicht und Getränk. Bier-Aufnahme etwas langsamer als bei Spirituosen, daher `ka` 0,9 für Biere im Modell.
+- Jones 1991 / 1997 / 2010: Konzentrationsverläufe nach Whisky, Bier, Wein, mit und ohne Mahlzeit. Mittlerer Abbau etwa 0,15 g/L/h (Streuung 0,10-0,25). Hinweis: Die Zuordnung Jones 1991 „0,8 g/kg Cocktail“ im Testlabor ist nicht vollständig geprüft.
+- Klockhoff et al. 2002: 12 Frauen, Mittel 40 Jahre, 78 kg, 1,66 m, 0,30 g/kg als 95-%-Bolus, nüchtern: Cmax 0,577 g/L, tmax 30 min, Abbau 0,139 g/L/h.
+
+## Alter und Geschlecht
+- Studie mit 113 Personen (PMC3400212), 30 g in 15 Minuten, nüchtern, Atemmessung: Männer 22/42/66 Jahre (80,9/93,1/88,6 kg) 0,058-0,060 %; Frauen 22/42/69 Jahre (60,9/67,9/70,7 kg) 0,081-0,098 %. Der Anstieg bei älteren Frauen fließt als Körperwasser-Abschlag in `wasserFrau()` ein (−0,13 % je Jahr über 25).
+- Goist und Sutker 1985: Frauen haben höhere Spitzen pro kg, ähnliche pro Liter Körperwasser.
+
+## BMI
+- Antwerpener Studie (50 Freiwillige, 0,4 g/kg): Verteilungsvolumen (L/kg) Männer = 0,8202 − 0,0090·BMI, Frauen = 0,7772 − 0,0099·BMI. Die BMI-Abhängigkeit des Modells (Watson, Körperfett) liegt in dieser Größenordnung.
+
+## Essen
+- Fisher et al. 2020 (21 Personen, 0,3 g/kg Frauen / 0,35 g/kg Männer, 69,7 kg): Spitze nüchtern 0,064 %, nach 210-kcal-Snack 0,047 % (−25 %), nach 635-kcal-Mahlzeit 0,020 % (−68 %).
+- Pepino et al. 2007 (Frauen, 0,4 g/kg, 12 h nüchtern; Frühstück ~530 kcal 60 min vorher): nullipar 0,84 → 0,46 g/L; stillend nicht verwendet. Alter angenommen.
+- Kechagias et al. 1999 (10 Männer, 26 J., 81,9 kg, 0,30 g/kg als 20-%-Lösung): nüchtern 0,438 g/L, nach 762-kcal-Frühstück 0,175 g/L. Größe 180 cm angenommen.
+- Ramchandani et al. 2001: Essen beschleunigt den Abbau um rund 25 %. Im Modell nur über die Aufnahme berücksichtigt, nicht zusätzlich.
+
+## Getränke
+- Marczinski und Fillmore: Diät-Mixer geben etwa 18 % höhere Spitzen als zuckerhaltige.
+- Roberts und Robinson 2007; Ridout et al. 2003: Kohlensäure beschleunigt die Aufnahme, bei Sekt nur kurz. Im Modell `ka` 1,1-1,2.
+
+## Vorbild promillerechner.de
+Das Testlabor vergleicht außerdem mit Werten von promillerechner.de. Bei vollem Magen liegt dieses Modell bewusst deutlich darunter, weil die Studien oben eine stärkere Bremswirkung zeigen. Für „sicher ab“ wird der Essenseffekt halbiert.
+
+## Bekannte Schwächen
+- Die Streuung zwischen Personen ist größer als jeder Modellfehler, die Studienfälle sind Mittelwerte.
+- Wenige ältere Frauen, kaum Übergewichtige, keine Medikamente, keine Leberkranken.
+- Essen wird nur über Kalorien und Fett beschrieben, nicht über Zusammensetzung und Zeitpunkt.
+- Atemwerte (US-Studien in %) wurden wie Blutwerte behandelt.

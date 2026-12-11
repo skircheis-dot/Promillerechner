@@ -1,0 +1,83 @@
+name: Messung melden
+description: Du hast Promille gemessen (Blutprobe oder Atemtester) und kennst genau, was du getrunken und gegessen hast.
+title: "Messung: "
+labels: ["messung"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke, dass du hilfst, das Modell zu verbessern. Je genauer die Angaben, desto nützlicher. Schätzwerte sind okay, bitte kennzeichne sie.
+        **Keine Namen, keine Fotos, keine genauen Geburtsdaten.** Alles hier ist öffentlich. Das Alter reicht in Jahren.
+        Der Rechner ist eine Schätzung und kein Fahrtauglichkeitstest. Bitte miss nicht, um zu entscheiden, ob du fahren kannst.
+  - type: dropdown
+    id: geschlecht
+    attributes:
+      label: Geschlecht (für die Körperwasser-Rechnung)
+      options: [männlich, weiblich]
+    validations: {required: true}
+  - type: input
+    id: alter
+    attributes: {label: Alter in Jahren, placeholder: "38"}
+    validations: {required: true}
+  - type: input
+    id: groesse
+    attributes: {label: Größe in cm, placeholder: "180"}
+    validations: {required: true}
+  - type: input
+    id: gewicht
+    attributes: {label: Gewicht in kg (am selben Tag), placeholder: "71,5"}
+    validations: {required: true}
+  - type: input
+    id: kfa
+    attributes:
+      label: Körperfett in % (optional, z. B. Waage oder Caliper, bitte Methode nennen)
+  - type: dropdown
+    id: gewohnheit
+    attributes:
+      label: Wie oft trinkst du Alkohol?
+      options: [selten (weniger als 1x im Monat), gelegentlich (1-3x im Monat), regelmäßig (1-2x pro Woche), viel (fast täglich)]
+    validations: {required: true}
+  - type: textarea
+    id: getraenke
+    attributes:
+      label: Getränke mit Uhrzeit
+      description: Pro Zeile ein Getränk, Menge und Vol-% wenn bekannt. Wie schnell getrunken (Schlucke über wie viele Minuten)? Mixer mit Kohlensäure oder Zucker? Gewogen/abgemessen oder geschätzt?
+      placeholder: |
+        19:00 Pils 0,5 l, 4,8 %, in ca. 25 Min
+        19:45 Pils 0,5 l, 4,8 %, in ca. 25 Min
+        20:30 Gin Tonic 4 cl Gin 40 % + 150 ml Tonic, in 20 Min
+    validations: {required: true}
+  - type: textarea
+    id: essen
+    attributes:
+      label: Essen davor und währenddessen
+      description: Was, wie viel (grob kcal) und wie lange vor dem ersten Getränk. Nüchtern = seit wie vielen Stunden nichts gegessen?
+      placeholder: "18:00 Döner (ca. 650 kcal), danach nichts mehr"
+    validations: {required: true}
+  - type: textarea
+    id: messwerte
+    attributes:
+      label: Messwerte mit Uhrzeit
+      description: Blut in ‰ (g/kg) oder g/L, oder Atem in mg/L bzw. ‰. Bitte angeben, was es ist.
+      placeholder: |
+        21:15 Atem 0,24 mg/L
+        22:30 Atem 0,31 mg/L
+    validations: {required: true}
+  - type: input
+    id: geraet
+    attributes:
+      label: Messgerät und Kalibrierung
+      description: Modell, Alter/Anzahl Messungen, letzte Kalibrierung, Wartezeit nach dem letzten Schluck. Blutprobe: Labor.
+      placeholder: "ACE AF-33, ca. 50 Messungen, nie kalibriert, 20 Min Wartezeit"
+  - type: textarea
+    id: sonst
+    attributes:
+      label: Sonstiges (optional)
+      description: Medikamente, Sport davor, Rauchen, Zyklus, Müdigkeit, Schlafmangel, krank? Alles, was aus deiner Sicht eine Rolle spielen könnte.
+  - type: checkboxes
+    id: ok
+    attributes:
+      label: Einverständnis
+      options:
+        - label: Ich bin damit einverstanden, dass diese Angaben öffentlich sind und anonym in die Auswertung einfließen dürfen.
+          required: true
