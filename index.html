@@ -95,6 +95,25 @@
     <p class="klein" id="gewohnheit-info"></p>
   </details>
 
+  <!-- ===================== Speicherort ===================== -->
+  <details class="karte" id="cloud-karte">
+    <summary class="kopf"><span>☁️ Speicherort</span><span id="cloud-kurz"></span></summary>
+    <label for="c-anbieter">Wo sollen deine Daten liegen?</label>
+    <select id="c-anbieter">
+      <option value="lokal">Nur dieses Gerät (Sicherungsdatei im Tagebuch)</option>
+      <option value="dropbox">Dropbox</option>
+      <option value="google">Google Drive</option>
+    </select>
+    <p class="klein" id="c-info"></p>
+    <div class="knopfreihe" style="margin-top:8px">
+      <button class="wahl" id="c-verbinden">Verbinden</button>
+      <button class="wahl" id="c-jetzt">Jetzt abgleichen</button>
+      <button class="wahl" id="c-trennen">Trennen</button>
+    </div>
+    <p class="klein" id="c-status" style="margin-top:8px"></p>
+    <p class="klein">Die Daten liegen in einem App-Ordner in deinem eigenen Konto, nicht bei mir. Mehrere Geräte werden zusammengeführt: Abende aus beiden Quellen bleiben erhalten, gelöschte Abende bleiben gelöscht.</p>
+  </details>
+
   <!-- ===================== Schnellmodus ===================== -->
   <style>
     .zeile-getraenk { display:grid; grid-template-columns:1fr 100px 40px 40px; gap:6px; margin-bottom:8px; align-items:center; }
@@ -537,6 +556,8 @@ function migriere(z) {
   ((z.schnell || {}).zeilen || []).forEach(um);
   if (!z.person) z.person = { id: "p1", name: "Ich" };
   if (!z.personen) z.personen = {};
+  if (!z.geloescht) z.geloescht = {};
+  if (!z.personTs) z.personTs = {};
   // Adaptive Trinkgewohnheit: Startpunkt der Rechnung merken (erste Nutzung dieser Funktion)
   if (z.profil) {
     if (z.profil.gewohnheitAuto === undefined) z.profil.gewohnheitAuto = true;
@@ -779,6 +800,8 @@ const STANDARD = {
   letzteSicherung: 0,
   person: { id: "p1", name: "Ich" }, // aktive Person; die anderen liegen in "personen"
   personen: {},
+  geloescht: {}, // Grabsteine für den Abgleich: "e:<abendId>" / "p:<personId>" -> Zeitpunkt
+  personTs: {},  // letzte Änderung je Person
 };
 let zustand = JSON.parse(JSON.stringify(STANDARD));
 
@@ -826,8 +849,11 @@ function speichernPlanen() {
 }
 
 // Nach jeder Änderung aufrufen
+function grab(k) { zustand.geloescht[k] = Date.now(); }
 function geaendert() {
   zustand.geaendert = Date.now();
+  zustand.personTs[zustand.person.id] = zustand.geaendert;
+  if (typeof cloudPlanen === "function") cloudPlanen();
   lokalSichern();
   speichernPlanen();
   zeichne();
@@ -928,7 +954,7 @@ $("p-loeschen").addEventListener("click", () => {
   const ids = Object.keys(zustand.personen).filter(i => i !== zustand.person.id);
   if (!ids.length) return; // die letzte Person bleibt
   if (!persLoeschen) { persLoeschen = true; zeichnePersonen(); setTimeout(() => { persLoeschen = false; zeichnePersonen(); }, 3000); return; }
-  delete zustand.personen[zustand.person.id];
+  grab("p:" + zustand.person.id); delete zustand.personen[zustand.person.id];
   persLoeschen = false; personLaden(ids[0]); alleEingabenFuellen(); geaendert();
 });
 function zeichnePersonen() {
@@ -1586,12 +1612,12 @@ function zeichneTagebuch() {
     const a = tb.find(x => x.id === el.dataset.notiz); if (a && a.notiz !== el.value) { a.notiz = el.value; geaendert(); } }));
   $("tb-liste").querySelectorAll("[data-tb-weg]").forEach(b => b.addEventListener("click", () => {
     const id = b.dataset.tbWeg;
-    if (tbLoeschen === id) { zustand.tagebuch = tb.filter(x => x.id !== id); tbLoeschen = null; geaendert(); return; }
+    if (tbLoeschen === id) { grab("e:" + id); zustand.tagebuch = tb.filter(x => x.id !== id); tbLoeschen = null; geaendert(); return; }
     tbLoeschen = id; zeichneTagebuch(); setTimeout(() => { if (tbLoeschen === id) { tbLoeschen = null; zeichneTagebuch(); } }, 3000); }));
   $("tb-liste").querySelectorAll("[data-tb-oeffnen]").forEach(b => b.addEventListener("click", () => {
     const a = tb.find(x => x.id === b.dataset.tbOeffnen); if (!a) return;
     ablegen(); // laufenden Abend vorher sichern, falls vorhanden
-    zustand.tagebuch = zustand.tagebuch.filter(x => x.id !== a.id);
+    grab("e:" + a.id); zustand.tagebuch = zustand.tagebuch.filter(x => x.id !== a.id);
     zustand.detail = { magen: a.magen || "auto", eintraege: JSON.parse(JSON.stringify(a.eintraege)) };
     zustand.modus = "detail"; tbOffen = null; alleEingabenFuellen(); geaendert(); }));
 }
@@ -1737,6 +1763,254 @@ zeichne();
 verbindeDatenbank();
 setInterval(() => { if (zustand.modus === "detail" && document.visibilityState === "visible") zeichneErgebnis(); }, 60000);
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") zeichneErgebnis(); });
+</script>
+
+<!-- =====================================================================
+     JAVASCRIPT TEIL E: SPEICHERORT (Dropbox / Google Drive im eigenen Konto)
+     Ohne eigenen Server: Die Seite spricht direkt mit Dropbox bzw. Google.
+     Dafür muss unten einmalig eine App-Kennung eingetragen sein (siehe docs/CLOUD.md).
+     ===================================================================== -->
+<script>
+const CLOUD_KONFIG = { dropboxAppKey: "", googleClientId: "" };
+const CLOUD_DATEI = "promillerechner.json";
+const cloudInApp = !!(window.claude && window.claude.use); // in der Claude-Version gibt es schon einen eigenen Speicher
+let cloudCfg = { anbieter: "lokal", dropbox: null, google: null, letzter: 0, fehler: "" };
+try { Object.assign(cloudCfg, JSON.parse(localStorage.getItem("promille_cloud") || "{}")); } catch (e) {}
+const cloudSichern = () => { try { localStorage.setItem("promille_cloud", JSON.stringify(cloudCfg)); } catch (e) {} };
+const cloudKopie = o => JSON.parse(JSON.stringify(o));
+
+// ---------- Zusammenführen ----------
+// Jede Person liegt als {name, daten}; zusammengeführt wird pro Person, Abende pro Abend (ID).
+function cloudPersonenKarte(z) {
+  const m = {};
+  Object.keys(z.personen || {}).forEach(i => { m[i] = cloudKopie(z.personen[i]); });
+  const d = {}; PERSON_FELDER.forEach(f => { d[f] = cloudKopie(z[f]); });
+  m[z.person.id] = { name: z.person.name, daten: d };
+  return m;
+}
+function cloudZusammen(a, b) { // a = dieses Gerät, b = Gegenseite
+  const grab = Object.assign({}, b.geloescht || {});
+  Object.keys(a.geloescht || {}).forEach(k => { grab[k] = Math.max(grab[k] || 0, a.geloescht[k]); });
+  const grenze = Date.now() - 90 * 86400000;
+  Object.keys(grab).forEach(k => { if (grab[k] < grenze) delete grab[k]; });
+  const ma = cloudPersonenKarte(a), mb = cloudPersonenKarte(b);
+  const ta = a.personTs || {}, tb = b.personTs || {}, ts = {};
+  const ergebnis = {};
+  new Set(Object.keys(ma).concat(Object.keys(mb))).forEach(id => {
+    if (grab["p:" + id]) return;
+    const pa = ma[id], pb = mb[id];
+    ts[id] = Math.max(ta[id] || 0, tb[id] || 0);
+    if (!pa || !pb) { ergebnis[id] = pa || pb; return; }
+    const aNeuer = (ta[id] || a.geaendert || 0) >= (tb[id] || b.geaendert || 0);
+    const neu = cloudKopie(aNeuer ? pa : pb);
+    const ids = new Map();
+    pb.daten.tagebuch.concat(pa.daten.tagebuch).forEach(e => { if (!ids.has(e.id)) ids.set(e.id, e); });
+    neu.daten.tagebuch = [...ids.values()].filter(e => !grab["e:" + e.id]).sort((x, y) => y.beginn - x.beginn);
+    ergebnis[id] = neu;
+  });
+  Object.keys(ergebnis).forEach(id => { ergebnis[id].daten.tagebuch = ergebnis[id].daten.tagebuch.filter(e => !grab["e:" + e.id]); });
+  const ids = Object.keys(ergebnis);
+  let aktiv = ergebnis[a.person.id] ? a.person.id : ids[0];
+  const z = cloudKopie(a);
+  if (!aktiv) return z; // alles gelöscht? dann bleibt der eigene Stand
+  z.person = { id: aktiv, name: ergebnis[aktiv].name };
+  PERSON_FELDER.forEach(f => { z[f] = ergebnis[aktiv].daten[f]; });
+  z.personen = {}; ids.filter(i => i !== aktiv).forEach(i => { z.personen[i] = ergebnis[i]; });
+  z.geloescht = grab; z.personTs = ts;
+  z.geaendert = Math.max(a.geaendert || 0, b.geaendert || 0);
+  z.letzteSicherung = Math.max(a.letzteSicherung || 0, b.letzteSicherung || 0);
+  return z;
+}
+const cloudAbdruck = z => JSON.stringify({ p: Object.entries(cloudPersonenKarte(z)).sort((x, y) => x[0] < y[0] ? -1 : 1), g: z.geloescht || {} });
+
+// ---------- Anbieter ----------
+const b64url = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const zufall = n => b64url(crypto.getRandomValues(new Uint8Array(n)));
+const redirectUrl = () => location.origin + location.pathname;
+
+const DROPBOX = {
+  bereit: () => !!CLOUD_KONFIG.dropboxAppKey,
+  verbunden: () => !!(cloudCfg.dropbox && cloudCfg.dropbox.refresh),
+  async anmelden() {
+    const verifier = zufall(48), state = zufall(12);
+    const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier));
+    localStorage.setItem("promille_oauth", JSON.stringify({ verifier, state, anbieter: "dropbox" }));
+    location.href = "https://www.dropbox.com/oauth2/authorize?" + new URLSearchParams({
+      client_id: CLOUD_KONFIG.dropboxAppKey, response_type: "code", code_challenge: b64url(hash), code_challenge_method: "S256",
+      redirect_uri: redirectUrl(), token_access_type: "offline", state });
+  },
+  async tokenHolen(felder) {
+    const r = await fetch("https://api.dropboxapi.com/oauth2/token", { method: "POST", body: new URLSearchParams(felder) });
+    if (!r.ok) throw new Error("Dropbox-Anmeldung abgelehnt (" + r.status + ")");
+    return r.json();
+  },
+  async rueckkehr(code, verifier) {
+    const t = await this.tokenHolen({ grant_type: "authorization_code", code, code_verifier: verifier, client_id: CLOUD_KONFIG.dropboxAppKey, redirect_uri: redirectUrl() });
+    cloudCfg.dropbox = { access: t.access_token, ablauf: Date.now() + (t.expires_in - 60) * 1000, refresh: t.refresh_token };
+    cloudSichern();
+  },
+  async zugang() {
+    const d = cloudCfg.dropbox;
+    if (d.ablauf > Date.now()) return d.access;
+    const t = await this.tokenHolen({ grant_type: "refresh_token", refresh_token: d.refresh, client_id: CLOUD_KONFIG.dropboxAppKey });
+    d.access = t.access_token; d.ablauf = Date.now() + (t.expires_in - 60) * 1000; cloudSichern();
+    return d.access;
+  },
+  async holen() {
+    const r = await fetch("https://content.dropboxapi.com/2/files/download", { method: "POST",
+      headers: { Authorization: "Bearer " + await this.zugang(), "Dropbox-API-Arg": JSON.stringify({ path: "/" + CLOUD_DATEI }) } });
+    if (r.status === 409) return null; // noch keine Datei
+    if (!r.ok) throw new Error("Dropbox lesen fehlgeschlagen (" + r.status + ")");
+    return r.text();
+  },
+  async senden(text) {
+    const r = await fetch("https://content.dropboxapi.com/2/files/upload", { method: "POST",
+      headers: { Authorization: "Bearer " + await this.zugang(), "Content-Type": "application/octet-stream",
+        "Dropbox-API-Arg": JSON.stringify({ path: "/" + CLOUD_DATEI, mode: "overwrite", mute: true }) }, body: text });
+    if (!r.ok) throw new Error("Dropbox schreiben fehlgeschlagen (" + r.status + ")");
+  },
+  trennen() { cloudCfg.dropbox = null; },
+};
+
+const GOOGLE = {
+  bereit: () => !!CLOUD_KONFIG.googleClientId,
+  verbunden: () => !!cloudCfg.google,
+  gueltig: () => !!(cloudCfg.google && cloudCfg.google.ablauf > Date.now()),
+  skript() {
+    return new Promise((ok, nein) => {
+      if (window.google && google.accounts) return ok();
+      const s = document.createElement("script"); s.src = "https://accounts.google.com/gsi/client"; s.onload = ok; s.onerror = () => nein(new Error("Google-Anmeldung nicht erreichbar"));
+      document.head.appendChild(s);
+    });
+  },
+  async anmelden() { // muss direkt aus einem Tipp heraus aufgerufen werden (Popup)
+    await this.skript();
+    return new Promise((ok, nein) => {
+      google.accounts.oauth2.initTokenClient({ client_id: CLOUD_KONFIG.googleClientId, scope: "https://www.googleapis.com/auth/drive.appdata",
+        callback: t => { if (t.error) return nein(new Error("Google: " + t.error));
+          cloudCfg.google = { access: t.access_token, ablauf: Date.now() + (Number(t.expires_in) - 60) * 1000, dateiId: (cloudCfg.google || {}).dateiId || null };
+          cloudSichern(); ok(); },
+        error_callback: e => nein(new Error("Google: " + (e.type || "abgebrochen"))) }).requestAccessToken({ prompt: cloudCfg.google ? "" : "consent" });
+    });
+  },
+  async anf(url, opt) {
+    if (!this.gueltig()) throw new Error("Google: bitte erneut verbinden");
+    opt = opt || {}; opt.headers = Object.assign({ Authorization: "Bearer " + cloudCfg.google.access }, opt.headers || {});
+    return fetch(url, opt);
+  },
+  async dateiId() {
+    if (cloudCfg.google.dateiId) return cloudCfg.google.dateiId;
+    const r = await this.anf("https://www.googleapis.com/drive/v3/files?" + new URLSearchParams({ spaces: "appDataFolder", q: `name='${CLOUD_DATEI}'`, fields: "files(id)" }));
+    if (!r.ok) throw new Error("Google Drive lesen fehlgeschlagen (" + r.status + ")");
+    const f = (await r.json()).files;
+    if (f && f.length) { cloudCfg.google.dateiId = f[0].id; cloudSichern(); }
+    return cloudCfg.google.dateiId;
+  },
+  async holen() {
+    const id = await this.dateiId(); if (!id) return null;
+    const r = await this.anf("https://www.googleapis.com/drive/v3/files/" + id + "?alt=media");
+    if (r.status === 404) { cloudCfg.google.dateiId = null; return null; }
+    if (!r.ok) throw new Error("Google Drive lesen fehlgeschlagen (" + r.status + ")");
+    return r.text();
+  },
+  async senden(text) {
+    const id = await this.dateiId();
+    let r;
+    if (id) r = await this.anf("https://www.googleapis.com/upload/drive/v3/files/" + id + "?uploadType=media", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: text });
+    else {
+      const grenze = "pr" + zufall(8);
+      const body = `--${grenze}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify({ name: CLOUD_DATEI, parents: ["appDataFolder"] })}\r\n--${grenze}\r\nContent-Type: application/json\r\n\r\n${text}\r\n--${grenze}--`;
+      r = await this.anf("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id", { method: "POST", headers: { "Content-Type": "multipart/related; boundary=" + grenze }, body });
+      if (r.ok) { cloudCfg.google.dateiId = (await r.json()).id; cloudSichern(); return; }
+    }
+    if (!r.ok) throw new Error("Google Drive schreiben fehlgeschlagen (" + r.status + ")");
+  },
+  trennen() { try { if (window.google && cloudCfg.google) google.accounts.oauth2.revoke(cloudCfg.google.access); } catch (e) {} cloudCfg.google = null; },
+};
+const CLOUD_ANBIETER = { dropbox: DROPBOX, google: GOOGLE };
+const cloudAktiv = () => cloudInApp ? null : CLOUD_ANBIETER[cloudCfg.anbieter] || null;
+
+// ---------- Abgleich ----------
+let cloudLaeuft = false, cloudTimer = null, cloudNochmal = false;
+async function cloudAbgleich() {
+  const an = cloudAktiv();
+  if (!an || !an.bereit() || !an.verbunden()) return;
+  if (cloudLaeuft) { cloudNochmal = true; return; }
+  cloudLaeuft = true; cloudNochmal = false; cloudCfg.fehler = ""; cloudStatus("gleicht ab …");
+  try {
+    const text = await an.holen();
+    let fern = null;
+    if (text) {
+      let d; try { d = JSON.parse(text); } catch (e) { throw new Error("Die Datei im Speicher ist keine gültige Promillerechner-Sicherung. Sie wurde nicht überschrieben."); }
+      if (!d || d.app !== "promillerechner" || !d.zustand || !d.zustand.profil) throw new Error("Die Datei im Speicher ist keine Promillerechner-Sicherung.");
+      fern = migriere(Object.assign(cloudKopie(STANDARD), d.zustand));
+    }
+    const vorher = cloudAbdruck(zustand);
+    const neu = fern ? cloudZusammen(zustand, fern) : zustand;
+    if (cloudAbdruck(neu) !== vorher) {
+      const modus = zustand.modus; zustand = migriere(neu); zustand.modus = modus; lokalSichern(); speichernPlanen(); alleEingabenFuellen(); zeichne();
+    }
+    if (!fern || cloudAbdruck(zustand) !== cloudAbdruck(fern)) await an.senden(sicherungsText());
+    cloudCfg.letzter = Date.now();
+  } catch (e) { cloudCfg.fehler = e.message || String(e); }
+  cloudSichern(); cloudLaeuft = false; cloudZeichnen();
+  if (cloudNochmal) cloudPlanen();
+}
+function cloudPlanen() { // nach jeder Änderung aufgerufen (aus geaendert())
+  if (!cloudAktiv()) return;
+  clearTimeout(cloudTimer); cloudTimer = setTimeout(cloudAbgleich, 4000);
+}
+
+// ---------- Oberfläche ----------
+function cloudStatus(t) { const e = document.getElementById("c-status"); if (e) e.textContent = t; }
+function cloudZeichnen() {
+  const karte = document.getElementById("cloud-karte");
+  if (cloudInApp) { karte.classList.add("versteckt"); return; }
+  const an = cloudAktiv(), sel = document.getElementById("c-anbieter");
+  sel.value = cloudCfg.anbieter;
+  [...sel.options].forEach(o => { const a = CLOUD_ANBIETER[o.value]; if (a) o.textContent = (o.value === "dropbox" ? "Dropbox" : "Google Drive") + (a.bereit() ? "" : " (noch nicht eingerichtet)"); });
+  const verb = an && an.verbunden();
+  document.getElementById("c-verbinden").classList.toggle("versteckt", !an || !an.bereit() || (verb && (an !== GOOGLE || GOOGLE.gueltig())));
+  document.getElementById("c-verbinden").textContent = verb ? "Erneut verbinden" : "Verbinden";
+  document.getElementById("c-jetzt").classList.toggle("versteckt", !verb);
+  document.getElementById("c-trennen").classList.toggle("versteckt", !verb);
+  document.getElementById("cloud-kurz").textContent = !an ? "nur dieses Gerät" : verb ? (cloudCfg.fehler ? "⚠️ Fehler" : "☁️ " + (cloudCfg.anbieter === "dropbox" ? "Dropbox" : "Google Drive")) : "nicht verbunden";
+  document.getElementById("c-info").textContent = !an
+    ? "Die Daten bleiben im Browser dieses Geräts. Eine Datei-Sicherung machst du im Tagebuch."
+    : !an.bereit() ? "Dieser Anbieter ist in dieser Installation noch nicht eingerichtet (App-Kennung fehlt, siehe docs/CLOUD.md)."
+    : verb ? "Verbunden. Änderungen werden automatisch abgeglichen." + (an === GOOGLE ? " Google verlangt nach etwa einer Stunde eine erneute Bestätigung." : "")
+    : "Tippe auf Verbinden. Du meldest dich beim Anbieter an und erlaubst der App einen eigenen Ordner.";
+  cloudStatus(cloudCfg.fehler ? "Fehler: " + cloudCfg.fehler : cloudCfg.letzter ? "Zuletzt abgeglichen: " + new Date(cloudCfg.letzter).toLocaleString("de-DE") : "");
+}
+document.getElementById("c-anbieter").addEventListener("change", e => { cloudCfg.anbieter = e.target.value; cloudCfg.fehler = ""; cloudSichern(); cloudZeichnen(); cloudAbgleich(); });
+document.getElementById("c-verbinden").addEventListener("click", async () => {
+  const an = cloudAktiv(); if (!an) return;
+  try { cloudStatus("öffnet Anmeldung …"); await an.anmelden(); cloudCfg.fehler = ""; cloudSichern(); cloudZeichnen(); cloudAbgleich(); }
+  catch (e) { cloudCfg.fehler = e.message; cloudSichern(); cloudZeichnen(); }
+});
+document.getElementById("c-jetzt").addEventListener("click", cloudAbgleich);
+document.getElementById("c-trennen").addEventListener("click", () => { const an = cloudAktiv(); if (an) an.trennen(); cloudCfg.letzter = 0; cloudSichern(); cloudZeichnen(); });
+
+// Rückkehr von der Dropbox-Anmeldung (?code=...&state=...)
+(async function cloudStart() {
+  if (!cloudInApp) {
+    const q = new URLSearchParams(location.search);
+    if (q.get("code") && q.get("state")) {
+      try {
+        const o = JSON.parse(localStorage.getItem("promille_oauth") || "{}");
+        if (o.state === q.get("state") && o.anbieter === "dropbox") { await DROPBOX.rueckkehr(q.get("code"), o.verifier); cloudCfg.anbieter = "dropbox"; cloudCfg.fehler = ""; }
+        else cloudCfg.fehler = "Anmeldung passt nicht zur gestarteten Anfrage.";
+      } catch (e) { cloudCfg.fehler = e.message; }
+      localStorage.removeItem("promille_oauth"); cloudSichern();
+      history.replaceState(null, "", location.pathname);
+      document.getElementById("cloud-karte").open = true;
+    }
+  }
+  cloudZeichnen();
+  setTimeout(cloudAbgleich, 1200);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") cloudAbgleich(); });
+  window.addEventListener("online", cloudAbgleich);
+})();
 </script>
 <script>
 // Offline-Speicher nur auf echten Webadressen (GitHub Pages), nicht lokal als Datei
