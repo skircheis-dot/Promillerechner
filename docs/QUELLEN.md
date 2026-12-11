@@ -32,3 +32,9 @@ Das Testlabor vergleicht außerdem mit Werten von promillerechner.de. Bei vollem
 - Wenige ältere Frauen, kaum Übergewichtige, keine Medikamente, keine Leberkranken.
 - Essen wird nur über Kalorien und Fett beschrieben, nicht über Zusammensetzung und Zeitpunkt.
 - Atemwerte (US-Studien in %) wurden wie Blutwerte behandelt.
+
+## Trinkgewohnheit und Abbaurate
+- Hispard/Menez et al.: CYP2E1-Aktivität sinkt nach Entzug mit Halbwertszeit ca. 2,5 Tage, nach 8 bzw. 21 Tagen Kontrollniveau (Alkoholkranke). Grundlage für die Zeitkonstante der adaptiven Gewohnheit (im Modell bewusst langsamer, 2 Wochen).
+- Oneta et al., J Hepatol: Induktion durch 40 g/Tag über 4 Wochen und Rückgang nach Absetzen bei gesunden Männern (nur Abstract-Anfang gesehen).
+- Alkoholkranke in der Entgiftung eliminieren schneller (Mittel ca. 0,23-0,25 g/L/h) als Gelegenheitstrinker, Scand J Clin Lab Invest 1989. Jones 1993, J Forensic Sci: Einfluss von Trinkgewohnheiten.
+- Die Stufen 30/80/200/400 g pro Woche zu 0,13-0,16 ‰/h sind eine Schätzung ohne direkte Studie für Normaltrinker.
