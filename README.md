@@ -36,6 +36,8 @@ Aktuelle Version: **1.7.0**. Gezählt wird ab hier: Fehlerkorrekturen 1.0.x, neu
 - **Befinden am nächsten Tag**: Schlaf, Kater und Stimmung pro Abend, freiwillig. Das Tagebuch fragt ein paar Stunden nach dem Abend danach. Der Rückblick zeigt ab 3 Abenden, wie oft Kater, schlechter Schlaf und schlechte Stimmung nach wenig, mittel oder viel Alkohol vorkamen. Im Protokoll steht das Befinden bei der Notiz
 - Neue Seite **Alkohol und Gesundheit** (Einstellungen): keine sichere Menge, Krebs, Herz und Kreislauf, Leber, Gehirn/Schlaf/Psyche, akute Gefahren, besondere Gruppen, Kalorien, Hilfe und Beratung mit Rufnummern zum Antippen
 - **Notfall**: Erste Hilfe bei Alkoholvergiftung mit 112-Knopf. Rechnet die App im ungünstigen Fall 2 ‰ oder mehr, erscheint im Ergebnis ein Warnhinweis
+- **Essen landet zuverlässig im Abend**: Sobald etwas zusammengestellt ist, erscheint unten über den Reitern eine Leiste mit „Zum Abend“. Wer den Reiter wechselt, bekommt das Essen automatisch in den Abend übernommen. Vorher lag der Knopf oft hinter der Tab-Leiste, und das Essen ging verloren
+- **Tab-Leiste bleibt am unteren Rand**: Nur noch der Inhalt scrollt, nicht die ganze Seite, damit Safari die Leiste beim Ein- und Ausblenden seiner Bedienelemente nicht mehr verschiebt. Die Seite nutzt jetzt den ganzen Bildschirm samt sicherer Ränder (viewport-fit)
 - Kurzanleitung, Rechtliches und Quellen (WHO, IARC, DGE 2024 u. a.) angepasst
 
 **1.6.0 (12.12.2026)**
