@@ -14,14 +14,16 @@ Ein Promillerechner als einzelne Webseite (HTML, CSS, JavaScript), gedacht fürs
 - **Mehrere Personen** auf einem Gerät: jede mit eigenem Profil, Tagebuch und Mischungen (alles lokal im Browser)
 - **Tagebuch** für abgeschlossene Abende, mit **Auswertung der letzten 4 Wochen**, Nachtragen vergangener Abende und druckbarem **Protokoll** (Zeitraum wählbar, als PDF sicherbar)
 - **Speicherort wählbar**: nur auf dem Gerät, in Dropbox oder in Google Drive (App-Ordner im eigenen Konto, kein Server). Beim ersten Start fragt ein Fenster danach und anschließend nach deinem Profil. Das **Profil** (Größe, Gewicht, Alter, Gewohnheit, Personen) und der Speicherort liegen unter Einstellungen (Zahnrad oben rechts), dort steht auch das Standardprofil für neue Personen. Einrichtung: [docs/CLOUD.md](docs/CLOUD.md)
-- **Testlabor**: Einordnung gegen Abfragewerte eines Drittanbieters (promillerechner.de, Stand 10.12.2026, keine Verbindung) und gegen über 20 Studienfälle (Männer, Frauen, Alter, Essen). Quellen: [docs/QUELLEN.md](docs/QUELLEN.md)
+- **Testlabor**: Einordnung gegen Abfragewerte eines Drittanbieters (promillerechner.de, Stand 10.12.2026, keine Verbindung) und gegen über 20 Studienfälle (Männer, Frauen, Alter, Essen), dazu Prüfungen zum Zeitpunkt der Spitze und zum Abbau. Quellen: [docs/QUELLEN.md](docs/QUELLEN.md)
 
 ## Modell, kurz
 
-- Körperwasser nach Watson, wahlweise aus dem Körperfett
+- Körperwasser: mit Körperfett aus der fettfreien Masse, sonst Mittel aus Watson und Seidl (im ungünstigen Fall der kleinere Wert)
 - Promille = 0,8 · Alkohol (g) / (1,055 · Körperwasser)
 - Simulation Minute für Minute: Magen → Blut, je nach Mageninhalt schneller oder langsamer, Abbau nach Michaelis-Menten
 - Starke Getränke (ab 15 %) bekommen eine kurze Anflutungsspitze
+- Bier geht langsamer ins Blut und kommt zu 90 % an (Mitchell 2014)
+- Wahrscheinlicher Wert realistisch fürs Profil: Frauen bauen etwas schneller ab, nach dem Essen bis zu 25 % schnellerer Abbau. Der ungünstige Fall rechnet ohne diese Vorteile
 - Abbaurate nach Trinkgewohnheit (0,13–0,16 ‰/h). Die Gewohnheit passt sich automatisch an: gleitende Wochenmenge aus dem Tagebuch (Zeitkonstante 2 Wochen, angelehnt an den Rückgang des Enzyms CYP2E1), nach unten begrenzt auf „selten“. „Sicher ab“ rechnet bewusst vorsichtig
 
 ## Änderungen

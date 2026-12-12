@@ -3,7 +3,7 @@
 Die Studienfälle im Testlabor der App stammen aus diesen Arbeiten. Werte sind von g/L Blut in ‰ umgerechnet (÷ 1,055). Wo eine Studie etwas nicht angibt, steht die Annahme dabei. Alle Zahlen sind aus den Veröffentlichungen übernommen, bitte bei Verwendung im Original prüfen.
 
 ## Nüchtern, Männer, schnelle Gabe
-- Mitchell et al. 2014, Alcohol Clin Exp Res: Bier und Spirituosen, Spitzenwerte nach Gewicht und Getränk. Bier-Aufnahme etwas langsamer als bei Spirituosen, daher `ka` 0,9 für Biere im Modell.
+- Mitchell et al. 2014, Alcohol Clin Exp Res (15 Männer, 0,5 g/kg in 20 min, nüchtern): Spitze Bier 0,503 / Wein 0,617 / Wodka-Tonic 0,774 g/L nach 62 / 54 / 36 min; Bier kommt zu 90 % im Blut an (relativ zu Spirituosen). Ab 1.6.0 im Modell: Bier `ka` 0,7 und Anteil 0,9 (im ungünstigen Fall Anteil 1). Die Zeitpunkte stehen als eigene Prüfung im Testlabor.
 - Jones 1991 / 1997 / 2010: Konzentrationsverläufe nach Whisky, Bier, Wein, mit und ohne Mahlzeit. Mittlerer Abbau etwa 0,15 g/L/h (Streuung 0,10-0,25). Jones, Jonsson, Neri 1991, J Forensic Sci 36:376: Männer, 0,8 g/kg Ethanol mit Orangensaft verdünnt, in 30 Minuten getrunken (laut Abstract), Spitzenwert im Mittel nach dem Trinkende; Profil im Testlabor ist eine Annahme.
 - Klockhoff et al. 2002: 12 Frauen, Mittel 40 Jahre, 78 kg, 1,66 m, 0,30 g/kg als 95-%-Bolus, nüchtern: Cmax 0,577 g/L, tmax 30 min, Abbau 0,139 g/L/h.
 
@@ -18,7 +18,22 @@ Die Studienfälle im Testlabor der App stammen aus diesen Arbeiten. Werte sind v
 - Fisher et al. 2020 (21 Personen, 0,3 g/kg Frauen / 0,35 g/kg Männer, 69,7 kg): Spitze nüchtern 0,064 %, nach 210-kcal-Snack 0,047 % (−25 %), nach 635-kcal-Mahlzeit 0,020 % (−68 %).
 - Pepino et al. 2007 (Frauen, 0,4 g/kg, 12 h nüchtern; Frühstück ~530 kcal 60 min vorher): nullipar 0,84 → 0,46 g/L; stillend nicht verwendet. Alter angenommen.
 - Kechagias et al. 1999 (10 Männer, 26 J., 81,9 kg, 0,30 g/kg als 20-%-Lösung): nüchtern 0,438 g/L, nach 762-kcal-Frühstück 0,175 g/L. Größe 180 cm angenommen.
-- Ramchandani et al. 2001: Essen beschleunigt den Abbau um rund 25 %. Im Modell nur über die Aufnahme berücksichtigt, nicht zusätzlich.
+- Ramchandani et al. 2001 (Alkohol-Clamp bei 0,5 g/L, 20 bzw. 8 Personen): Abbau nach 530-kcal-Frühstück +25 %, nach 550 kcal +45 %, egal ob fett-, eiweiß- oder kohlenhydratreich. Im Modell ab Version 1.6.0: bis +25 % in der wahrscheinlichen Kurve und im günstigen Fall, nicht im ungünstigen Fall (nur Abstract gesehen).
+- Jones, Jönsson, Kechagias 1997 (9 Männer, 0,3 g/kg): Spitze nüchtern 0,31 g/L, nach drei verschiedenen Frühstücken gleicher Kalorien 0,13–0,18 g/L. Die Zusammensetzung spielt kaum eine Rolle, darum rechnet das Modell nur mit Kalorien und Fett (nur Abstract gesehen).
+
+## Körperwasser
+- Watson et al. 1980: Körperwasser aus Geschlecht, Alter, Größe, Gewicht.
+- Seidl, Jensen, Alt 2000, Int J Legal Med 114:71 (256 Frauen, 273 Männer, gemessenes Körper- und Blutwasser): r Frauen = 0,31223 − 0,006446·kg + 0,004466·cm, Männer = 0,31608 − 0,004821·kg + 0,004632·cm; in Trinkversuchen genauer als Watson (Abstract; Koeffizienten aus zwei übereinstimmenden Sekundärquellen, Original nicht eingesehen).
+- Maskell et al. 2019, Forensic Sci Int 294:124 (173 Männer, 63 Frauen aus Trinkversuchen): Watson bei Männern sehr genau (0,00 ± 0,13 L/kg), bei Frauen schnitt die BMI-Formel nach Forrest am besten ab. Forrest wird nicht genutzt, weil die Koeffizienten für Frauen in den Quellen widersprüchlich sind.
+- Im Modell ab 1.6.0: mit Körperfett die fettfreie Masse, sonst wahrscheinlich = Mittel aus Watson und Seidl, ungünstig = der kleinere Wert. Bei hohem BMI liegt Watson deutlich über Seidl.
+
+## Abbau
+- Jones & Andersson 1996, J Forensic Sci 41:922 (976 Männer, 114 Frauen): Abbau Frauen 0,214, Männer 0,189 g/L/h; steigt leicht mit der Konzentration (0,175 + 0,009·BAK).
+- Dettling et al., Int J Legal Med (81 Frauen, 96 Männer, Trinkversuche): Extremwerte des Abbaus Frauen 0,115–0,260, Männer 0,096–0,241 g/kg/h.
+- Luger 2024, Dissertation LMU München (19 Personen, Wodka über 1–3 h, venöse Blutproben): Abbau Frauen 0,190, Männer 0,153 ‰/h.
+- Im Modell ab 1.6.0: Frauen +0,02 ‰/h in der wahrscheinlichen Kurve und im günstigen Fall, nicht im ungünstigen Fall.
+- Mumenthaler et al. 2000 (27 Frauen): Km 0,096 g/L; Norberg et al. 2000: Km 0,027 g/L. Die Michaelis-Konstante im Modell (0,08 ‰) liegt am oberen Rand, der Ausklang wird also eher langsam gerechnet.
+- Jones & Jönsson 1994 (12 Männer, wiederholte Versuche): 58 % der Streuung im Abbau liegen innerhalb derselben Person von Tag zu Tag. Deshalb bleibt der ungünstige Fall auch bei bekannter Gewohnheit nötig.
 
 ## Getränke
 - Marczinski und Fillmore: Diät-Mixer geben etwa 18 % höhere Spitzen als zuckerhaltige.
@@ -38,7 +53,8 @@ Das Testlabor stellt zur Einordnung einige Ausgabewerte des Online-Rechners prom
 - Die Streuung zwischen Personen ist größer als jeder Modellfehler, die Studienfälle sind Mittelwerte.
 - Wenige ältere Frauen, kaum Übergewichtige, keine Medikamente, keine Leberkranken.
 - Essen wird nur über Kalorien und Fett beschrieben, nicht über Zusammensetzung und Zeitpunkt.
-- Atemwerte (US-Studien in %) wurden wie Blutwerte behandelt.
+- Atemwerte (US-Studien in %) wurden wie Blutwerte behandelt. Nach der Aufnahmephase liegt Venenblut im Mittel etwa 13 % über so umgerechneten Atemwerten (Blut/Atem-Verhältnis 2407 statt 2100, Jones & Andersson), in der Anflutung kann es umgekehrt sein.
+- Die meisten neuen Quellen aus 1.6.0 sind nur als Abstract gelesen, Ausnahmen: Mitchell 2014 und Luger 2024 (Volltext).
 
 ## Trinkgewohnheit und Abbaurate
 - Hispard/Menez et al.: CYP2E1-Aktivität sinkt nach Entzug mit Halbwertszeit ca. 2,5 Tage, nach 8 bzw. 21 Tagen Kontrollniveau (Alkoholkranke). Grundlage für die Zeitkonstante der adaptiven Gewohnheit (im Modell bewusst langsamer, 2 Wochen).

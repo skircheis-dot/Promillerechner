@@ -1,6 +1,6 @@
 # Rechtliches
 
-Stand: 12.12.2026 (zuletzt geprüft mit Version 1.3.0). Das ist keine Rechtsberatung. Alle Angaben ohne Gewähr.
+Stand: 12.12.2026 (zuletzt geprüft mit Version 1.6.0). Das ist keine Rechtsberatung. Alle Angaben ohne Gewähr.
 
 ## Haftung
 Der Promillerechner liefert Schätzungen aus einem Rechenmodell. Er ist kein Messgerät und kein medizinisches Produkt. Die Ergebnisse sagen nichts über Fahrtüchtigkeit oder Schuldfähigkeit aus. Nutzung auf eigene Verantwortung. Keine Haftung für Schäden aus der Nutzung oder dem Vertrauen auf die Ergebnisse, soweit gesetzlich zulässig. Unberührt bleiben Vorsatz, grobe Fahrlässigkeit, Schäden an Leben, Körper und Gesundheit und zwingende gesetzliche Haftung.
@@ -23,7 +23,7 @@ Die Auswertung im Tagebuch und das druckbare Protokoll sind keine medizinische B
 Namen von Unternehmen, Marken und Produkten sind Eigentum ihrer Inhaber und werden nur zur Bezeichnung von Speisen genannt (Bezeichnung des Produkts nach § 23 MarkenG im Rahmen der anständigen Gepflogenheiten). Keine Verbindung, keine Logos. Kalorien und Fett sind eigene grobe Schätzungen, keine Herstellerangaben.
 
 ## Quellen und Vergleichswerte
-Formeln (Widmark, Watson) und Messzahlen aus Studien sind übernommen, keine Texte oder Abbildungen. Die Quellen stehen in [QUELLEN.md](QUELLEN.md). Vergleichswerte von promillerechner.de sind von Hand abgefragte Ausgabewerte (10.12.2026) eines unabhängigen Anbieters, ohne Übernahme von Inhalten und ohne Verbindung.
+Formeln (Widmark, Watson, Seidl) und Messzahlen aus Studien sind übernommen, keine Texte oder Abbildungen. Die Quellen stehen in [QUELLEN.md](QUELLEN.md). Vergleichswerte von promillerechner.de sind von Hand abgefragte Ausgabewerte (10.12.2026) eines unabhängigen Anbieters, ohne Übernahme von Inhalten und ohne Verbindung.
 
 ## Lizenz und Impressum
 Eine Open-Source-Lizenz ist zurzeit nicht gewählt, es gelten die gesetzlichen Rechte des Urhebers. Die App ist ein privates, nicht-kommerzielles Projekt. Sollte sie entgeltlich oder mit Werbung angeboten werden (etwa in einem App-Store), wird ein Impressum nach § 5 DDG mit Anbieterkennzeichnung nötig.
