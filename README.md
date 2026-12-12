@@ -26,7 +26,11 @@ Ein Promillerechner als einzelne Webseite (HTML, CSS, JavaScript), gedacht fürs
 
 ## Änderungen
 
-Aktuelle Version: **1.4.0**. Gezählt wird ab hier: Fehlerkorrekturen 1.0.x, neue Funktionen 1.x.0, große Umbauten 2.0. Die Einträge davor (11.12. und 12.12.) sind die Vorgeschichte.
+Aktuelle Version: **1.5.0**. Gezählt wird ab hier: Fehlerkorrekturen 1.0.x, neue Funktionen 1.x.0, große Umbauten 2.0. Die Einträge davor (11.12. und 12.12.) sind die Vorgeschichte.
+
+**1.5.0 (12.12.2026)**
+- **Getränk wählen in zwei Schritten**: Ein Tipp aufs Getränkefeld öffnet ein Blatt mit großen Kategorie-Kacheln (Bier, Wein & Co, Longdrinks & Spritz, Cocktails, Schnaps & Likör, Eigenes), danach die Liste der Sorten mit % und Menge. Gilt im Detailmodus, im Schnellmodus und beim Nachtragen
+- Kurzanleitung angepasst
 
 **1.4.0 (12.12.2026)**
 - **Neue Optik** im iOS-Stil, alle Funktionen bleiben: einheitliche Strich-Icons statt Emojis, großer Titel je Reiter, schwebende Tab-Leiste aus Milchglas, neutralere Farben (Hell auf iOS-Grau, Dunkel auf echtem Schwarz), runde Ziffern für die Werte
