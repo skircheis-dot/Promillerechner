@@ -45,11 +45,25 @@ function watson(p) { // Watson, Liter (Frauen ohne Altersterm, siehe wasserFrau)
 function wasserFrau(p) {
   return watson(p) * (1 - 0.0013 * Math.max(0, Math.min(80, Number(p.alter) || 0) - 25));
 }
-// Mit bekanntem Körperfett: fettfreie Masse besteht zu ~73 % aus Wasser (Pace & Rathbun)
-function koerperwasser(p) {
+// Seidl, Jensen, Alt 2000 (256 Frauen, 273 Männer, gemessenes Körper- und Blutwasser, in Trinkversuchen
+// genauer als Watson). Liefert den Reduktionsfaktor r für ‰; hier in Liter Körperwasser umgerechnet,
+// damit er zur Rechnung 0,8 · A / (1,055 · Körperwasser) passt.
+function seidlR(p) {
+  const r = p.geschlecht === "w"
+    ? 0.31223 - 0.006446 * p.gewicht + 0.004466 * p.groesse
+    : 0.31608 - 0.004821 * p.gewicht + 0.004632 * p.groesse;
+  return Math.max(0.4, Math.min(0.9, r));
+}
+function seidl(p) { return seidlR(p) * p.gewicht * 0.8 / 1.055; } // ‰ = A / (r·kg) ⇔ ‰ = 0,8·A / (1,055·Wasser)
+// Körperwasser je nach Eingaben:
+// - Körperfett bekannt: fettfreie Masse besteht zu ~73 % aus Wasser (Pace & Rathbun), das ist ein echter Messwert.
+// - sonst Watson und Seidl. Beide passen bei Normalgewicht fast gleich, bei hohem BMI schätzt Watson mehr Wasser.
+//   Realistisch (Mitte) = Mittel aus beiden, vorsichtig (ungünstiger Fall) = der kleinere Wert.
+function koerperwasser(p, vorsichtig = false) {
   const kf = Number(p.koerperfett);
   if (kf >= 3 && kf <= 60) return 0.73 * p.gewicht * (1 - kf / 100);
-  return p.geschlecht === "w" ? wasserFrau(p) : watson(p);
+  const w = p.geschlecht === "w" ? wasserFrau(p) : watson(p), s = seidl(p);
+  return vorsichtig ? Math.min(w, s) : (w + s) / 2;
 }
 
 function magenWerte(f) { // zwischen den Stufen geradlinig interpolieren
@@ -79,11 +93,19 @@ function fuellung(t, plan) {
   return Math.min(1, f);
 }
 
-// plan = { beginn, startMagen (0..1), getraenke:[{t, gramm, dauer, kaFaktor}], mahlzeiten:[{t, typ}] }
+// Realistische Mitte: Frauen bauen pro Liter Blut etwas schneller ab (Jones & Andersson 1996: +0,025;
+// Luger 2024: +0,037; Dettling: +0,019 ‰/h), Essen beschleunigt den Abbau (Ramchandani 2001: +25 bis +45 %,
+// egal welche Zusammensetzung). Im vorsichtigen Lauf (ungünstiger Fall) zählt beides nicht.
+const FRAU_BETA = 0.02;
+const ESSEN_ABBAU = 0.25; // bei halb vollem Magen und mehr volle Wirkung
+
+// anteil je Getränk: Teil, der im Blut ankommt (Bier 0,9 laut Mitchell 2014); im vorsichtigen Lauf immer 1.
+// plan = { beginn, startMagen (0..1), getraenke:[{t, gramm, dauer, kaFaktor, anteil}], mahlzeiten:[{t, typ}] }
 // Zeiten in Minuten (beliebiger Nullpunkt). Liefert {t0, c:[Promille je Minute]}.
-function simuliere(p, plan, beta, fKorr = 0, essenFaktor = 1) {
-  const umrechnung = 0.8 / (1.055 * koerperwasser(p));
-  const vmax = beta * (KM + 1);
+function simuliere(p, plan, beta, fKorr = 0, essenFaktor = 1, vorsichtig = false) {
+  const umrechnung = 0.8 / (1.055 * koerperwasser(p, vorsichtig));
+  if (!vorsichtig && p.geschlecht === "w") beta += FRAU_BETA;
+  const vmax0 = beta * (KM + 1);
   const g = plan.getraenke;
   if (!g.length) return { t0: plan.beginn, c: [0] };
   const t0 = Math.min(plan.beginn, ...g.map(x => x.t));
@@ -94,13 +116,16 @@ function simuliere(p, plan, beta, fKorr = 0, essenFaktor = 1) {
   for (let t = t0; t < letzteZufuhr + 72 * 60; t++) {
     let zufuhr = 0, kaSumme = 0;
     for (const d of g) {
-      if (t >= d.t && t < d.t + d.dauer) { const z = d.gramm / d.dauer; zufuhr += z; kaSumme += z * d.kaFaktor; if (d.stark) imMagenStark += z; }
+      if (t >= d.t && t < d.t + d.dauer) { const z = d.gramm * (vorsichtig ? 1 : (d.anteil || 1)) / d.dauer; zufuhr += z; kaSumme += z * d.kaFaktor; if (d.stark) imMagenStark += z; }
     }
     // Getränkeart wirkt als gewichteter Mittelwert auf die Aufnahmegeschwindigkeit
     kaGewicht = (kaGewicht * imMagen + kaSumme) / Math.max(1e-9, imMagen + zufuhr) || 1;
     imMagen += zufuhr;
-    const m = magenWerte(fuellung(t, plan) * essenFaktor);
-    const rate = m.ka * kaGewicht / 60;
+    const voll = fuellung(t, plan);
+    const m = magenWerte(voll * essenFaktor);
+    const vmax = vorsichtig ? vmax0 : vmax0 * (1 + ESSEN_ABBAU * Math.min(1, voll / 0.5));
+    // Getränkeart wirkt vor allem bei leerem Magen (Messungen nüchtern); mit Essen bestimmt der Magen das Tempo
+    const rate = m.ka * (1 + (kaGewicht - 1) * (1 - Math.min(1, voll * essenFaktor))) / 60;
     const insBlut = imMagen * rate, insStark = imMagenStark * rate;
     imMagen -= insBlut; imMagenStark -= insStark;
     const F = Math.min(1, m.F + fKorr);
@@ -120,8 +145,9 @@ function simuliereBereich(p, plan, beta) {
   return {
     mitte: simuliere(p, plan, beta),
     tief:  simuliere(p, plan, beta + BAND_BETA, -BAND_F),
-    // ungünstig: langsamer Abbau, mehr kommt im Blut an, und Essen bremst nur halb so stark (Streuung zwischen Menschen ist groß)
-    hoch:  simuliere(p, plan, Math.max(0.08, beta - BAND_BETA_LANGSAM), +BAND_F, ESSEN_UNGUENSTIG),
+    // ungünstig: langsamer Abbau, mehr kommt im Blut an, Essen bremst nur halb so stark, kleineres Körperwasser,
+    // kein Frauen- und kein Essensbonus beim Abbau (Streuung zwischen Menschen ist groß)
+    hoch:  simuliere(p, plan, Math.max(0.08, beta - BAND_BETA_LANGSAM), +BAND_F, ESSEN_UNGUENSTIG, true),
   };
 }
 
@@ -135,6 +161,6 @@ function unterAb(k, schwelle) {
 }
 
 if (typeof module !== "undefined") module.exports = {
-  MAGEN_STUFEN, SKALA, MAHLZEITEN, GEWOHNHEIT, koerperwasser, watson, magenWerte, fuellung,
+  MAGEN_STUFEN, SKALA, MAHLZEITEN, GEWOHNHEIT, koerperwasser, watson, seidl, seidlR, magenWerte, fuellung,
   simuliere, simuliereBereich, wertBei, maximum, unterAb,
 };
