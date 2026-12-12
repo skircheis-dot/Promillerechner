@@ -64,83 +64,12 @@
 <!-- ===================== Einstellungen ===================== -->
 <div id="overlay-einst" class="overlay versteckt" role="dialog" aria-modal="true">
   <div class="blatt">
-    <div style="display:flex;justify-content:space-between;align-items:center"><h2>Einstellungen</h2><button class="wahl" id="einst-zu" style="flex:none;padding:8px 14px">Fertig</button></div>
+    <div style="display:flex;justify-content:space-between;align-items:center"><h2 id="einst-titel">Einstellungen</h2><button class="wahl" id="einst-zu" style="flex:none;padding:8px 14px">Fertig</button></div>
 
-    <div id="cloud-sektion">
-      <h3>Speicherort <span id="cloud-kurz" style="text-transform:none;letter-spacing:0;color:var(--text);font-weight:400"></span></h3>
-      <select id="c-anbieter">
-        <option value="lokal">Nur dieses Gerät</option>
-        <option value="dropbox">Dropbox</option>
-        <option value="google">Google Drive</option>
-      </select>
-      <p class="klein" id="c-info"></p>
-      <div class="knopfreihe" style="margin-top:8px">
-        <button class="wahl" id="c-verbinden">Verbinden</button>
-        <button class="wahl" id="c-jetzt">Jetzt abgleichen</button>
-        <button class="wahl" id="c-trennen">Trennen</button>
-      </div>
-      <p class="klein" id="c-status" style="margin-top:8px"></p>
-      <p class="klein">Die Daten liegen in einem App-Ordner in deinem eigenen Konto, nicht bei mir. Mehrere Geräte werden zusammengeführt: Abende aus beiden Quellen bleiben erhalten, gelöschte Abende bleiben gelöscht.</p>
-    </div>
-
-    <h3>Standardprofil für neue Personen</h3>
-    <p class="klein">Diese Werte bekommt jede neu angelegte Person als Startpunkt. Das Profil der aktuellen Person ändert das nicht.</p>
-    <div class="zwei">
-      <div><label for="s-groesse">Größe (cm)</label><input id="s-groesse" type="number" inputmode="numeric"></div>
-      <div><label for="s-gewicht">Gewicht (kg)</label><input id="s-gewicht" type="number" inputmode="decimal" step="0.1"></div>
-    </div>
-    <div class="zwei">
-      <div><label for="s-alter">Alter</label><input id="s-alter" type="number" inputmode="numeric"></div>
-      <div><label for="s-kf">Körperfett (%)</label><input id="s-kf" type="number" inputmode="decimal" step="0.5" placeholder="optional"></div>
-    </div>
-    <label>Geschlecht</label>
-    <div class="knopfreihe"><button class="wahl" data-sgeschlecht="m">Mann</button><button class="wahl" data-sgeschlecht="w">Frau</button></div>
-    <label for="s-gewohnheit">Trinkgewohnheit</label>
-    <select id="s-gewohnheit">
-      <option value="selten">selten</option><option value="gelegentlich">gelegentlich</option>
-      <option value="regelmaessig">regelmäßig</option><option value="viel">viel</option>
-    </select>
-    <button class="gross" id="s-uebernehmen" style="margin-top:14px">Aktuelles Profil als Standard übernehmen</button>
-    <p class="klein" id="s-info"></p>
-  </div>
-</div>
-
-<main>
-
-  <!-- ===================== Kopf + Modus-Umschalter ===================== -->
-  <style>
-    h1 { font-size:24px; margin:2px 0 10px; gap:8px; display:flex; justify-content:space-between; align-items:baseline; }
-    #speicher-status { font-size:11px; color:var(--grau); font-weight:400; }
-    .tabs { display:flex; gap:6px; background:var(--karte); padding:5px; border-radius:14px; margin-bottom:14px; }
-    .tabs button { flex:1; padding:11px 2px; border:none; border-radius:10px; background:transparent; font-size:14px; color:var(--grau); }
-    .tabs button.aktiv { background:var(--akzent); color:#16181d; font-weight:700; }
-  </style>
-  <h1><span style="white-space:nowrap">🍺 Promillerechner</span> <span style="display:flex;align-items:baseline;gap:8px;white-space:nowrap"><span id="speicher-status">lädt …</span><button id="einst-auf" aria-label="Einstellungen" style="background:none;border:none;font-size:22px;padding:0 2px;color:var(--text)">⚙️</button></span></h1>
-  <div class="tabs">
-    <button data-modus="essen">🍽 Essen</button>
-    <button data-modus="schnell">⚡ Schnell</button>
-    <button data-modus="detail">📋 Detail</button>
-    <button data-modus="tagebuch">📖 Tagebuch</button>
-  </div>
-
-  <!-- ===================== Profil ===================== -->
-  <style>
-    details.karte > summary { list-style:none; display:flex; justify-content:space-between; align-items:center; }
-    details.karte > summary::-webkit-details-marker { display:none; }
-    #profil-kurz { color:var(--text); font-size:15px; text-transform:none; letter-spacing:0; font-weight:400; }
-    .overlay { position:fixed; inset:0; z-index:50; background:var(--abdunkeln); display:flex; align-items:flex-end; justify-content:center; padding:0; }
-    .overlay .blatt { background:var(--karte); width:100%; max-width:520px; max-height:92vh; overflow-y:auto; border-radius:20px 20px 0 0; padding:20px 18px calc(24px + env(safe-area-inset-bottom)); }
-    .overlay h2 { font-size:20px; text-transform:none; letter-spacing:0; color:var(--text); margin:0 0 6px; }
-    .overlay h3 { font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--grau); margin:22px 0 4px; }
-    .overlay .gross { display:block; width:100%; text-align:left; padding:14px; margin-top:10px; border-radius:14px; border:1px solid var(--rand); background:var(--feld); color:var(--text); font-size:16px; }
-    .overlay .gross small { display:block; color:var(--grau); font-size:13px; margin-top:2px; }
-    .overlay .gross:disabled { opacity:.5; }
-    .knopfreihe { display:flex; gap:8px; }
-    .wahl { flex:1; padding:12px; font-size:16px; border-radius:12px; border:1px solid var(--rand); background:var(--feld); }
-    .wahl.aktiv { background:var(--akzent); color:#16181d; border-color:var(--akzent); font-weight:600; }
-  </style>
-  <details class="karte" id="profil-karte">
-    <summary class="kopf"><span>Profil</span><span id="profil-kurz"></span></summary>
+  <p class="klein versteckt" id="einst-willkommen">Trag kurz dein Profil ein. Das brauchst du nur einmal. Später findest du es hier unter ⚙️ Einstellungen.</p>
+    <div id="profil-karte">
+    <h3>Profil</h3>
+    <span id="profil-kurz" style="display:none"></span>
     <label for="p-person">Person</label>
     <div style="display:flex;gap:8px">
       <select id="p-person" style="flex:1"></select>
@@ -172,8 +101,87 @@
     <label class="zeile-check" style="display:flex;align-items:center;gap:10px"><input type="checkbox" id="p-auto" style="width:22px;height:22px;-webkit-appearance:checkbox;appearance:auto;padding:0"> automatisch anpassen (aus dem Tagebuch)</label>
     <p class="klein" id="gewohnheit-info"></p>
     <p class="klein" id="p-speichern-fehler" style="color:var(--rot);display:none"></p>
-    <button class="ok" id="p-speichern" style="width:100%;margin-top:12px">Speichern &amp; einklappen</button>
-  </details>
+    <button class="ok versteckt" id="p-los" style="width:100%;margin-top:18px">Los geht’s</button>
+  </div>
+    <div id="cloud-sektion">
+      <h3>Speicherort <span id="cloud-kurz" style="text-transform:none;letter-spacing:0;color:var(--text);font-weight:400"></span></h3>
+      <select id="c-anbieter">
+        <option value="lokal">Nur dieses Gerät</option>
+        <option value="dropbox">Dropbox</option>
+        <option value="google">Google Drive</option>
+      </select>
+      <p class="klein" id="c-info"></p>
+      <div class="knopfreihe" style="margin-top:8px">
+        <button class="wahl" id="c-verbinden">Verbinden</button>
+        <button class="wahl" id="c-jetzt">Jetzt abgleichen</button>
+        <button class="wahl" id="c-trennen">Trennen</button>
+      </div>
+      <p class="klein" id="c-status" style="margin-top:8px"></p>
+      <p class="klein">Die Daten liegen in einem App-Ordner in deinem eigenen Konto, nicht bei mir. Mehrere Geräte werden zusammengeführt: Abende aus beiden Quellen bleiben erhalten, gelöschte Abende bleiben gelöscht.</p>
+    </div>
+
+    <div id="std-sektion">
+    <h3>Standardprofil für neue Personen</h3>
+    <p class="klein">Diese Werte bekommt jede neu angelegte Person als Startpunkt. Das Profil der aktuellen Person ändert das nicht.</p>
+    <div class="zwei">
+      <div><label for="s-groesse">Größe (cm)</label><input id="s-groesse" type="number" inputmode="numeric"></div>
+      <div><label for="s-gewicht">Gewicht (kg)</label><input id="s-gewicht" type="number" inputmode="decimal" step="0.1"></div>
+    </div>
+    <div class="zwei">
+      <div><label for="s-alter">Alter</label><input id="s-alter" type="number" inputmode="numeric"></div>
+      <div><label for="s-kf">Körperfett (%)</label><input id="s-kf" type="number" inputmode="decimal" step="0.5" placeholder="optional"></div>
+    </div>
+    <label>Geschlecht</label>
+    <div class="knopfreihe"><button class="wahl" data-sgeschlecht="m">Mann</button><button class="wahl" data-sgeschlecht="w">Frau</button></div>
+    <label for="s-gewohnheit">Trinkgewohnheit</label>
+    <select id="s-gewohnheit">
+      <option value="selten">selten</option><option value="gelegentlich">gelegentlich</option>
+      <option value="regelmaessig">regelmäßig</option><option value="viel">viel</option>
+    </select>
+    <button class="gross" id="s-uebernehmen" style="margin-top:14px">Aktuelles Profil als Standard übernehmen</button>
+    <p class="klein" id="s-info"></p>
+    </div>
+  </div>
+</div>
+
+<main>
+
+  <!-- ===================== Kopf + Modus-Umschalter ===================== -->
+  <style>
+    h1 { font-size:24px; margin:2px 0 10px; gap:8px; display:flex; justify-content:space-between; align-items:baseline; }
+    #speicher-status { font-size:11px; color:var(--grau); font-weight:400; }
+    .tabs { display:flex; gap:6px; background:var(--karte); padding:5px; border-radius:14px; margin-bottom:14px; }
+    .tabs button { flex:1; padding:11px 2px; border:none; border-radius:10px; background:transparent; font-size:14px; color:var(--grau); }
+    .tabs button.aktiv { background:var(--akzent); color:#16181d; font-weight:700; }
+  </style>
+  <h1><span style="white-space:nowrap">🍺 Promillerechner</span> <span style="display:flex;align-items:baseline;gap:8px;white-space:nowrap"><span id="speicher-status">lädt …</span><button id="einst-auf" aria-label="Einstellungen" style="background:none;border:none;font-size:22px;padding:0 2px;color:var(--text)">⚙️</button></span></h1>
+  <button id="person-zeile" class="versteckt" type="button"></button>
+  <button id="streifen" class="versteckt" type="button" aria-label="Ergebnis öffnen"></button>
+  <div class="tabs">
+    <button data-modus="essen"><i>🍽</i><span>Essen</span></button>
+    <button data-modus="schnell"><i>⚡</i><span>Schnell</span></button>
+    <button data-modus="detail"><i>📋</i><span>Detail</span></button>
+    <button data-modus="ergebnis"><i>📊</i><span>Ergebnis</span></button>
+    <button data-modus="tagebuch"><i>📖</i><span>Tagebuch</span></button>
+  </div>
+
+  <!-- ===================== Profil ===================== -->
+  <style>
+    details.karte > summary { list-style:none; display:flex; justify-content:space-between; align-items:center; }
+    details.karte > summary::-webkit-details-marker { display:none; }
+    #profil-kurz { color:var(--text); font-size:15px; text-transform:none; letter-spacing:0; font-weight:400; }
+    .overlay { position:fixed; inset:0; z-index:50; background:var(--abdunkeln); display:flex; align-items:flex-end; justify-content:center; padding:0; }
+    .overlay .blatt { background:var(--karte); width:100%; max-width:520px; max-height:92vh; overflow-y:auto; border-radius:20px 20px 0 0; padding:20px 18px calc(24px + env(safe-area-inset-bottom)); }
+    .overlay h2 { font-size:20px; text-transform:none; letter-spacing:0; color:var(--text); margin:0 0 6px; }
+    .overlay h3 { font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--grau); margin:22px 0 4px; }
+    .overlay .gross { display:block; width:100%; text-align:left; padding:14px; margin-top:10px; border-radius:14px; border:1px solid var(--rand); background:var(--feld); color:var(--text); font-size:16px; }
+    .overlay .gross small { display:block; color:var(--grau); font-size:13px; margin-top:2px; }
+    .overlay .gross:disabled { opacity:.5; }
+    .knopfreihe { display:flex; gap:8px; }
+    .wahl { flex:1; padding:12px; font-size:16px; border-radius:12px; border:1px solid var(--rand); background:var(--feld); }
+    .wahl.aktiv { background:var(--akzent); color:#16181d; border-color:var(--akzent); font-weight:600; }
+  </style>
+
 
   <!-- ===================== Schnellmodus ===================== -->
   <style>
@@ -359,8 +367,8 @@
     #fahrt-status { margin-top:12px; padding:12px; border-radius:12px; font-size:15px; line-height:1.4; }
     .st-ok { background:var(--ok-bg); color:var(--ok-text); } .st-knapp { background:var(--warn-bg); color:var(--warn-text); } .st-nein { background:var(--nein-bg); color:var(--nein-text); }
   </style>
-  <section class="karte rechner">
-    <h2>Ich will fahren</h2>
+  <details class="karte rechner" id="fahrt-karte">
+    <summary class="kopf"><span>Ich will fahren</span><span class="klein" id="fahrt-kurz">optional</span></summary>
     <div class="zwei">
       <div><label for="f-tag">Tag</label><select id="f-tag"><option value="">– kein Termin –</option><option value="0">heute</option><option value="1">morgen</option><option value="2">übermorgen</option></select></div>
       <div><label for="f-zeit">Uhrzeit</label><input id="f-zeit" type="time" value="07:00"></div>
@@ -368,7 +376,7 @@
     <label for="f-ziel">Zielwert</label>
     <select id="f-ziel"><option value="0.05">0,0 ‰ (nüchtern)</option><option value="0.3">unter 0,3 ‰</option><option value="0.5">unter 0,5 ‰</option></select>
     <div id="fahrt-status" class="versteckt"></div>
-  </section>
+  </details>
 
   <!-- ===================== Ergebnis ===================== -->
   <style>
@@ -381,10 +389,12 @@
     #probe-knopf { width:100%; margin-top:12px; padding:14px; border-radius:14px; border:1px solid var(--akzent); background:transparent; color:var(--akzent); font-size:16px; font-weight:600; }
     #probe-box { margin-top:12px; padding:12px; border-radius:12px; background:var(--probe-bg); border:1px dashed var(--akzent); font-size:15px; line-height:1.45; }
   </style>
-  <section class="karte rechner" id="ergebnis">
+  <section class="karte rechner versteckt" id="ergebnis">
+    <div class="knopfreihe" id="quelle-wahl" style="margin-bottom:18px"><button class="wahl" data-quelle="schnell">⚡ aus Schnell</button><button class="wahl" data-quelle="detail">📋 aus Detail</button></div>
     <h2 id="erg-titel">Ergebnis</h2>
     <div class="gross-zahl" id="erg-zahl">–</div>
     <div class="unter" id="erg-unter">Noch nichts eingetragen.</div>
+    <div id="fahrt-status-erg" class="versteckt"></div>
     <div id="erg-zeilen"></div>
     <button id="probe-knopf" class="versteckt">🤔 Geht noch eins?</button>
     <div id="probe-box" class="versteckt"></div>
@@ -396,17 +406,17 @@
     #kurve-svg { width:100%; height:auto; display:block; margin-top:8px; }
     #kurve-svg text { fill:var(--grau); font-size:10px; font-family:-apple-system,system-ui,sans-serif; }
   </style>
-  <details class="karte rechner" id="kurve-karte">
-    <summary class="kopf"><span>📈 Kurve</span><span class="klein" style="text-transform:none;letter-spacing:0">antippen zum Zeigen</span></summary>
+  <section class="karte rechner versteckt" id="kurve-karte">
+    <h2>Kurve</h2>
     <svg id="kurve-svg" viewBox="0 0 340 190" role="img" aria-label="Promillekurve über die Zeit"></svg>
-  </details>
+  </section>
 
   <!-- ===================== Testlabor ===================== -->
   <style>
     table { width:100%; border-collapse:collapse; font-size:13px; margin-top:8px; font-variant-numeric:tabular-nums; }
     th, td { padding:6px 4px; text-align:left; border-top:1px solid var(--linie); } th { color:var(--grau); font-weight:500; }
   </style>
-  <details class="karte rechner">
+  <details class="karte rechner versteckt" id="test-karte">
     <summary class="kopf"><span>🧪 Testlabor</span></summary>
     <p class="klein">Vergleich mit promillerechner.de (Abfragen vom 10.12.2026): Basis 180 cm, 71 kg, 38 J., Mann, Magen leer, 19–22 Uhr, 3 × 0,5 l Bier mit 5,3 %. Pro Test ist eine Sache geändert. Unser Modell rechnet hier mit Abbau 0,15 ‰/h. Ziel: im Schnitt knapp unter dem Vorbild, das beim stern-TV-Test ~10 % über der Blutprobe lag. Bei vollem Magen liegen wir bewusst deutlich unter dem Vorbild, weil Studien dort stärkere Wirkung zeigen.</p>
     <table><thead><tr><th>Test</th><th>Max PR</th><th>Max wir</th><th>Abw.</th></tr></thead><tbody id="testlabor"></tbody></table>
@@ -416,7 +426,7 @@
   </details>
 
   <!-- ===================== Über / Hinweise ===================== -->
-  <details class="karte rechner" id="ueber-karte">
+  <details class="karte rechner versteckt" id="ueber-karte">
     <summary class="kopf"><span>ℹ️ Hinweise & Grenzen</span></summary>
     <p class="klein"><b>Das ist eine Schätzung, keine Messung.</b> Die App kann dir nicht sagen, ob du fahren darfst. Wer getrunken hat, fährt nicht. Das gilt auch am nächsten Morgen. Auch ein Atemtester ist ungenau und ersetzt keinen Blutwert.</p>
     <p class="klein">Die Rechnung gilt für gesunde Erwachsene. Nicht berücksichtigt sind u. a. Medikamente, Lebererkrankungen, Schwangerschaft, Magen-Operationen, Müdigkeit und starke Gewöhnung. Die Streuung zwischen Menschen ist groß: Der Abbau liegt individuell grob zwischen 0,10 und 0,25 ‰ pro Stunde, der Spitzenwert nach gleicher Menge weicht oft um 20 % ab. Darum zeigt die App Bereiche, und für die Fahrentscheidung zählt der ungünstige Fall.</p>
@@ -424,6 +434,98 @@
     <p class="klein">Mit Messwerten, die du kennst (Blutprobe oder gutes Messgerät), kannst du die Rechnung verbessern: <a href="https://github.com/skircheis-dot/Promillerechner/issues/new/choose" style="color:var(--akzent)">Messung melden</a>. Quellen und Methode stehen im Repository.</p>
   </details>
 
+
+<style id="design2">
+  /* ===== Design 2: ruhiger, mehr Luft, klare Trennung ===== */
+  :root { --hg:#0f1114; --karte:#191c21; --feld:#23272e; --rand:#2e333b; --linie:#262a31;
+          --schatten:0 1px 0 rgba(255,255,255,.04) inset, 0 10px 30px rgba(0,0,0,.35); --leiste:rgba(22,25,30,.82); }
+  @media (prefers-color-scheme: light) {
+    :root { --hg:#efede7; --karte:#ffffff; --feld:#f3f1ec; --rand:#dedad0; --linie:#ece9e1;
+            --schatten:0 1px 2px rgba(40,35,20,.06), 0 10px 28px rgba(40,35,20,.08); --leiste:rgba(255,255,255,.86); }
+  }
+  body { padding:22px 16px calc(112px + env(safe-area-inset-bottom)); font-size:17px; line-height:1.4; }
+  main { max-width:540px; }
+  h1 { font-size:28px; letter-spacing:-.02em; font-weight:800; margin:4px 2px 22px; align-items:center; }
+  @media (max-width:440px) { #speicher-status { display:none; } }
+  #speicher-status { font-size:11px; }
+  #einst-auf { width:40px; height:40px; border-radius:50% !important; background:var(--karte) !important; box-shadow:var(--schatten); font-size:19px !important; padding:0 !important; }
+
+  /* Karten */
+  .karte { border-radius:26px; padding:24px 20px; margin-bottom:22px; box-shadow:var(--schatten); }
+  .karte h2 { font-size:20px; text-transform:none; letter-spacing:-.01em; color:var(--text); font-weight:700; margin:0 0 6px; }
+  summary.kopf { font-size:17px; text-transform:none; letter-spacing:0; color:var(--text); font-weight:600; margin:0; min-height:28px; gap:10px; }
+  summary.kopf .klein { font-weight:400; }
+  details.karte > summary::after { content:"›"; color:var(--grau); font-size:26px; line-height:1; transition:transform .2s; flex:none; }
+  details.karte[open] > summary::after { transform:rotate(90deg); }
+  details.karte[open] > summary { margin-bottom:12px; }
+  #person-zeile { display:inline-block; margin:-10px 0 18px 2px; padding:8px 14px; border:none; border-radius:999px; background:var(--karte); box-shadow:var(--schatten); font-size:14px; color:var(--text); }
+  #person-zeile.versteckt { display:none; }
+  #streifen { position:sticky; top:8px; z-index:15; display:grid; grid-template-columns:1fr 1.25fr 1fr; gap:6px; width:100%; margin:0 0 20px; padding:12px 8px; text-align:center;
+              border:none; border-radius:20px; color:var(--text); background:var(--leiste); box-shadow:var(--schatten);
+              -webkit-backdrop-filter:saturate(180%) blur(20px); backdrop-filter:saturate(180%) blur(20px); }
+  #streifen.versteckt { display:none; }
+  #streifen .sz { display:flex; flex-direction:column; gap:1px; min-width:0; }
+  #streifen .sz + .sz { border-left:1px solid var(--linie); }
+  #streifen small { font-size:11.5px; color:var(--grau); text-transform:uppercase; letter-spacing:.05em; }
+  #streifen b { font-size:20px; font-variant-numeric:tabular-nums; letter-spacing:-.01em; }
+  #streifen em { font-style:normal; font-size:12px; color:var(--grau); }
+  #streifen .leer { grid-column:1 / 4; font-size:14px; color:var(--grau); padding:6px 4px; border:none; }
+  #fahrt-status-erg { margin:0 0 12px; }
+  #fahrt-status-erg.versteckt { display:none; }
+  .overlay.erststart #cloud-sektion, .overlay.erststart #std-sektion, .overlay.erststart #einst-zu { display:none; }
+  #profil-karte h3 { margin-top:16px; }
+
+  /* Felder */
+  label { margin:20px 0 8px; font-size:14px; font-weight:500; color:var(--grau); }
+  .karte h2 + label, .karte h2 + .zwei label, .karte > label:first-child { margin-top:14px; }
+  input, select { padding:15px 16px; border-radius:16px; border:1.5px solid transparent; background:var(--feld); font-size:17px; min-height:54px; }
+  input:focus, select:focus { outline:none; border-color:var(--akzent); }
+  .zwei { gap:16px; }
+  .klein { font-size:13.5px; line-height:1.5; margin:10px 0 0; }
+
+  /* Buttons */
+  .ok { padding:16px; border-radius:16px; font-size:17px; }
+  .abbr { padding:16px; border-radius:16px; border-color:var(--rand); }
+  .wahl { border-radius:16px !important; }
+  .link-knopf { padding:16px; border-radius:16px; border:1.5px dashed var(--rand); font-size:16px; margin-top:12px; }
+  .uebernehmen { padding:14px; border-radius:16px; margin-bottom:20px; }
+  .aktionen { gap:14px; margin-bottom:22px; }
+  .gross { padding:22px; font-size:20px; border-radius:20px; box-shadow:0 8px 22px rgba(224,168,58,.25); }
+  .mittel { padding:18px; border-radius:18px; font-size:17px; font-weight:600; border:none; background:var(--karte); box-shadow:var(--schatten); }
+  .panel { border:1.5px solid var(--akzent); }
+  .x { border-radius:14px; height:54px; }
+  .stern { border-radius:14px; height:54px; }
+  .zeile-getraenk { gap:10px; margin-bottom:18px; }
+  .zeile-getraenk .mixbox { border-radius:16px; padding:6px 14px 14px; }
+  .eintrag { padding:14px 0; gap:12px; }
+  .speise { padding:11px 15px; }
+  .nochmal-wahl button { padding:11px 15px; }
+
+  /* Ergebnis: das Wichtigste, deshalb groß und abgesetzt */
+  #ergebnis { background:linear-gradient(165deg, var(--karte) 35%, color-mix(in srgb, var(--akzent) 13%, var(--karte))); padding:28px 22px 24px; }
+  #ergebnis h2 { font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:var(--grau); text-align:center; font-weight:600; margin-bottom:2px; }
+  .gross-zahl { font-size:72px; letter-spacing:-.03em; margin:8px 0 2px; line-height:1.05; }
+  .unter { font-size:15px; margin-bottom:18px; }
+  .erg-zeile { padding:15px 0; font-size:16.5px; }
+  #probe-knopf { padding:16px; border-radius:16px; border-width:1.5px; }
+
+  /* Abschluss-Knopf */
+  .tages-ende { border-radius:20px; padding:22px 14px; }
+
+  /* Tab-Leiste unten, wie bei normalen Apps */
+  .tabs { position:fixed; left:0; right:0; bottom:0; z-index:20; margin:0; border-radius:0; gap:4px; justify-content:center;
+          padding:8px 12px calc(8px + env(safe-area-inset-bottom)); background:var(--leiste); border-top:1px solid var(--linie);
+          -webkit-backdrop-filter:saturate(180%) blur(20px); backdrop-filter:saturate(180%) blur(20px); }
+  .tabs button { flex:1; max-width:130px; display:flex; flex-direction:column; align-items:center; gap:2px; padding:6px 2px 4px; border-radius:14px;
+                 background:transparent; font-size:11.5px; font-weight:500; color:var(--grau); }
+  .tabs button i { font-style:normal; font-size:21px; line-height:1; padding:5px 14px; border-radius:999px; filter:grayscale(.55); opacity:.8; transition:background .2s; }
+  .tabs button.aktiv { background:transparent; color:var(--text); font-weight:700; }
+  .tabs button.aktiv i { background:var(--akzent); filter:none; opacity:1; }
+  @keyframes rein { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+  #ansicht-schnell, #ansicht-detail, #ansicht-tagebuch, #ansicht-essen { animation:rein .25s ease; }
+  .overlay { z-index:60; }
+  .overlay .blatt { border-radius:28px 28px 0 0; padding:26px 22px calc(26px + env(safe-area-inset-bottom)); }
+</style>
   <section class="karte rechner" id="abschluss-karte">
     <button id="d-neu" class="tages-ende">Abend abschließen</button>
     <p class="klein" style="margin-top:8px;text-align:center">Legt den Abend ins Tagebuch und beginnt einen neuen.</p>
@@ -636,6 +738,8 @@ function migriere(z) {
   ((z.detail || {}).eintraege || []).forEach(e => { if (e.art === "g") um(e); });
   if (z.detail && z.detail.magen === "leer") z.detail.magen = "auto"; // rechnet identisch, zeigt aber das Essen an
   ((z.schnell || {}).zeilen || []).forEach(um);
+  if (z.modus === "profil") z.modus = "detail";
+  if (!z.quelle) z.quelle = "detail";
   if (!z.person) z.person = { id: "p1", name: "Ich" };
   if (!z.personen) z.personen = {};
   if (!z.geloescht) z.geloescht = {};
@@ -1095,7 +1199,9 @@ async function verbindeDatenbank() {
       if (snap.exists) {
         const d = snap.data();
         if (d.geaendert > zustand.geaendert) {
-          try { zustand = migriere(Object.assign(JSON.parse(JSON.stringify(STANDARD)), JSON.parse(d.zustand))); lokalSichern(); alleEingabenFuellen(); zeichne(); } catch (e) {}
+          try { zustand = migriere(Object.assign(JSON.parse(JSON.stringify(STANDARD)), JSON.parse(d.zustand))); lokalSichern(); alleEingabenFuellen(); zeichne();
+            const ov = document.getElementById("overlay-einst"); if (ov && ov.classList.contains("erststart")) { ov.classList.add("versteckt"); ov.classList.remove("erststart"); }
+          } catch (e) {}
         } else if (zustand.geaendert > d.geaendert) speichernPlanen();
       } else if (!warSchonBereit && zustand.geaendert > 0) speichernPlanen();
       status("☁️ gespeichert");
@@ -1202,7 +1308,6 @@ function personNeu(name) {
   const id = "p" + Date.now().toString(36), k = {}; PERSON_FELDER.forEach(f => k[f] = neu[f]);
   zustand.personen[id] = { name, daten: k };
   personLaden(id); alleEingabenFuellen(); geaendert();
-  $("profil-karte").open = true;
 }
 let persModus = null, persLoeschen = false;
 function personNameFrage(modus) {
@@ -1252,15 +1357,6 @@ $("p-kf").addEventListener("change", () => { const v = Number($("p-kf").value); 
 $("p-gewohnheit").addEventListener("change", () => { zustand.profil.gewohnheit = $("p-gewohnheit").value; zustand.profil.gewohnheitAb = Math.floor(Date.now() / 60000); geaendert(); });
 $("p-auto").addEventListener("change", () => { zustand.profil.gewohnheitAuto = $("p-auto").checked; zustand.profil.gewohnheitAb = Math.floor(Date.now() / 60000); geaendert(); });
 document.querySelectorAll("[data-geschlecht]").forEach(k => k.addEventListener("click", () => { zustand.profil.geschlecht = k.dataset.geschlecht; geaendert(); }));
-$("p-speichern").addEventListener("click", () => {
-  document.activeElement && document.activeElement.blur && document.activeElement.blur();
-  const f = profilFehler(), box = $("p-speichern-fehler");
-  if (f) { box.textContent = f; box.style.display = "block"; return; }
-  box.style.display = "none";
-  geaendert();
-  $("profil-karte").open = false;
-  window.scrollTo({ top: 0, behavior: "smooth" });
-});
 function profilFehler() {
   const p = zustand.profil;
   if (!(p.groesse >= 120 && p.groesse <= 230)) return "Größe bitte zwischen 120 und 230 cm.";
@@ -1271,7 +1367,11 @@ function profilFehler() {
 }
 
 // ---------- Modus ----------
-document.querySelectorAll("[data-modus]").forEach(k => k.addEventListener("click", () => { zustand.modus = k.dataset.modus; probe = null; geaendert(); }));
+document.querySelectorAll("[data-modus]").forEach(k => k.addEventListener("click", () => {
+  zustand.modus = k.dataset.modus; probe = null; geaendert(); window.scrollTo && window.scrollTo(0, 0); }));
+document.querySelectorAll("[data-quelle]").forEach(b => b.addEventListener("click", () => { zustand.quelle = b.dataset.quelle; probe = null; geaendert(); }));
+$("streifen").addEventListener("click", () => { zustand.modus = "ergebnis"; probe = null; geaendert(); window.scrollTo && window.scrollTo(0, 0); });
+$("person-zeile").addEventListener("click", () => einstellungenOeffnen());
 
 // ---------- Schnellmodus ----------
 ["s-start", "s-ende", "s-magen"].forEach(id => $(id).addEventListener("change", () => {
@@ -1666,7 +1766,7 @@ $("probe-knopf").addEventListener("click", () => {
 
 function zeichneProbe(p, beta, bandOhne) {
   const box = $("probe-box");
-  if (!probe || zustand.modus !== "detail") { box.classList.add("versteckt"); return; }
+  if (!probe || quelleModus() !== "detail") { box.classList.add("versteckt"); return; }
   const bandMit = simuliereBereich(p, detailPlan(zustand.detail.eintraege.concat([probe])), beta);
   const ohne = unterAb(bandOhne.hoch, 0.05), mit = unterAb(bandMit.hoch, 0.05);
   const ft = fahrtZeit(), schwelle = Number(zustand.fahrt.ziel);
@@ -1692,9 +1792,15 @@ function zeile(titel, band, schwelle, jetztMin) {
 }
 function farbe(c) { return c >= 0.5 ? "var(--rot)" : c >= 0.3 ? "var(--gelb)" : c >= 0.05 ? "var(--akzent)" : "var(--gruen)"; }
 
+const quelleModus = () => (zustand.modus === "schnell" || zustand.modus === "detail") ? zustand.modus : (zustand.quelle || "detail");
+function streifenText(c, max, nuech, nueTag) {
+  return `<span class="sz"><small>Jetzt</small><b style="color:${farbe(c)}">${komma(c)} ‰</b></span>`
+    + `<span class="sz"><small>Höchstwert</small><b>${komma(max.c)} ‰</b><em>um ${hhmm(max.t)}${tagText(max.t) ? " " + tagText(max.t) : ""}</em></span>`
+    + `<span class="sz"><small>Nüchtern</small><b>${nuech}</b><em>${nueTag}</em></span>`;
+}
 function zeichneErgebnis() {
   const fehler = profilFehler();
-  const istDetail = zustand.modus === "detail";
+  const istDetail = quelleModus() === "detail";
   const plan = istDetail ? detailPlan() : schnellPlan();
   const beta = gewohnheitBeta(zustand).beta;
   $("probe-knopf").classList.toggle("versteckt", !istDetail);
@@ -1702,28 +1808,43 @@ function zeichneErgebnis() {
     $("erg-zahl").textContent = "–"; $("erg-zahl").style.color = "";
     $("erg-unter").textContent = fehler || "Noch nichts eingetragen.";
     $("erg-zeilen").innerHTML = ""; $("fahrt-status").classList.add("versteckt"); $("probe-box").classList.add("versteckt");
+    $("fahrt-status-erg").classList.add("versteckt");
+    $("streifen").innerHTML = `<span class="sz leer">${fehler || "Noch nichts eingetragen – hier erscheint dein Ergebnis."}</span>`;
     zeichneKurve(null); return null;
   }
   const band = simuliereBereich(zustand.profil, plan, beta);
   const max = maximum(band.mitte), nun = jetzt();
   let html = "";
-  if (istDetail) {
-    const c = wertBei(band.mitte, nun);
-    $("erg-titel").textContent = "Jetzt (" + hhmm(nun) + " Uhr)";
-    $("erg-zahl").textContent = komma(c) + " ‰"; $("erg-zahl").style.color = farbe(c);
-    $("erg-unter").textContent = "Bereich " + komma(wertBei(band.tief, nun)) + " – " + komma(wertBei(band.hoch, nun)) + " ‰";
-    html += `<div class="erg-zeile"><span>Höchstwert</span><b>${komma(max.c)} ‰ <span class="tag">um ${hhmm(max.t)} ${tagText(max.t)}</span></b></div>`;
-  } else {
-    $("erg-titel").textContent = "Höchstwert";
-    $("erg-zahl").textContent = komma(max.c) + " ‰"; $("erg-zahl").style.color = farbe(max.c);
-    $("erg-unter").innerHTML = "um " + uhr(max.t) + " · Bereich " + komma(maximum(band.tief).c) + " – " + komma(maximum(band.hoch).c) + " ‰";
-  }
+  // Kopf: aktueller Wert (Detail und Schnell gleich), der Höchstwert steht darunter mit Uhrzeit
+  const c = wertBei(band.mitte, nun);
+  $("erg-titel").textContent = "Jetzt (" + hhmm(nun) + " Uhr)";
+  $("erg-zahl").textContent = komma(c) + " ‰"; $("erg-zahl").style.color = farbe(c);
+  $("erg-unter").textContent = "Bereich " + komma(wertBei(band.tief, nun)) + " – " + komma(wertBei(band.hoch, nun)) + " ‰";
+  html += `<div class="erg-zeile"><span>Höchstwert</span><b>${komma(max.c)} ‰ <span class="tag">um ${hhmm(max.t)} ${tagText(max.t)}</span></b></div>`;
   const nurZukunft = istDetail ? nun : null;
   html += zeile("Unter 0,5 ‰", band, 0.5, nurZukunft) + zeile("Unter 0,3 ‰", band, 0.3, nurZukunft) + zeile("Nüchtern (unter 0,05 ‰)", band, 0.05, nurZukunft);
   html += `<div class="erg-zeile"><span>Reiner Alkohol</span><b>${Math.round(plan.getraenke.reduce((s, g) => s + g.gramm, 0))} g</b></div>`;
 
-  // Schnellmodus rückwärts: wie viele vom Hauptgetränk (★) gehen bis zur Fahrt?
   const ft = fahrtZeit(), schwelle = Number(zustand.fahrt.ziel);
+  if (istDetail) {
+    // Wie viele weitere Getränke (wie das letzte) passen noch? Mit Fahrt: bis zum Zielwert zur Fahrtzeit, sonst: Höchstwert unter 0,5 ‰.
+    const l = letztesGetraenk() || { art: "g", id: "pils05", tempo: "normal" };
+    const abstand = Math.min(45, Math.max(15, TEMPO[l.tempo].min));
+    const ab = Math.max(nun, l.ts ? l.ts + Math.min(TEMPO[l.tempo].min, 30) : nun);
+    const MAXN = 30, name = getraenkInfo(l).name;
+    const mitK = k => { const extra = []; for (let i = 0; i < k; i++) extra.push(Object.assign({}, l, { art: "g", ts: ab + i * abstand }));
+      return simuliereBereich(zustand.profil, detailPlan(zustand.detail.eintraege.concat(extra)), beta); };
+    const passt = b => ft ? wertBei(b.hoch, ft) < schwelle : maximum(b.hoch).c < 0.5;
+    let n = -1; for (let k = 0; k <= MAXN; k++) { if (passt(mitK(k))) n = k; else break; }
+    const ziel = ft ? "bis zur Fahrt (" + uhr(ft) + ", " + zielText(schwelle) + ")" : "bis Höchstwert unter 0,5 ‰";
+    let text;
+    if (n < 0) text = `<b style="color:var(--rot)">Schon jetzt zu viel</b> – kein weiteres Getränk.`;
+    else if (n >= MAXN) text = `<b style="color:var(--gruen)">Beliebig viele ✅</b>`;
+    else text = `<b style="color:${n > 0 ? "var(--gruen)" : "var(--rot)"}">Noch höchstens ${n} × ${name}${n === 0 ? " – keins mehr" : ""}</b>`;
+    html += `<div class="erg-zeile" style="display:block"><span style="color:var(--grau);font-size:14px">Noch möglich ${ziel}:</span><div style="margin-top:4px">${text}</div>`
+      + (n > 0 && n < MAXN ? `<span class="klein">ab ${hhmm(ab)}, eins nach dem anderen im Abstand von ca. ${abstand} min, vorsichtig gerechnet</span>` : "") + `</div>`;
+  }
+  // Schnellmodus rückwärts: wie viele vom Hauptgetränk (★) gehen bis zur Fahrt?
   if (!istDetail && ft) {
     const h = hauptIndex(), zh = zustand.schnell.zeilen[h], name = getraenkInfo(zh).name;
     const passt = zeilen => wertBei(simuliereBereich(zustand.profil, schnellPlan(zeilen), beta).hoch, ft) < schwelle;
@@ -1749,11 +1870,16 @@ function zeichneErgebnis() {
   }
   $("erg-zeilen").innerHTML = html;
 
-  if (ft) { const c = fahrtCheck(band, ft, schwelle); $("fahrt-status").className = c.klasse; $("fahrt-status").innerHTML = c.text; }
-  else $("fahrt-status").className = "versteckt";
+  if (ft) { const c = fahrtCheck(band, ft, schwelle); $("fahrt-status").className = c.klasse; $("fahrt-status").innerHTML = c.text;
+    $("fahrt-status-erg").className = c.klasse; $("fahrt-status-erg").innerHTML = c.text; }
+  else { $("fahrt-status").className = "versteckt"; $("fahrt-status-erg").className = "versteckt"; }
+
+  // Streifen auf den Eingabeseiten: Jetzt, Höchstwert, Nüchtern
+  { const nm = unterAb(band.mitte, 0.05), schonNuech = istDetail && wertBei(band.hoch, nun) < 0.05;
+    $("streifen").innerHTML = streifenText(c, max, schonNuech ? "jetzt ✓" : (nm === null ? "–" : hhmm(nm)), schonNuech ? "" : (nm === null ? "" : tagText(nm))); }
 
   zeichneProbe(zustand.profil, beta, band);
-  zeichneKurve(band, istDetail ? nun : null, ft);
+  zeichneKurve(band, nun, ft);
   return band;
 }
 
@@ -1781,14 +1907,21 @@ function zeichneKurve(band, nun, ft) {
 
 // ---------- Alles neu zeichnen ----------
 function zeichne() {
-  const istDetail = zustand.modus === "detail", istTb = zustand.modus === "tagebuch";
+  if (zustand.modus === "schnell" || zustand.modus === "detail") zustand.quelle = zustand.modus;
+  const istDetail = zustand.modus === "detail", istTb = zustand.modus === "tagebuch", istErg = zustand.modus === "ergebnis";
+  const eingabe = zustand.modus === "schnell" || istDetail;
   document.querySelectorAll("[data-modus]").forEach(k => k.classList.toggle("aktiv", k.dataset.modus === zustand.modus));
   $("ansicht-schnell").classList.toggle("versteckt", zustand.modus !== "schnell");
   $("ansicht-detail").classList.toggle("versteckt", !istDetail);
   $("ansicht-tagebuch").classList.toggle("versteckt", !istTb);
   $("ansicht-essen").classList.toggle("versteckt", zustand.modus !== "essen");
-  document.querySelectorAll(".rechner").forEach(el => el.classList.toggle("versteckt", istTb || zustand.modus === "essen"));
-  $("abschluss-karte").classList.toggle("versteckt", !istDetail);
+  const zeige = (id, an) => $(id).classList.toggle("versteckt", !an);
+  zeige("fahrt-karte", eingabe); zeige("streifen", eingabe); zeige("abschluss-karte", istDetail);
+  ["ergebnis", "kurve-karte", "test-karte", "ueber-karte"].forEach(id => zeige(id, istErg));
+  document.querySelectorAll("[data-quelle]").forEach(b => b.classList.toggle("aktiv", b.dataset.quelle === (zustand.quelle || "detail")));
+  const mehrere = Object.keys(zustand.personen).length > 1;
+  $("person-zeile").classList.toggle("versteckt", !mehrere);
+  $("person-zeile").textContent = "👤 " + zustand.person.name + " · wechseln";
   zeichneEssen();
   zeichneTagebuch();
   const hatDetail = zustand.detail.eintraege.some(e => e.art === "g");
@@ -1810,7 +1943,7 @@ function zeichne() {
   $("s-magen-info").textContent = MAGEN_TEXT[zustand.schnell.magen][1];
   zeichneSchnellZeilen();
   zeichneDetailListe();
-  if (!istTb && zustand.modus !== "essen") zeichneErgebnis();
+  if (eingabe || istErg) zeichneErgebnis();
 }
 
 // ---------- Essen zusammenstellen ----------
@@ -2073,7 +2206,7 @@ drehraeder(document);
 alleEingabenFuellen();
 zeichne();
 verbindeDatenbank();
-setInterval(() => { if (zustand.modus === "detail" && document.visibilityState === "visible") zeichneErgebnis(); }, 60000);
+setInterval(() => { if (["schnell", "detail", "ergebnis"].includes(zustand.modus) && document.visibilityState === "visible") zeichneErgebnis(); }, 60000);
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") zeichneErgebnis(); });
 </script>
 
@@ -2344,7 +2477,7 @@ function startZeichnen() {
 }
 startZeichnen();
 document.getElementById("start-lokal").addEventListener("click", () => { cloudCfg.anbieter = "lokal"; cloudSichern(); startFertig(); cloudZeichnen();
-  document.getElementById("profil-karte").open = true; });
+  erstStartOeffnen(); });
 document.getElementById("start-dropbox").addEventListener("click", async () => {
   cloudCfg.anbieter = "dropbox"; cloudSichern(); startFertig(); // geht per Weiterleitung zu Dropbox und kommt zurück
   try { await DROPBOX.anmelden(); } catch (e) { cloudCfg.fehler = e.message; cloudSichern(); cloudZeichnen(); einstellungenOeffnen(); }
@@ -2357,10 +2490,28 @@ document.getElementById("start-google").addEventListener("click", async () => {
 
 // ---------- Einstellungen ----------
 function einstellungenOeffnen() { einstellungenFuellen(); cloudZeichnen(); document.getElementById("overlay-einst").classList.remove("versteckt"); }
-function einstellungenSchliessen() { document.getElementById("overlay-einst").classList.add("versteckt"); }
+function einstellungenSchliessen() {
+  const f = profilFehler(), box = document.getElementById("p-speichern-fehler");
+  if (f) { box.textContent = f; box.style.display = "block"; return; }
+  box.style.display = "none";
+  const ov = document.getElementById("overlay-einst");
+  if (!zustand.profilBestaetigt || ov.classList.contains("erststart")) { zustand.profilBestaetigt = true; geaendert(); }
+  ov.classList.add("versteckt"); ov.classList.remove("erststart");
+  document.getElementById("einst-titel").textContent = "Einstellungen";
+  document.getElementById("einst-willkommen").classList.add("versteckt"); document.getElementById("p-los").classList.add("versteckt");
+  window.scrollTo && window.scrollTo(0, 0);
+}
+// Erster Start: Profil als Willkommens-Overlay
+function erstStartOeffnen() {
+  const ov = document.getElementById("overlay-einst");
+  einstellungenFuellen(); ov.classList.add("erststart"); ov.classList.remove("versteckt");
+  document.getElementById("einst-titel").textContent = "Willkommen 👋";
+  document.getElementById("einst-willkommen").classList.remove("versteckt"); document.getElementById("p-los").classList.remove("versteckt");
+}
+document.getElementById("p-los").addEventListener("click", einstellungenSchliessen);
 document.getElementById("einst-auf").addEventListener("click", einstellungenOeffnen);
 document.getElementById("einst-zu").addEventListener("click", einstellungenSchliessen);
-document.getElementById("overlay-einst").addEventListener("click", e => { if (e.target.id === "overlay-einst") einstellungenSchliessen(); });
+document.getElementById("overlay-einst").addEventListener("click", e => { if (e.target.id === "overlay-einst" && !e.target.classList.contains("erststart")) einstellungenSchliessen(); });
 
 const STANDARD_FELDER = { groesse: "s-groesse", gewicht: "s-gewicht", alter: "s-alter", koerperfett: "s-kf" };
 function standardProfil() { return Object.assign({}, STANDARD.profil, zustand.standardProfil || {}); }
@@ -2385,6 +2536,8 @@ document.getElementById("s-uebernehmen").addEventListener("click", () => {
 });
 
 cloudStart(); // erst jetzt, wenn alle Teile oben definiert sind
+// Ganz neue Nutzer: zuerst das Profil abfragen (nach der Speicherort-Wahl, falls diese noch offen ist)
+if (zustand.geaendert === 0 && !zustand.profilBestaetigt && document.getElementById("overlay-start").classList.contains("versteckt")) erstStartOeffnen();
 </script>
 <script>
 // Offline-Speicher nur auf echten Webadressen (GitHub Pages), nicht lokal als Datei

@@ -6,13 +6,14 @@ Ein Promillerechner als einzelne Webseite (HTML, CSS, JavaScript), gedacht fürs
 
 ## Was er kann
 
-- **Schnell** und **Detail**: entweder grob „3 Bier von 19 bis 22 Uhr“ oder jedes Getränk mit Uhrzeit
+- **Schnell** und **Detail**: entweder grob „3 Bier von 19 bis 22 Uhr“ oder jedes Getränk mit Uhrzeit. Ein Streifen oben zeigt immer *Jetzt*, *Höchstwert* und *Nüchtern um*
+- **Ergebnis**-Reiter: aktueller Wert, Höchstwert, „unter 0,5 / 0,3 / nüchtern“ mit Spanne, Fahrt-Check, im Detailmodus „noch möglich: n Getränke“, dazu die Kurve
 - Große Getränkekarte (Bier, Wein, Sekt, Schnaps, Longdrinks, Cocktails), Glasgröße änderbar, eigene Mischungen mit mehreren Spirituosen
-- **Essen**-Reiter: Mahlzeit aus Gerichten zusammenstellen (Döner, Grillwurst, Käsespätzle …), auch halbe Portionen. Kalorien und Fett bestimmen, wie stark das Essen die Aufnahme bremst
-- Ergebnis mit Spanne (günstig / wahrscheinlich / sicher ab) und Kurve
+- **Essen**-Reiter: Mahlzeit aus rund 480 Gerichten in 35 Kategorien zusammenstellen (Imbiss, Berliner Küche, viele Länderküchen, Ketten wie McDonald's, Burger King, KFC, Subway, IKEA …), mit Suchfeld, auch halbe Portionen. Kalorien und Fett bestimmen, wie stark das Essen die Aufnahme bremst. Die Nährwerte sind Näherungswerte
+- **Hell- und Dunkelmodus** automatisch nach der Einstellung des Handys
 - **Mehrere Personen** auf einem Gerät: jede mit eigenem Profil, Tagebuch und Mischungen (alles lokal im Browser)
 - **Tagebuch** für abgeschlossene Abende, mit Sicherung als Datei
-- **Speicherort wählbar**: nur auf dem Gerät, in Dropbox oder in Google Drive (App-Ordner im eigenen Konto, kein Server). Beim ersten Start fragt ein Fenster danach, in den Einstellungen (⚙️) lässt sich der Ort ändern. Dort legst du auch das Standardprofil für neue Personen fest. Einrichtung: [docs/CLOUD.md](docs/CLOUD.md)
+- **Speicherort wählbar**: nur auf dem Gerät, in Dropbox oder in Google Drive (App-Ordner im eigenen Konto, kein Server). Beim ersten Start fragt ein Fenster danach und anschließend nach deinem Profil. Das **Profil** (Größe, Gewicht, Alter, Gewohnheit, Personen) und der Speicherort liegen unter ⚙️ Einstellungen, dort steht auch das Standardprofil für neue Personen. Einrichtung: [docs/CLOUD.md](docs/CLOUD.md)
 - **Testlabor**: Vergleich mit promillerechner.de und mit über 20 Studienfällen (Männer, Frauen, Alter, Essen). Quellen: [docs/QUELLEN.md](docs/QUELLEN.md)
 
 ## Modell, kurz
@@ -23,9 +24,27 @@ Ein Promillerechner als einzelne Webseite (HTML, CSS, JavaScript), gedacht fürs
 - Starke Getränke (ab 15 %) bekommen eine kurze Anflutungsspitze
 - Abbaurate nach Trinkgewohnheit (0,13–0,16 ‰/h). Die Gewohnheit passt sich automatisch an: gleitende Wochenmenge aus dem Tagebuch (Zeitkonstante 2 Wochen, angelehnt an den Rückgang des Enzyms CYP2E1), nach unten begrenzt auf „selten“. „Sicher ab“ rechnet bewusst vorsichtig
 
+## Änderungen
+
+**12.12.2026**
+- Neues Design: Tab-Leiste unten, mehr Luft, weiche Karten, großes Ergebnis
+- Eigener **Ergebnis**-Reiter mit immer sichtbarer Kurve; auf Schnell und Detail ein Streifen oben mit Jetzt, Höchstwert und Nüchtern
+- Schnell zeigt wie Detail zuerst den aktuellen Wert, der Höchstwert steht mit Uhrzeit darunter
+- Detail: „Noch möglich“ zeigt, wie viele weitere Getränke noch passen (bis zur Fahrt oder unter 0,5 ‰)
+- Profil ist in die Einstellungen gewandert und wird beim ersten Start als Willkommensfenster abgefragt
+- „Ich will fahren“ ist einklappbar, „Abend abschließen“ ist ein großer roter Knopf am Seitenende
+
+**11.12.2026**
+- Hell-/Dunkelmodus nach Handy-Einstellung
+- Essen: Suchfunktion, Auswahlmenüs, rund 480 Gerichte (Länderküchen, Ketten)
+- Mehrere Personen auf einem Gerät, Speicherort wählbar (Dropbox, Google Drive), Willkommensfenster und Einstellungen
+- Als Web-App auf dem Home-Bildschirm installierbar (GitHub Pages, Offline-Speicher)
+- Adaptive Trinkgewohnheit aus dem Tagebuch (Zeitkonstante 2 Wochen)
+- Modell an Studien angepasst, Testlabor erweitert, Quellen und Vorlage für Messungen
+
 ## Benutzen
 
-`index.html` im Browser öffnen, fertig. Daten bleiben lokal im Browser (localStorage).
+`index.html` im Browser öffnen, fertig. Daten bleiben lokal im Browser (localStorage). Auf dem iPhone in Safari öffnen, Teilen-Symbol, „Zum Home-Bildschirm“: dann läuft sie wie eine App.
 
 ## Selbst ändern
 
