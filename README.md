@@ -26,6 +26,11 @@ Ein Promillerechner als einzelne Webseite (HTML, CSS, JavaScript), gedacht fürs
 
 ## Änderungen
 
+Aktuelle Version: **1.0.0**. Gezählt wird ab hier: Fehlerkorrekturen 1.0.x, neue Funktionen 1.x.0, große Umbauten 2.0. Die Einträge davor (11.12. und 12.12.) sind die Vorgeschichte.
+
+**1.0.0 (12.12.2026)**
+- Erste nummerierte Version: Stand von allem darunter. Versionsnummer steht in der App unter Einstellungen › Über
+
 **12.12.2026 (spät)**
 - Kurve besser lesbar: höher, kräftigere Spanne mit gestrichelten Rändern, dicke Hauptlinie, Raster mit Beschriftung, Legende
 - Manifest-Farbe ans neue Design angepasst
