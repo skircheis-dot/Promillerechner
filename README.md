@@ -29,13 +29,18 @@ Ein Promillerechner als einzelne Webseite (HTML, CSS, JavaScript), gedacht fürs
 
 ## Änderungen
 
-Aktuelle Version: **1.7.1**. Gezählt wird ab hier: Fehlerkorrekturen 1.0.x, neue Funktionen 1.x.0, große Umbauten 2.0. Die Einträge davor (11.12. und 12.12.) sind die Vorgeschichte.
+Aktuelle Version: **1.3.6**. Die App ist noch in Entwicklung: Jede Änderung erhöht nur die letzte Stelle (1.3.x). Die mittlere Stelle steigt nur nach ausdrücklicher Freigabe, eine neue erste Stelle gibt es nur bei einem großen Umbau. Die Versionen 1.4.0 bis 1.7.1 wurden am 12.12.2026 rückwirkend in 1.3.1 bis 1.3.5 umbenannt (Optik, Getränkeauswahl, Rechnung, Gesundheit, Korrektur), in den alten Commit-Titeln stehen noch die alten Nummern. Die Einträge vor 1.0.0 (11.12. und 12.12.) sind die Vorgeschichte.
 
-**1.7.1 (12.12.2026)**
-- Korrektur der Rechnung: Der schnellere Abbau nach dem Essen und der Bier-Anteil von 90 % aus 1.6.0 sind wieder entfernt. Zusammen haben sie den wahrscheinlichen Wert an echten Abenden mit Bier und Essen deutlich zu niedrig gerechnet (Vergleich mit eigenen Messungen), und die Spanne bei „nüchtern“ wirkte dadurch übertrieben breit
+**1.3.6 (12.12.2026)**
+- **Essen nur im Reiter Essen ändern**: Oben im Reiter Essen steht jetzt „Heute Abend gegessen“ mit allen eingetragenen Mahlzeiten (antippen zum Ändern, Uhrzeit anpassen, löschen). Nach „Zum Abend hinzufügen“ bleibt man im Reiter Essen und sieht das Gericht dort
+- **Detailmodus**: Getränke und Essen stehen getrennt. Essen wird dort nur angezeigt, „+ Essen“ und „Im Reiter Essen ändern“ führen in den Reiter Essen. Das alte Schnellauswahl-Fenster für Essen im Detailmodus ist entfallen
+- Versionsnummern rückwirkend entschleunigt (siehe oben), Kurzanleitung angepasst
+
+**1.3.5 (12.12.2026)**
+- Korrektur der Rechnung: Der schnellere Abbau nach dem Essen und der Bier-Anteil von 90 % aus 1.3.3 sind wieder entfernt. Zusammen haben sie den wahrscheinlichen Wert an echten Abenden mit Bier und Essen deutlich zu niedrig gerechnet (Vergleich mit eigenen Messungen), und die Spanne bei „nüchtern“ wirkte dadurch übertrieben breit
 - Der ungünstige Fall ändert sich dadurch nicht. Körperwasser nach Watson/Seidl, Frauen-Abbau und die Testlabor-Tabellen bleiben
 
-**1.7.0 (12.12.2026)**
+**1.3.4 (12.12.2026)**
 - **Rückblick** im Tagebuch: Gramm pro Woche als Balken über 6 oder 12 Monate (Farben wie die Auswertung), Schnitt, Wochen ohne Eintrag, Wochen ab 94 g, Trend und Monate im Überblick
 - **Befinden am nächsten Tag**: Schlaf, Kater und Stimmung pro Abend, freiwillig. Das Tagebuch fragt ein paar Stunden nach dem Abend danach. Der Rückblick zeigt ab 3 Abenden, wie oft Kater, schlechter Schlaf und schlechte Stimmung nach wenig, mittel oder viel Alkohol vorkamen. Im Protokoll steht das Befinden bei der Notiz
 - Neue Seite **Alkohol und Gesundheit** (Einstellungen): keine sichere Menge, Krebs, Herz und Kreislauf, Leber, Gehirn/Schlaf/Psyche, akute Gefahren, besondere Gruppen, Kalorien, Hilfe und Beratung mit Rufnummern zum Antippen
@@ -44,18 +49,18 @@ Aktuelle Version: **1.7.1**. Gezählt wird ab hier: Fehlerkorrekturen 1.0.x, neu
 - **Tab-Leiste bleibt am unteren Rand**: Nur noch der Inhalt scrollt, nicht die ganze Seite, damit Safari die Leiste beim Ein- und Ausblenden seiner Bedienelemente nicht mehr verschiebt. Die Seite nutzt jetzt den ganzen Bildschirm samt sicherer Ränder (viewport-fit)
 - Kurzanleitung, Rechtliches und Quellen (WHO, IARC, DGE 2024 u. a.) angepasst
 
-**1.6.0 (12.12.2026)**
+**1.3.3 (12.12.2026)**
 - **Rechnung an Studien geschärft**, der wahrscheinliche Wert ist jetzt realistischer fürs eigene Profil: Körperwasser als Mittel aus Watson und Seidl (bei hohem BMI deutlich genauer), Frauen bauen etwas schneller ab, Essen beschleunigt den Abbau bis +25 %, Bier geht langsamer ins Blut und kommt zu 90 % an. Die Getränkeart wirkt vor allem bei leerem Magen
 - Der **ungünstige Fall** bleibt vorsichtig: kleineres Körperwasser, kein Frauen- oder Essensvorteil beim Abbau, Bier zu 100 %. Bei hohem BMI wird er strenger
 - **Testlabor**: neue Prüfungen zum Zeitpunkt der Spitze (Mitchell 2014, Klockhoff 2002) und zum Abbau (Frauen, Essen). Studienfälle im Mittel −1 % ±10 % statt +3 % ±13 %
 - Hinweise zu den Vergleichswerten eines anderen Anbieters (promillerechner.de) rechtlich klarer gefasst: fremdes Angebot, keine Verbindung, Rechte beim Inhaber, nur von Hand abgefragte Vergleichszahlen
 - Quellen (Seidl 2000, Maskell 2019, Ramchandani 2001, Jones & Andersson 1996, Dettling, Luger 2024 u. a.), Kurzanleitung und Rechtliches angepasst
 
-**1.5.0 (12.12.2026)**
+**1.3.2 (12.12.2026)**
 - **Getränk wählen in zwei Schritten**: Ein Tipp aufs Getränkefeld öffnet ein Blatt mit großen Kategorie-Kacheln (Bier, Wein & Co, Longdrinks & Spritz, Cocktails, Schnaps & Likör, Eigenes), danach die Liste der Sorten mit % und Menge. Gilt im Detailmodus, im Schnellmodus und beim Nachtragen
 - Kurzanleitung angepasst
 
-**1.4.0 (12.12.2026)**
+**1.3.1 (12.12.2026)**
 - **Neue Optik** im iOS-Stil, alle Funktionen bleiben: einheitliche Strich-Icons statt Emojis, großer Titel je Reiter, schwebende Tab-Leiste aus Milchglas, neutralere Farben (Hell auf iOS-Grau, Dunkel auf echtem Schwarz), runde Ziffern für die Werte
 - Ergebnis als **Hero-Karte**: großer Wert, kleine Kurve (antippen springt zur großen Kurve), Fahrt-Check als Status-Pille, „unter 0,5 / 0,3 / nüchtern“ als drei Kacheln
 - Streifen auf Schnell/Detail: großer Jetzt-Wert, daneben Höchstwert und nüchtern
