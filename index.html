@@ -97,10 +97,10 @@
         <p><b>Schnell</b> ist für grobe Angaben, zum Planen oder Nachrechnen.</p>
         <div class="beispiel"><b>Beispiel:</b> Du gehst heute von 19 bis 22 Uhr aus und trinkst drei Bier à 0,5 l, vorher hast du nichts gegessen. Trag Trinkbeginn 19:00, Trinkende 22:00, Magen „leer“ und 3 × Pils ein. Oben im Streifen siehst du sofort deinen Höchstwert und wann du wieder nüchtern bist.</div>
         <p><b>Detail</b> ist zum Mitschreiben, während du trinkst. Jedes Getränk bekommt eine Uhrzeit.</p>
-        <div class="beispiel"><b>Beispiel:</b> Du sitzt in der Kneipe. Tipp bei jedem Getränk auf „+ Getränk“ und dann aufs Getränkefeld: Erst wählst du die Kategorie (Bier, Wein, Longdrinks, Cocktails, Schnaps oder Eigenes), danach die Sorte. Fürs nächste Bier derselben Sorte reicht „Nochmal das Gleiche“. Hast du die Uhrzeit vergessen, tippst du rechts im Eintrag auf die Uhrzeit und änderst sie. Ein Tipp auf den Eintrag selbst öffnet ihn zum Bearbeiten, das Kreuz löscht ihn (zweimal tippen). „Jetzt“ zeigt dir dann live, wo du stehst.</div>
+        <div class="beispiel"><b>Beispiel:</b> Du sitzt in der Kneipe. Tipp bei jedem Getränk auf „+ Getränk“ und dann aufs Getränkefeld: Erst wählst du die Kategorie (Bier, Wein, Longdrinks, Cocktails, Schnaps oder Eigenes), danach die Sorte. Fürs nächste Bier derselben Sorte reicht „Nochmal das Gleiche“. Hast du die Uhrzeit vergessen, tippst du rechts im Eintrag auf die Uhrzeit und änderst sie. Ein Tipp auf das Getränk selbst öffnet es zum Bearbeiten, das Kreuz löscht es (zweimal tippen). Unter den Getränken steht getrennt, was du gegessen hast. Dort wird es nur angezeigt, geändert wird Essen im Reiter Essen. „Jetzt“ zeigt dir dann live, wo du stehst.</div>
 
         <h4>3. Essen</h4>
-        <p>Essen bremst die Aufnahme: Nach einem Döner steigt der Wert langsamer und bleibt niedriger. Im Reiter <b>Essen</b> suchst du ein Gericht, tippst es an und fügst es dem Abend hinzu, entweder mit dem Knopf in der Karte oder mit „Zum Abend“ in der Leiste, die unten über den Reitern erscheint. Wechselst du den Reiter, wird das Zusammengestellte automatisch in den Abend übernommen. Das gilt für den Detailmodus. Im Schnellmodus wählst du den Magen von Hand.</p>
+        <p>Essen bremst die Aufnahme: Nach einem Döner steigt der Wert langsamer und bleibt niedriger. Im Reiter <b>Essen</b> suchst du ein Gericht, tippst es an und fügst es dem Abend hinzu, entweder mit dem Knopf in der Karte oder mit „Zum Abend“ in der Leiste, die unten über den Reitern erscheint. Wechselst du den Reiter, wird das Zusammengestellte automatisch in den Abend übernommen. Oben im Reiter steht unter „Heute Abend gegessen“, was schon eingetragen ist: antippen zum Ändern, Uhrzeit rechts anpassen, Kreuz zum Löschen. Nur hier lässt sich Essen ändern, im Detailmodus wird es nur angezeigt. Das gilt für den Detailmodus. Im Schnellmodus wählst du den Magen von Hand.</p>
         <div class="beispiel"><b>Beispiel:</b> Du isst um 20:05 einen Döner. Suche „Döner“, tippe ihn an, stell die Uhrzeit auf 20:05 und tippe „Zum Abend hinzufügen“. Direkt darunter steht, wie stark das Essen wirkt.</div>
 
         <h4>4. Ich will fahren</h4>
@@ -335,7 +335,7 @@
     </div>
 
     <div class="einst-seite versteckt" id="es-ueber">
-    <p class="klein">Der Promillerechner ist eine Schätzung und kein Messgerät. Version 1.7.1 (12.12.2026). Quelltext, Studienquellen und Messungen melden: <a href="https://github.com/skircheis-dot/Promillerechner" target="_blank" rel="noopener" style="color:var(--akzent)">GitHub</a>.</p>
+    <p class="klein">Der Promillerechner ist eine Schätzung und kein Messgerät. Version 1.3.6 (12.12.2026). Quelltext, Studienquellen und Messungen melden: <a href="https://github.com/skircheis-dot/Promillerechner" target="_blank" rel="noopener" style="color:var(--akzent)">GitHub</a>.</p>
     </div>
   </div>
 </div>
@@ -437,6 +437,11 @@
     .eintrag .was small::after { content:" · ändern ›"; color:var(--akzent); }
     .eintrag .was small { color:var(--grau); display:block; font-size:12px; }
     .eintrag.essen .was { color:var(--lila); }
+    .d-unter { font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:.05em; color:var(--grau); margin:16px 0 4px; }
+    .eintrag.nur-ansicht { grid-template-columns:36px 1fr auto; }
+    .eintrag.nur-ansicht .zeit { font-variant-numeric:tabular-nums; color:var(--grau); font-size:15px; }
+    .eintrag.nur-ansicht .was { cursor:default; }
+    .eintrag.nur-ansicht .was small::after { content:none; }
     .leer-hinweis { color:var(--grau); font-size:15px; text-align:center; padding:12px 0; }
     .fuss { display:flex; justify-content:space-between; align-items:center; margin-top:10px; gap:8px; }
     .fuss button { border:none; background:transparent; color:var(--grau); font-size:14px; padding:6px 0; }
@@ -470,22 +475,20 @@
       <div class="knopfreihe"><button class="abbr" data-zu="panel-getraenk">Abbrechen</button><button class="ok" id="g-ok">Eintragen</button></div>
     </section>
 
-    <section class="karte panel versteckt" id="panel-essen">
-      <h2 id="e-titel">Essen eintragen</h2>
-      <label for="e-typ">Was?</label><select id="e-typ"></select>
-      <p class="klein" id="e-info"></p>
-      <label for="e-zeit">Uhrzeit</label><input id="e-zeit" type="time">
-      <button class="link-knopf" id="e-zum-reiter" style="margin-top:10px">Lieber genau zusammenstellen …</button>
-      <div class="knopfreihe"><button class="abbr" data-zu="panel-essen">Abbrechen</button><button class="ok" id="e-ok">Eintragen</button></div>
-    </section>
 
     <section class="karte">
       <h2>Der Abend</h2>
       <label for="d-magen" style="margin-top:4px">Magen beim ersten Getränk</label>
       <select id="d-magen"></select>
       <div class="klein" id="d-magen-info" style="margin-top:6px"></div>
-      <div id="d-liste" style="margin-top:10px"></div>
-      <div class="fuss"><span class="klein" id="d-summe"></span><span class="klein" id="d-tipp">Eintrag antippen zum Ändern</span></div>
+      <h3 class="d-unter">Getränke</h3>
+      <div id="d-liste"></div>
+      <div class="fuss"><span class="klein" id="d-summe"></span><span class="klein" id="d-tipp">Getränk antippen zum Ändern</span></div>
+      <div id="d-essen-block" class="versteckt">
+        <h3 class="d-unter">Essen</h3>
+        <div id="d-essen"></div>
+        <div class="fuss"><span class="klein" id="d-essen-summe"></span><button type="button" class="link-knopf klein" id="d-essen-aendern">Im Reiter Essen ändern ›</button></div>
+      </div>
     </section>
   </div>
 
@@ -505,8 +508,14 @@
     #e-treffer .treffer small { display:block; color:var(--grau); font-size:12px; margin-top:2px; }
     #e-treffer .treffer .kc { white-space:nowrap; color:var(--grau); font-size:13px; }
     #e-treffer .leer { color:var(--grau); font-size:14px; padding:6px 2px; }
+    #e-abend .eintrag.in-arbeit { background:var(--akzent-weich); border-radius:14px; }
   </style>
   <div id="ansicht-essen" class="versteckt">
+    <section class="karte versteckt" id="e-abend-karte">
+      <h2>Heute Abend gegessen</h2>
+      <div id="e-abend"></div>
+      <div class="fuss"><span class="klein" id="e-abend-summe"></span><span class="klein">Antippen zum Ändern</span></div>
+    </section>
     <section class="karte">
       <h2 id="korb-titel">Essen zusammenstellen</h2>
       <div class="zwei">
@@ -846,7 +855,7 @@
   .overlay .blatt { border-radius:28px 28px 0 0; padding:26px 22px calc(26px + env(safe-area-inset-bottom)); }
 </style>
 <style id="design3">
-  /* ===== Design 3 (1.4.0): iOS-Optik, echte Icons, schwebende Tab-Leiste, Ergebnis als Hero ===== */
+  /* ===== Design 3 (1.3.1): iOS-Optik, echte Icons, schwebende Tab-Leiste, Ergebnis als Hero ===== */
   :root { --hg:#000000; --karte:#151518; --feld:#222226; --feld2:#1c1c20; --rand:#2c2c31; --rand2:#2c2c31; --linie:rgba(255,255,255,.08);
           --text:#f5f5f7; --grau:#8e8e96; --akzent:#f2b23a; --rot:#ff6369; --gelb:#f5d04a; --gruen:#3ccf7a; --eingabe:#1c1c20;
           --akzent-weich:rgba(242,178,58,.16); --ok-bg:rgba(60,207,122,.14); --ok-text:#62dc94; --warn-bg:rgba(245,208,74,.14); --warn-text:#f5d04a;
@@ -996,7 +1005,7 @@
   .tb-abend { border-top:1px solid var(--linie); }
   .st-gross { font-family:var(--zahl); }
 
-  /* Getränk wählen: Knopf und Blatt (1.5.0) */
+  /* Getränk wählen: Knopf und Blatt (1.3.2) */
   select.gw-verdeckt { display:none; }
   .gw-knopf { display:flex; align-items:center; gap:12px; width:100%; min-height:58px; padding:9px 12px; border:none; border-radius:16px; background:var(--feld); color:var(--text); text-align:left; font:inherit; min-width:0; }
   .gw-knopf .gw-t { flex:1; min-width:0; }
@@ -1842,8 +1851,6 @@ const magenOpt = Object.entries(MAGEN_TEXT).map(([k, v]) => [k, v[0]]);
 fuelleSelect($("s-magen"), magenOpt);
 fuelleSelect($("d-magen"), [["auto", "automatisch aus deinem Essen"]].concat(magenOpt));
 fuelleSelect($("g-tempo"), Object.entries(TEMPO).map(([k, v]) => [k, v.name]));
-fuelleSelect($("e-typ"), Object.entries(MAHLZEITEN).map(([k, v]) => [k, v.name]));
-$("e-typ").value = "mahlzeit";
 $("g-art").innerHTML = getraenkOptionen();
 
 // ---------- Getränk wählen: erst Kategorie, dann Sorte (Blatt von unten) ----------
@@ -2159,12 +2166,11 @@ const letztesGetraenk = () => sortiert().filter(e => e.art === "g").pop();
 let bearbeite = null; // Index des Eintrags, der gerade geändert wird (null = neuer Eintrag)
 function modusText(neu) {
   $("g-titel").textContent = neu ? "Getränk eintragen" : "Getränk ändern"; $("g-ok").textContent = neu ? "Eintragen" : "Speichern";
-  $("e-titel").textContent = neu ? "Essen eintragen" : "Essen ändern"; $("e-ok").textContent = neu ? "Eintragen" : "Speichern";
 }
 function oeffne(panel) {
   bearbeite = null; modusText(true);
-  ["panel-getraenk", "panel-essen"].forEach(p => $(p).classList.toggle("versteckt", p !== panel));
-  $("g-zeit").value = hhmm(jetzt()); $("e-zeit").value = hhmm(jetzt());
+  ["panel-getraenk"].forEach(p => $(p).classList.toggle("versteckt", p !== panel));
+  $("g-zeit").value = hhmm(jetzt());
   if ($(panel).scrollIntoView) $(panel).scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 document.querySelectorAll("[data-zu]").forEach(b => b.addEventListener("click", () => $(b.dataset.zu).classList.add("versteckt")));
@@ -2175,7 +2181,8 @@ $("d-plus-getraenk").addEventListener("click", () => {
   panelSonderfelder();
   oeffne("panel-getraenk");
 });
-$("d-plus-essen").addEventListener("click", () => { $("e-info").textContent = ESSEN_TEXT[$("e-typ").value]; oeffne("panel-essen"); });
+$("d-plus-essen").addEventListener("click", () => { korb = { teile: [], zeit: "", index: null }; zustand.modus = "essen"; geaendert(); scrollOben(); });
+$("d-essen-aendern").addEventListener("click", () => { zustand.modus = "essen"; geaendert(); scrollOben(); });
 $("g-art").addEventListener("change", () => { $("g-tempo").value = GETRAENKE[$("g-art").value].tempo; panelGroesse = null; panelSonderfelder(); });
 let panelGroesse = null;
 // Im Getränke-Panel: Eigen- bzw. Mix-Felder ein-/ausblenden
@@ -2200,7 +2207,6 @@ function panelSonderfelder() {
     if (mixAenderung(el, el.dataset.pmix, panelMix)) { if (el.dataset.pmix === "vergessen") geaendert(); panelSonderfelder(); }
     else $("g-mix").querySelector(".mixinfo").textContent = mixInfo(panelMix); }));
 }
-$("e-typ").addEventListener("change", () => { $("e-info").textContent = ESSEN_TEXT[$("e-typ").value]; });
 
 $("g-ok").addEventListener("click", () => {
   const alt = bearbeite !== null ? zustand.detail.eintraege[bearbeite] : null;
@@ -2221,13 +2227,6 @@ $("g-ok").addEventListener("click", () => {
   }
   if (alt) zustand.detail.eintraege[bearbeite] = e; else zustand.detail.eintraege.push(e);
   bearbeite = null; $("panel-getraenk").classList.add("versteckt"); probe = null; geaendert();
-});
-$("e-ok").addEventListener("click", () => {
-  const alt = bearbeite !== null ? zustand.detail.eintraege[bearbeite] : null;
-  const neu = { art: "e", typ: $("e-typ").value, ts: naechsterZeitpunkt($("e-zeit").value, alt ? alt.ts : jetzt()) };
-  if (alt) zustand.detail.eintraege[bearbeite] = neu; else zustand.detail.eintraege.push(neu);
-  bearbeite = null;
-  $("panel-essen").classList.add("versteckt"); probe = null; geaendert();
 });
 function nochmal(vorlage) {
   if (!vorlage) return;
@@ -2258,11 +2257,25 @@ function zeichneNochmal() {
 }
 
 let loeschKandidat = null, neuKandidat = false;
+function zeichneDetailEssen() {
+  const essen = sortiert().filter(e => e.art === "e");
+  $("d-essen-block").classList.toggle("versteckt", !essen.length);
+  if (!essen.length) return;
+  $("d-essen").innerHTML = essen.map(e => {
+    const tag = tagText(e.ts), kcal = e.teile ? essenWirkung(e.teile).kcal : 0;
+    return `<div class="eintrag essen nur-ansicht"><span>${kachel(e)}</span>
+      <div class="was">${htmlEsc(essenName(e))}<small>${kcal ? "≈ " + Math.round(kcal) + " kcal" : "grob geschätzt"}${tag ? " · " + tag : ""}</small></div>
+      <span class="zeit">${hhmm(e.ts)}</span></div>`;
+  }).join("");
+  const sum = essen.reduce((s, e) => s + (e.teile ? essenWirkung(e.teile).kcal : 0), 0);
+  $("d-essen-summe").textContent = essen.length + (essen.length === 1 ? " Mahlzeit" : " Mahlzeiten") + (sum ? " · ≈ " + Math.round(sum) + " kcal" : "");
+}
 function zeichneDetailListe() {
-  const liste = sortiert();
+  const liste = sortiert().filter(e => e.art === "g");
   zeichneNochmal();
   zeichneMagenInfo();
-  if (!liste.length) { $("d-liste").innerHTML = '<div class="leer-hinweis">Noch nichts eingetragen.<br>Tipp auf „+ Getränk“ oder „+ Essen“.</div>'; $("d-summe").textContent = ""; return; }
+  zeichneDetailEssen();
+  if (!liste.length) { $("d-liste").innerHTML = '<div class="leer-hinweis">Noch keine Getränke.<br>Tipp auf „+ Getränk“. Essen trägst du im Reiter Essen ein.</div>'; $("d-summe").textContent = ""; return; }
   $("d-liste").innerHTML = liste.map(e => {
     const i = zustand.detail.eintraege.indexOf(e);
     const tag = tagText(e.ts);
@@ -2275,7 +2288,7 @@ function zeichneDetailListe() {
       <input type="time" value="${hhmm(e.ts)}" data-zeit="${i}" aria-label="Uhrzeit ändern">
       <button class="x ${loeschKandidat === i ? "sicher" : ""}" data-loesch="${i}" aria-label="Löschen">${loeschKandidat === i ? "weg?" : ICON.kreuz}</button></div>`;
   }).join("");
-  const g = liste.filter(e => e.art === "g");
+  const g = liste;
   $("d-summe").textContent = g.length + " Getränk" + (g.length === 1 ? "" : "e") + " · " + Math.round(g.reduce((s, e) => s + gramm(getraenkInfo(e)), 0)) + " g Alkohol";
   // Erst übernehmen, wenn die Uhrzeit-Auswahl geschlossen wird (iOS meldet sonst jedes Einrasten der Walze)
   $("d-liste").querySelectorAll("[data-zeit]").forEach(el => el.addEventListener("blur", () => {
@@ -2296,12 +2309,7 @@ function bearbeiteEintrag(i) {
     panelMix = normMix(e.mix); panelGroesse = e.groesse ? Number(e.groesse) : null;
     if (e.id === "eigen") { $("g-ml").value = e.ml; $("g-pct").value = e.pct; }
     panelSonderfelder(); oeffne("panel-getraenk"); $("g-zeit").value = hhmm(e.ts);
-  } else if (e.teile) {
-    korb = { teile: JSON.parse(JSON.stringify(e.teile)), zeit: hhmm(e.ts), index: i };
-    zustand.modus = "essen"; zeichne(); scrollOben(); return;
-  } else {
-    $("e-typ").value = e.typ; $("e-info").textContent = ESSEN_TEXT[e.typ]; oeffne("panel-essen"); $("e-zeit").value = hhmm(e.ts);
-  }
+  } else return; // Essen wird nur im Reiter Essen geändert
   bearbeite = i; modusText(false);
 }
 $("d-neu").addEventListener("click", () => {
@@ -2643,7 +2651,9 @@ function zeichneEssen() {
   if (document.activeElement !== $("korb-zeit")) $("korb-zeit").value = korb.zeit;
   $("korb-titel").textContent = korb.index !== null ? "Essen ändern" : "Essen zusammenstellen";
   $("korb-ok").textContent = korb.index !== null ? "Speichern" : "Zum Abend hinzufügen";
+  $("korb-leeren").textContent = korb.index !== null ? "Abbrechen" : "Leeren";
   zeichneEssenMenue();
+  zeichneEssenAbend();
   // Auswahl
   // Korb
   $("korb-liste").innerHTML = korb.teile.length ? korb.teile.map(t => `<div class="korb-zeile"><span>${anzahlText(t.n)}× ${speiseInfo(t)[0]} <small class="klein">${Math.round(speiseInfo(t)[1] * t.n)} kcal</small></span>
@@ -2658,6 +2668,39 @@ function zeichneEssen() {
   leiste.classList.toggle("versteckt", !w.kcal);
   if (w.kcal) $("korb-leiste-text").innerHTML = `<b>${korb.teile.reduce((s, t) => s + t.n, 0).toString().replace(".", ",")} Gericht${korb.teile.length === 1 && korb.teile[0].n === 1 ? "" : "e"}</b> · ≈ ${Math.round(w.kcal)} kcal`;
   $("korb-leiste-ok").textContent = korb.index !== null ? "Speichern" : "Zum Abend";
+}
+// Eingetragene Mahlzeiten des Abends: nur hier ändern, Uhrzeit anpassen oder löschen
+let essenLoesch = null;
+function zeichneEssenAbend() {
+  const essen = sortiert().filter(e => e.art === "e");
+  $("e-abend-karte").classList.toggle("versteckt", !essen.length);
+  if (!essen.length) return;
+  $("e-abend").innerHTML = essen.map(e => {
+    const i = zustand.detail.eintraege.indexOf(e), tag = tagText(e.ts), kcal = e.teile ? essenWirkung(e.teile).kcal : 0;
+    return `<div class="eintrag essen${korb.index === i ? " in-arbeit" : ""}">
+      <span data-e-aendern="${i}" role="button" aria-label="Ändern">${kachel(e)}</span>
+      <div class="was" data-e-aendern="${i}" role="button">${htmlEsc(essenName(e))}<small>${korb.index === i ? "wird gerade geändert" : (kcal ? "≈ " + Math.round(kcal) + " kcal" : "grob geschätzt") + (tag ? " · " + tag : "")}</small></div>
+      <input type="time" value="${hhmm(e.ts)}" data-e-zeit="${i}" aria-label="Uhrzeit ändern">
+      <button class="x ${essenLoesch === i ? "sicher" : ""}" data-e-loesch="${i}" aria-label="Löschen">${essenLoesch === i ? "weg?" : ICON.kreuz}</button></div>`;
+  }).join("");
+  const sum = essen.reduce((s, e) => s + (e.teile ? essenWirkung(e.teile).kcal : 0), 0);
+  $("e-abend-summe").textContent = essen.length + (essen.length === 1 ? " Mahlzeit" : " Mahlzeiten") + (sum ? " · ≈ " + Math.round(sum) + " kcal" : "");
+  $("e-abend").querySelectorAll("[data-e-aendern]").forEach(el => el.addEventListener("click", () => {
+    const i = Number(el.dataset.eAendern), e = zustand.detail.eintraege[i]; if (!e) return;
+    korb = { teile: e.teile ? JSON.parse(JSON.stringify(e.teile)) : [], zeit: hhmm(e.ts), index: i };
+    zeichneEssen(); const k = $("korb-titel"); if (k.scrollIntoView) k.scrollIntoView({ behavior: "smooth", block: "start" });
+  }));
+  $("e-abend").querySelectorAll("[data-e-zeit]").forEach(el => el.addEventListener("blur", () => {
+    const e = zustand.detail.eintraege[el.dataset.eZeit]; if (!e || !el.value || el.value === hhmm(e.ts)) return;
+    e.ts = naechsterZeitpunkt(el.value, e.ts); probe = null; geaendert(); }));
+  $("e-abend").querySelectorAll("[data-e-loesch]").forEach(b => b.addEventListener("click", () => {
+    const i = Number(b.dataset.eLoesch);
+    if (essenLoesch === i) {
+      zustand.detail.eintraege.splice(i, 1); essenLoesch = null;
+      if (korb.index === i) korb = { teile: [], zeit: "", index: null }; else if (korb.index !== null && korb.index > i) korb.index--;
+      probe = null; geaendert();
+    } else { essenLoesch = i; zeichneEssen(); setTimeout(() => { if (essenLoesch === i) { essenLoesch = null; zeichneEssen(); } }, 3000); }
+  }));
 }
 let essenKat = "";
 function zeichneEssenMenue() {
@@ -2712,16 +2755,11 @@ function korbUebernehmen(neuerModus) {
   const eintrag = { art: "e", typ: "mahlzeit", teile: JSON.parse(JSON.stringify(korb.teile)), ts: naechsterZeitpunkt(korb.zeit, alt ? alt.ts : jetzt()) };
   if (alt) zustand.detail.eintraege[korb.index] = eintrag; else zustand.detail.eintraege.push(eintrag);
   korb = { teile: [], zeit: "", index: null };
-  zustand.modus = neuerModus || "detail"; probe = null; geaendert();
+  zustand.modus = neuerModus || "essen"; probe = null; geaendert();
   return true;
 }
-$("korb-ok").addEventListener("click", () => korbUebernehmen());
+$("korb-ok").addEventListener("click", () => { if (korbUebernehmen()) scrollOben(); });
 $("korb-leiste-ok").addEventListener("click", () => { if (korbUebernehmen()) scrollOben(); });
-$("e-zum-reiter").addEventListener("click", () => {
-  $("panel-essen").classList.add("versteckt");
-  korb = { teile: [], zeit: $("e-zeit").value || "", index: null };
-  zustand.modus = "essen"; geaendert();
-});
 
 // ---------- Tagebuch ----------
 let tbOffen = null, tbLoeschen = null;
@@ -3042,7 +3080,7 @@ function protokollBauen() {
     <table class="dr-tab"><thead><tr><th>Datum, Zeit</th><th>Getränke</th><th class="r">Alkohol (g)</th><th class="r">Std.-Getr.*</th><th class="r">max. ‰ (geschätzt)</th><th>Notiz, Befinden</th></tr></thead><tbody>${zeilen}</tbody></table>
     <p class="dr-fuss">* 1 Standardgetränk = 10 g reiner Alkohol. Alkohol in Gramm = Menge × Vol-% × 0,8, aus den eingetragenen Getränken.<br>
     Die Promillewerte sind Schätzungen eines Rechenmodells (Widmark/Watson/Seidl), keine Messwerte. Die Angaben stammen aus den eigenen Einträgen der Person. Es sind nur im Tagebuch abgeschlossene Abende enthalten. Tage ohne Eintrag sind nicht automatisch trinkfrei, falls nicht alles erfasst wurde. Kein ärztliches oder rechtliches Dokument.<br>
-    Erstellt mit dem Promillerechner, Version 1.7.1.</p>
+    Erstellt mit dem Promillerechner, Version 1.3.6.</p>
   </div>`;
 }
 function protokollDrucken() {

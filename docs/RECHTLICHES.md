@@ -1,6 +1,6 @@
 # Rechtliches
 
-Stand: 12.12.2026 (zuletzt geprüft mit Version 1.7.1). Das ist keine Rechtsberatung. Alle Angaben ohne Gewähr.
+Stand: 12.12.2026 (zuletzt geprüft mit Version 1.3.6). Das ist keine Rechtsberatung. Alle Angaben ohne Gewähr.
 
 ## Haftung
 Der Promillerechner liefert Schätzungen aus einem Rechenmodell. Er ist kein Messgerät und kein medizinisches Produkt. Die Ergebnisse sagen nichts über Fahrtüchtigkeit oder Schuldfähigkeit aus. Nutzung auf eigene Verantwortung. Keine Haftung für Schäden aus der Nutzung oder dem Vertrauen auf die Ergebnisse, soweit gesetzlich zulässig. Unberührt bleiben Vorsatz, grobe Fahrlässigkeit, Schäden an Leben, Körper und Gesundheit und zwingende gesetzliche Haftung.
