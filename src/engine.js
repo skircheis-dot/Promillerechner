@@ -124,7 +124,8 @@ function simuliere(p, plan, beta, fKorr = 0, essenFaktor = 1, vorsichtig = false
     const voll = fuellung(t, plan);
     const m = magenWerte(voll * essenFaktor);
     const vmax = vorsichtig ? vmax0 : vmax0 * (1 + ESSEN_ABBAU * Math.min(1, voll / 0.5));
-    const rate = m.ka * kaGewicht / 60;
+    // Getränkeart wirkt vor allem bei leerem Magen (Messungen nüchtern); mit Essen bestimmt der Magen das Tempo
+    const rate = m.ka * (1 + (kaGewicht - 1) * (1 - Math.min(1, voll * essenFaktor))) / 60;
     const insBlut = imMagen * rate, insStark = imMagenStark * rate;
     imMagen -= insBlut; imMagenStark -= insStark;
     const F = Math.min(1, m.F + fKorr);

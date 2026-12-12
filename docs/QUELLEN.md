@@ -37,10 +37,11 @@ Die Studienfälle im Testlabor der App stammen aus diesen Arbeiten. Werte sind v
 
 ## Getränke
 - Marczinski und Fillmore: Diät-Mixer geben etwa 18 % höhere Spitzen als zuckerhaltige.
+- Die Getränkeart (`ka`) wirkt im Modell ab 1.6.0 nur anteilig zum leeren Magen: Die Messungen dazu sind nüchtern gemacht, mit Essen bestimmt der Magen das Tempo. Annahme, keine eigene Studie.
 - Roberts und Robinson 2007; Ridout et al. 2003: Kohlensäure beschleunigt die Aufnahme, bei Sekt nur kurz. Im Modell `ka` 1,1-1,2.
 
 ## Vergleichswerte eines Drittanbieters
-Das Testlabor stellt zur Einordnung einige Ausgabewerte des Online-Rechners promillerechner.de daneben. Sie wurden am 10.12.2026 von Hand mit den im Testlabor genannten Eingaben abgefragt. Es wurden keine Texte, Grafiken, Quelltexte oder Datenbestände von dort übernommen, und es besteht keine Verbindung zu dem Angebot. Die Werte können sich dort inzwischen geändert haben, und es ist keine Bewertung. Bei vollem Magen rechnet dieses Modell mit einer stärkeren Bremswirkung des Essens, weil die Studien oben das zeigen. Für „sicher ab“ wird der Essenseffekt halbiert.
+Das Testlabor stellt zur Einordnung einige Ausgabewerte des Online-Rechners promillerechner.de daneben. Sie wurden am 10.12.2026 von Hand mit den im Testlabor genannten Eingaben abgefragt. Es wurden keine Texte, Grafiken, Quelltexte oder Datenbestände von dort übernommen, und es besteht keine Verbindung zu dem Angebot. Die Werte können sich dort inzwischen geändert haben, und es ist keine Bewertung. Bei vollem Magen rechnet dieses Modell mit einer stärkeren Bremswirkung des Essens, weil die Studien oben das zeigen. Seit 1.6.0 liegt der wahrscheinliche Wert bei Bier und Essen deutlich unter diesen Vergleichswerten (im Mittel etwa −20 %), weil Bier langsamer und zu 90 % ankommt und Essen den Abbau beschleunigt. Für den ungünstigen Fall wird der Essenseffekt halbiert, und die Vorteile beim Abbau und bei Bier entfallen.
 
 ## Auswertung im Tagebuch
 - Canada's Guidance on Alcohol and Health (CCSA, 2023): 1–2 Standardgetränke pro Woche niedriges Risiko, 3–6 mäßig (u. a. höheres Krebsrisiko), ab 7 deutlich erhöht (Herz-Kreislauf-Erkrankungen). Ein kanadisches Standardgetränk entspricht 13,45 g reinem Alkohol, daraus die Grenzen von etwa 27 g und 94 g pro Woche in der App.

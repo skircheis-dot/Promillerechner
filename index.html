@@ -67,6 +67,7 @@
 </div>
 
 <!-- ===================== Einstellungen ===================== -->
+<div id="overlay-gw" class="overlay versteckt" role="dialog" aria-modal="true" aria-label="Getränk wählen"><div class="blatt" id="gw-blatt"></div></div>
 <div id="overlay-einst" class="overlay versteckt" role="dialog" aria-modal="true">
   <div class="blatt">
     <div class="einst-kopf"><button class="wahl" id="einst-zurueck">‹ Zurück</button><h2 id="einst-titel">Einstellungen</h2><button class="wahl" id="einst-zu">Fertig</button></div>
@@ -89,16 +90,16 @@
         <p>Der Promillerechner schätzt, wie viel Alkohol du im Blut hast, wie der Wert im Lauf des Abends steigt und wann du wieder nüchtern bist. Er ist eine Schätzung und kein Messgerät. Wer getrunken hat, fährt nicht.</p>
 
         <h4>1. Profil, einmal ausfüllen</h4>
-        <p>Größe, Gewicht, Alter und Geschlecht bestimmen, wie stark dich Alkohol trifft. Die Trinkgewohnheit beeinflusst, wie schnell dein Körper abbaut. Das trägst du einmal unter <b>Profil</b> ein und fasst es danach nicht mehr an.</p>
+        <p>Größe, Gewicht, Alter und Geschlecht bestimmen, wie stark dich Alkohol trifft. Die Trinkgewohnheit beeinflusst, wie schnell dein Körper abbaut. Das trägst du einmal unter <b>Profil</b> ein und fasst es danach nicht mehr an. Kennst du deinen Körperfettanteil (z. B. von einer Waage), trag ihn ein: Dann rechnet die App mit deinem Körperwasser statt mit einer Schätzung aus Größe und Gewicht.</p>
 
         <h4>2. Schnell oder Detail?</h4>
         <p><b>Schnell</b> ist für grobe Angaben, zum Planen oder Nachrechnen.</p>
         <div class="beispiel"><b>Beispiel:</b> Du gehst heute von 19 bis 22 Uhr aus und trinkst drei Bier à 0,5 l, vorher hast du nichts gegessen. Trag Trinkbeginn 19:00, Trinkende 22:00, Magen „leer“ und 3 × Pils ein. Oben im Streifen siehst du sofort deinen Höchstwert und wann du wieder nüchtern bist.</div>
         <p><b>Detail</b> ist zum Mitschreiben, während du trinkst. Jedes Getränk bekommt eine Uhrzeit.</p>
-        <div class="beispiel"><b>Beispiel:</b> Du sitzt in der Kneipe. Tipp bei jedem Getränk auf „+ Getränk“. Fürs nächste Bier derselben Sorte reicht „Nochmal das Gleiche“. Hast du die Uhrzeit vergessen, tippst du rechts im Eintrag auf die Uhrzeit und änderst sie. Ein Tipp auf den Eintrag selbst öffnet ihn zum Bearbeiten, das Kreuz löscht ihn (zweimal tippen). „Jetzt“ zeigt dir dann live, wo du stehst.</div>
+        <div class="beispiel"><b>Beispiel:</b> Du sitzt in der Kneipe. Tipp bei jedem Getränk auf „+ Getränk“ und dann aufs Getränkefeld: Erst wählst du die Kategorie (Bier, Wein, Longdrinks, Cocktails, Schnaps oder Eigenes), danach die Sorte. Fürs nächste Bier derselben Sorte reicht „Nochmal das Gleiche“. Hast du die Uhrzeit vergessen, tippst du rechts im Eintrag auf die Uhrzeit und änderst sie. Ein Tipp auf den Eintrag selbst öffnet ihn zum Bearbeiten, das Kreuz löscht ihn (zweimal tippen). „Jetzt“ zeigt dir dann live, wo du stehst.</div>
 
         <h4>3. Essen</h4>
-        <p>Essen bremst die Aufnahme: Nach einem Döner steigt der Wert langsamer und bleibt niedriger. Im Reiter <b>Essen</b> suchst du ein Gericht, tippst es an und fügst es dem Abend hinzu. Das gilt für den Detailmodus. Im Schnellmodus wählst du den Magen von Hand.</p>
+        <p>Essen bremst die Aufnahme: Nach einem Döner steigt der Wert langsamer und bleibt niedriger. Laut Studien baut der Körper nach dem Essen auch etwas schneller ab. Das zählt nur im wahrscheinlichen Wert, nicht im ungünstigen Fall. Im Reiter <b>Essen</b> suchst du ein Gericht, tippst es an und fügst es dem Abend hinzu. Das gilt für den Detailmodus. Im Schnellmodus wählst du den Magen von Hand.</p>
         <div class="beispiel"><b>Beispiel:</b> Du isst um 20:05 einen Döner. Suche „Döner“, tippe ihn an, stell die Uhrzeit auf 20:05 und tippe „Zum Abend hinzufügen“. Direkt darunter steht, wie stark das Essen wirkt.</div>
 
         <h4>4. Ich will fahren</h4>
@@ -266,7 +267,7 @@
           <p>Kalorien und Fett sind eigene grobe Schätzungen (Durchschnittswerte), keine Herstellerangaben. Verbindlich sind nur die Angaben der Anbieter selbst.</p>
         </details>
         <details><summary>Quellen, Urheberrecht, Vergleichswerte</summary>
-          <p>Das Rechenmodell beruht auf bekannten Formeln (Widmark, Watson) und Zahlenwerten aus veröffentlichten Studien. Übernommen sind nur Messzahlen, keine Texte oder Abbildungen. Die Rechte an den Veröffentlichungen liegen bei ihren Autoren und Verlagen. Die Quellen stehen in docs/QUELLEN.md im Repository.</p>
+          <p>Das Rechenmodell beruht auf bekannten Formeln (Widmark, Watson, Seidl) und Zahlenwerten aus veröffentlichten Studien. Übernommen sind nur Messzahlen, keine Texte oder Abbildungen. Die Rechte an den Veröffentlichungen liegen bei ihren Autoren und Verlagen. Die Quellen stehen in docs/QUELLEN.md im Repository.</p>
           <p>Die Einordnung in der Auswertung stützt sich auf die Leitlinie „Canada’s Guidance on Alcohol and Health“ (CCSA, 2023) und die Empfehlungen der Deutschen Hauptstelle für Suchtfragen (DHS, 2023). Es werden nur Grenzwerte und Kernaussagen mit eigenen Worten wiedergegeben, keine Texte oder Grafiken. Kalorien (7 kcal pro g Alkohol) und Abbauzeit der Leber (grob 0,1 g pro kg Körpergewicht und Stunde) sind Überschlagswerte.</p>
           <p>Die Vergleichswerte von promillerechner.de stammen aus einer eigenen, manuellen Abfrage am 10.12.2026. Es ist ein unabhängiges Angebot Dritter ohne Verbindung zu dieser App.</p>
           <p>Oberfläche, Texte, Symbol und Quelltext dieser App sind eigene Arbeiten, es sind keine fremden Programmbibliotheken eingebunden. Der Quelltext ist öffentlich einsehbar. Eine Open-Source-Lizenz ist derzeit nicht gewählt, es gelten die gesetzlichen Rechte des Urhebers.</p>
@@ -279,7 +280,7 @@
     </div>
 
     <div class="einst-seite versteckt" id="es-ueber">
-    <p class="klein">Der Promillerechner ist eine Schätzung und kein Messgerät. Version 1.4.0 (12.12.2026). Quelltext, Studienquellen und Messungen melden: <a href="https://github.com/skircheis-dot/Promillerechner" target="_blank" rel="noopener" style="color:var(--akzent)">GitHub</a>.</p>
+    <p class="klein">Der Promillerechner ist eine Schätzung und kein Messgerät. Version 1.6.0 (12.12.2026). Quelltext, Studienquellen und Messungen melden: <a href="https://github.com/skircheis-dot/Promillerechner" target="_blank" rel="noopener" style="color:var(--akzent)">GitHub</a>.</p>
     </div>
   </div>
 </div>
@@ -562,7 +563,7 @@
     <div id="erg-zeilen"></div>
     <button id="probe-knopf" class="versteckt"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17v.5"/></svg> Geht noch eins?</button>
     <div id="probe-box" class="versteckt"></div>
-    <p class="klein" style="margin-top:12px">Wahrscheinlicher Wert, darunter der Bereich bei schnellerem bzw. langsamerem Abbau. Für die Fahrentscheidung zählt der ungünstige Fall. Schätzung aus einem Modell, keine Messung.</p>
+    <p class="klein" style="margin-top:12px">Wahrscheinlicher Wert für dein Profil, darunter der Bereich bei schnellerem bzw. langsamerem Abbau. Im ungünstigen Fall rechnet die App mit weniger Körperwasser, langsamerem Abbau und ohne Vorteile durch Essen. Für die Fahrentscheidung zählt der ungünstige Fall. Schätzung aus einem Modell, keine Messung.</p>
   </section>
 
   <!-- ===================== Kurve ===================== -->
@@ -583,11 +584,17 @@
   </style>
   <details class="karte rechner versteckt" id="test-karte">
     <summary class="kopf"><span class="mit-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21.5h11.6a2 2 0 0 0 1.7-3L14 9V3M7 15h10"/></svg>Testlabor</span></summary>
-    <p class="klein">Zur Einordnung: Ergebnisse des Online-Rechners promillerechner.de, einem unabhängigen Angebot Dritter ohne Verbindung zu dieser App. Die Werte wurden am 10.12.2026 von Hand mit diesen Eingaben abgefragt (180 cm, 71 kg, 38 J., Mann, Magen leer, 19–22 Uhr, 3 × 0,5 l Bier mit 5,3 %), pro Test ist eine Sache geändert. Dort können sich die Werte inzwischen geändert haben. „Max PR“ ist der dort ausgegebene Höchstwert. Das ist keine Bewertung des anderen Angebots, die Rechner nutzen unterschiedliche Annahmen. Unser Modell rechnet hier mit Abbau 0,15 ‰/h und liegt im Schnitt etwas darunter. Bei vollem Magen rechnet es mit einer stärkeren Bremswirkung des Essens, wie sie die Studien unten zeigen.</p>
+    <p class="klein">Zur Einordnung: Ergebnisse des Online-Rechners promillerechner.de, einem unabhängigen Angebot Dritter ohne Verbindung zu dieser App. Die Werte wurden am 10.12.2026 von Hand mit diesen Eingaben abgefragt (180 cm, 71 kg, 38 J., Mann, Magen leer, 19–22 Uhr, 3 × 0,5 l Bier mit 5,3 %), pro Test ist eine Sache geändert. Dort können sich die Werte inzwischen geändert haben. „Max PR“ ist der dort ausgegebene Höchstwert. Das ist keine Bewertung des anderen Angebots, die Rechner nutzen unterschiedliche Annahmen. Unser Modell rechnet hier mit Abbau 0,15 ‰/h und zeigt den wahrscheinlichen Wert. Es liegt im Schnitt darunter, vor allem bei Bier und Essen: Die Studien unten zeigen, dass Bier langsamer und nicht ganz vollständig ins Blut geht, dass Essen die Aufnahme stärker bremst und dass der Körper nach dem Essen schneller abbaut. Der ungünstige Fall, der für die Fahrt zählt, rechnet ohne diese Vorteile.</p>
     <table><thead><tr><th>Test</th><th>Max PR</th><th>Max wir</th><th>Abw.</th></tr></thead><tbody id="testlabor"></tbody></table>
     <h2 style="margin-top:18px">Fallstudien: Trinkversuche mit Blutmessung</h2>
     <p class="klein">Gemessene Spitzenwerte (Mittel der Versuchspersonen) aus veröffentlichten Studien, umgerechnet in ‰. Profile sind Studienmittel oder Annahmen, wenn die Studie keine angibt (Größe bei Kechagias, Alter bei Pepino, Kalorien bei Jones). Werte aus Atemmessungen (US-Promille) sind wie Blutwerte behandelt. Grün ±10 %, gelb ±20 %. Zu viele Treffer nur in eine Richtung wären ein Warnsignal, deshalb steht unter jeder Gruppe der Mittelwert mit Vorzeichen. Bei Essen liegt die App im Mittel über den Messwerten, rechnet also eher zu hoch als zu niedrig. Die Quellen stehen in docs/QUELLEN.md im Repository.</p>
     <table><thead><tr><th>Studie</th><th>Gemessen</th><th>Wir</th><th>Abw.</th></tr></thead><tbody id="fallstudien"></tbody></table>
+    <h2 style="margin-top:18px">Zeitpunkt der Spitze</h2>
+    <p class="klein">Wann der Höchstwert kommt, in Minuten ab Trinkbeginn (Mittel der Versuchspersonen). Grün ±10 min, gelb ±20 min.</p>
+    <table><thead><tr><th>Studie</th><th>Gemessen</th><th>Wir</th><th>Abw.</th></tr></thead><tbody id="zeitpunkt"></tbody></table>
+    <h2 style="margin-top:18px">Abbau</h2>
+    <p class="klein">Prüft die realistische Mitte gegen Studienwerte (Jones & Andersson 1996, Luger 2024, Ramchandani 2001). Der ungünstige Fall rechnet bewusst ohne diese Vorteile.</p>
+    <table><thead><tr><th>Prüfung</th><th>Studien</th><th>Wir</th><th></th></tr></thead><tbody id="abbautest"></tbody></table>
   </details>
 
   <!-- ===================== Über / Hinweise ===================== -->
@@ -906,6 +913,36 @@
   .overlay .blatt { border-radius:26px 26px 0 0; }
   .tb-abend { border-top:1px solid var(--linie); }
   .st-gross { font-family:var(--zahl); }
+
+  /* Getränk wählen: Knopf und Blatt (1.5.0) */
+  select.gw-verdeckt { display:none; }
+  .gw-knopf { display:flex; align-items:center; gap:12px; width:100%; min-height:58px; padding:9px 12px; border:none; border-radius:16px; background:var(--feld); color:var(--text); text-align:left; font:inherit; min-width:0; }
+  .gw-knopf .gw-t { flex:1; min-width:0; }
+  .gw-t b { display:block; font-size:16px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .gw-t small { display:block; font-size:12.5px; color:var(--grau); margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .gw-pfeil { color:var(--grau); font-size:22px; line-height:1; }
+  .zeile-getraenk .gw-knopf { min-height:54px; padding:8px 10px; gap:9px; }
+  .zeile-getraenk .gw-knopf .tile { width:32px; height:32px; border-radius:10px; }
+  .zeile-getraenk { grid-template-columns:1fr 54px 54px; }
+  .zeile-getraenk .gw-knopf { grid-column:1 / -1; }
+  .zeile-getraenk .mixbox, .zeile-getraenk .gr, .zeile-getraenk .eigen { grid-column:1 / -1; }
+  .zeile-getraenk .gw-t b { font-size:15px; }
+  .zeile-getraenk .gw-t small { font-size:11.5px; }
+  .gw-schritt { margin:2px 0 14px; text-align:center; }
+  .gw-raster { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .gw-kat { display:flex; flex-direction:column; align-items:flex-start; gap:4px; padding:14px; min-height:112px; border:2px solid transparent; border-radius:18px; background:var(--feld); color:var(--text); text-align:left; font:inherit; }
+  .gw-kat .tile { width:44px; height:44px; border-radius:13px; margin-bottom:6px; }
+  .gw-kat .tile .ico { width:24px; height:24px; }
+  .gw-kat b { font-size:16.5px; font-weight:700; line-height:1.2; }
+  .gw-kat small { font-size:12.5px; color:var(--grau); }
+  .gw-kat.an { border-color:var(--akzent); }
+  .gw-liste { background:var(--feld); border-radius:18px; overflow:hidden; }
+  .gw-sorte { display:flex; align-items:center; gap:10px; width:100%; min-height:56px; padding:10px 16px; border:none; background:transparent; color:var(--text); text-align:left; font:inherit; position:relative; }
+  .gw-sorte + .gw-sorte::before { content:""; position:absolute; top:0; left:16px; right:0; border-top:1px solid var(--linie); }
+  .gw-sorte .gw-t { flex:1; min-width:0; }
+  .gw-sorte .ico { color:var(--akzent); width:20px; height:20px; stroke-width:2.6; }
+  .gw-sorte.an b { color:var(--akzent); }
+  .gw-sorte:active, .gw-kat:active, .gw-knopf:active { filter:brightness(.94); }
 </style>
   <section class="karte rechner" id="abschluss-karte">
     <button id="d-neu" class="tages-ende">Abend abschließen</button>
@@ -965,11 +1002,25 @@ function watson(p) { // Watson, Liter (Frauen ohne Altersterm, siehe wasserFrau)
 function wasserFrau(p) {
   return watson(p) * (1 - 0.0013 * Math.max(0, Math.min(80, Number(p.alter) || 0) - 25));
 }
-// Mit bekanntem Körperfett: fettfreie Masse besteht zu ~73 % aus Wasser (Pace & Rathbun)
-function koerperwasser(p) {
+// Seidl, Jensen, Alt 2000 (256 Frauen, 273 Männer, gemessenes Körper- und Blutwasser, in Trinkversuchen
+// genauer als Watson). Liefert den Reduktionsfaktor r für ‰; hier in Liter Körperwasser umgerechnet,
+// damit er zur Rechnung 0,8 · A / (1,055 · Körperwasser) passt.
+function seidlR(p) {
+  const r = p.geschlecht === "w"
+    ? 0.31223 - 0.006446 * p.gewicht + 0.004466 * p.groesse
+    : 0.31608 - 0.004821 * p.gewicht + 0.004632 * p.groesse;
+  return Math.max(0.4, Math.min(0.9, r));
+}
+function seidl(p) { return seidlR(p) * p.gewicht * 0.8 / 1.055; } // ‰ = A / (r·kg) ⇔ ‰ = 0,8·A / (1,055·Wasser)
+// Körperwasser je nach Eingaben:
+// - Körperfett bekannt: fettfreie Masse besteht zu ~73 % aus Wasser (Pace & Rathbun), das ist ein echter Messwert.
+// - sonst Watson und Seidl. Beide passen bei Normalgewicht fast gleich, bei hohem BMI schätzt Watson mehr Wasser.
+//   Realistisch (Mitte) = Mittel aus beiden, vorsichtig (ungünstiger Fall) = der kleinere Wert.
+function koerperwasser(p, vorsichtig = false) {
   const kf = Number(p.koerperfett);
   if (kf >= 3 && kf <= 60) return 0.73 * p.gewicht * (1 - kf / 100);
-  return p.geschlecht === "w" ? wasserFrau(p) : watson(p);
+  const w = p.geschlecht === "w" ? wasserFrau(p) : watson(p), s = seidl(p);
+  return vorsichtig ? Math.min(w, s) : (w + s) / 2;
 }
 
 function magenWerte(f) { // zwischen den Stufen geradlinig interpolieren
@@ -999,11 +1050,19 @@ function fuellung(t, plan) {
   return Math.min(1, f);
 }
 
-// plan = { beginn, startMagen (0..1), getraenke:[{t, gramm, dauer, kaFaktor}], mahlzeiten:[{t, typ}] }
+// Realistische Mitte: Frauen bauen pro Liter Blut etwas schneller ab (Jones & Andersson 1996: +0,025;
+// Luger 2024: +0,037; Dettling: +0,019 ‰/h), Essen beschleunigt den Abbau (Ramchandani 2001: +25 bis +45 %,
+// egal welche Zusammensetzung). Im vorsichtigen Lauf (ungünstiger Fall) zählt beides nicht.
+const FRAU_BETA = 0.02;
+const ESSEN_ABBAU = 0.25; // bei halb vollem Magen und mehr volle Wirkung
+
+// anteil je Getränk: Teil, der im Blut ankommt (Bier 0,9 laut Mitchell 2014); im vorsichtigen Lauf immer 1.
+// plan = { beginn, startMagen (0..1), getraenke:[{t, gramm, dauer, kaFaktor, anteil}], mahlzeiten:[{t, typ}] }
 // Zeiten in Minuten (beliebiger Nullpunkt). Liefert {t0, c:[Promille je Minute]}.
-function simuliere(p, plan, beta, fKorr = 0, essenFaktor = 1) {
-  const umrechnung = 0.8 / (1.055 * koerperwasser(p));
-  const vmax = beta * (KM + 1);
+function simuliere(p, plan, beta, fKorr = 0, essenFaktor = 1, vorsichtig = false) {
+  const umrechnung = 0.8 / (1.055 * koerperwasser(p, vorsichtig));
+  if (!vorsichtig && p.geschlecht === "w") beta += FRAU_BETA;
+  const vmax0 = beta * (KM + 1);
   const g = plan.getraenke;
   if (!g.length) return { t0: plan.beginn, c: [0] };
   const t0 = Math.min(plan.beginn, ...g.map(x => x.t));
@@ -1014,13 +1073,16 @@ function simuliere(p, plan, beta, fKorr = 0, essenFaktor = 1) {
   for (let t = t0; t < letzteZufuhr + 72 * 60; t++) {
     let zufuhr = 0, kaSumme = 0;
     for (const d of g) {
-      if (t >= d.t && t < d.t + d.dauer) { const z = d.gramm / d.dauer; zufuhr += z; kaSumme += z * d.kaFaktor; if (d.stark) imMagenStark += z; }
+      if (t >= d.t && t < d.t + d.dauer) { const z = d.gramm * (vorsichtig ? 1 : (d.anteil || 1)) / d.dauer; zufuhr += z; kaSumme += z * d.kaFaktor; if (d.stark) imMagenStark += z; }
     }
     // Getränkeart wirkt als gewichteter Mittelwert auf die Aufnahmegeschwindigkeit
     kaGewicht = (kaGewicht * imMagen + kaSumme) / Math.max(1e-9, imMagen + zufuhr) || 1;
     imMagen += zufuhr;
-    const m = magenWerte(fuellung(t, plan) * essenFaktor);
-    const rate = m.ka * kaGewicht / 60;
+    const voll = fuellung(t, plan);
+    const m = magenWerte(voll * essenFaktor);
+    const vmax = vorsichtig ? vmax0 : vmax0 * (1 + ESSEN_ABBAU * Math.min(1, voll / 0.5));
+    // Getränkeart wirkt vor allem bei leerem Magen (Messungen nüchtern); mit Essen bestimmt der Magen das Tempo
+    const rate = m.ka * (1 + (kaGewicht - 1) * (1 - Math.min(1, voll * essenFaktor))) / 60;
     const insBlut = imMagen * rate, insStark = imMagenStark * rate;
     imMagen -= insBlut; imMagenStark -= insStark;
     const F = Math.min(1, m.F + fKorr);
@@ -1040,8 +1102,9 @@ function simuliereBereich(p, plan, beta) {
   return {
     mitte: simuliere(p, plan, beta),
     tief:  simuliere(p, plan, beta + BAND_BETA, -BAND_F),
-    // ungünstig: langsamer Abbau, mehr kommt im Blut an, und Essen bremst nur halb so stark (Streuung zwischen Menschen ist groß)
-    hoch:  simuliere(p, plan, Math.max(0.08, beta - BAND_BETA_LANGSAM), +BAND_F, ESSEN_UNGUENSTIG),
+    // ungünstig: langsamer Abbau, mehr kommt im Blut an, Essen bremst nur halb so stark, kleineres Körperwasser,
+    // kein Frauen- und kein Essensbonus beim Abbau (Streuung zwischen Menschen ist groß)
+    hoch:  simuliere(p, plan, Math.max(0.08, beta - BAND_BETA_LANGSAM), +BAND_F, ESSEN_UNGUENSTIG, true),
   };
 }
 
@@ -1055,7 +1118,7 @@ function unterAb(k, schwelle) {
 }
 
 if (typeof module !== "undefined") module.exports = {
-  MAGEN_STUFEN, SKALA, MAHLZEITEN, GEWOHNHEIT, koerperwasser, watson, magenWerte, fuellung,
+  MAGEN_STUFEN, SKALA, MAHLZEITEN, GEWOHNHEIT, koerperwasser, watson, seidl, seidlR, magenWerte, fuellung,
   simuliere, simuliereBereich, wertBei, maximum, unterAb,
 };
 
@@ -1065,18 +1128,19 @@ if (typeof module !== "undefined") module.exports = {
      JAVASCRIPT TEIL B: DATEN (Getränke, Tempo, Texte)
      ===================================================================== -->
 <script>
-// Getränkekatalog: ml, Alkohol %, Standard-Trinktempo, kaFaktor (wie schnell ins Blut, 1 = normal)
+// Getränkekatalog: ml, Alkohol %, Standard-Trinktempo, kaFaktor (wie schnell ins Blut, 1 = normal),
+// anteil (Teil, der im Blut ankommt; Bier 0,9 und langsamer laut Mitchell 2014)
 const GETRAENKE = { // eine Zeile pro Sorte, ml = Standardglas (änderbar)
   // Bier
-  pils05:     { gruppe: "Bier", name: "Pils",            ml: 500, pct: 4.8, tempo: "normal", ka: 0.9 },
-  export05:   { gruppe: "Bier", name: "Export/Helles",   ml: 500, pct: 5.2, tempo: "normal", ka: 0.9 },
-  weizen05:   { gruppe: "Bier", name: "Weizen",          ml: 500, pct: 5.4, tempo: "normal", ka: 0.9 },
-  schwarz05:  { gruppe: "Bier", name: "Schwarzbier",     ml: 500, pct: 4.9, tempo: "normal", ka: 0.9 },
-  koelsch02:  { gruppe: "Bier", name: "Kölsch",          ml: 200, pct: 4.8, tempo: "zuegig", ka: 0.9 },
-  mass:       { gruppe: "Bier", name: "Festbier/Märzen", ml: 1000, pct: 6.0, tempo: "gemuetlich", ka: 0.9 },
-  bock05:     { gruppe: "Bier", name: "Bockbier",        ml: 500, pct: 7.0, tempo: "normal", ka: 0.9 },
-  dbock05:    { gruppe: "Bier", name: "Doppelbock",      ml: 500, pct: 7.5, tempo: "gemuetlich", ka: 0.9 },
-  radler05:   { gruppe: "Bier", name: "Radler",          ml: 500, pct: 2.5, tempo: "normal" },
+  pils05:     { gruppe: "Bier", name: "Pils",            ml: 500, pct: 4.8, tempo: "normal", ka: 0.7, anteil: 0.9 },
+  export05:   { gruppe: "Bier", name: "Export/Helles",   ml: 500, pct: 5.2, tempo: "normal", ka: 0.7, anteil: 0.9 },
+  weizen05:   { gruppe: "Bier", name: "Weizen",          ml: 500, pct: 5.4, tempo: "normal", ka: 0.7, anteil: 0.9 },
+  schwarz05:  { gruppe: "Bier", name: "Schwarzbier",     ml: 500, pct: 4.9, tempo: "normal", ka: 0.7, anteil: 0.9 },
+  koelsch02:  { gruppe: "Bier", name: "Kölsch",          ml: 200, pct: 4.8, tempo: "zuegig", ka: 0.7, anteil: 0.9 },
+  mass:       { gruppe: "Bier", name: "Festbier/Märzen", ml: 1000, pct: 6.0, tempo: "gemuetlich", ka: 0.7, anteil: 0.9 },
+  bock05:     { gruppe: "Bier", name: "Bockbier",        ml: 500, pct: 7.0, tempo: "normal", ka: 0.7, anteil: 0.9 },
+  dbock05:    { gruppe: "Bier", name: "Doppelbock",      ml: 500, pct: 7.5, tempo: "gemuetlich", ka: 0.7, anteil: 0.9 },
+  radler05:   { gruppe: "Bier", name: "Radler",          ml: 500, pct: 2.5, tempo: "normal", ka: 0.7, anteil: 0.9 },
   cider:      { gruppe: "Bier", name: "Cider",           ml: 330, pct: 5.0, tempo: "normal", ka: 1.1 },
   alkfrei05:  { gruppe: "Bier", name: "Alkoholfrei",     ml: 500, pct: 0.5, tempo: "normal" },
   // Wein & Co
@@ -1104,7 +1168,7 @@ const GETRAENKE = { // eine Zeile pro Sorte, ml = Standardglas (änderbar)
   eierlikoer: { gruppe: "Schnaps & Likör", name: "Eierlikör",    ml: 20, pct: 20, tempo: "ex", ka: 1.1 },
   cremelik4:  { gruppe: "Schnaps & Likör", name: "Sahnelikör",   ml: 40, pct: 17, tempo: "zuegig" },
   // frei
-  mix:        { gruppe: "Longdrinks & Spritz", name: "🍹 Selbst mixen …", ml: 240, pct: 6.7, tempo: "normal" },
+  mix:        { gruppe: "Longdrinks & Spritz", name: "Selbst mixen …", ml: 240, pct: 6.7, tempo: "normal" },
   eigen:      { gruppe: "Sonstiges", name: "Eigenes Getränk …", ml: 330, pct: 5, tempo: "normal" },
 };
 const katalogGetraenk = id => id !== "eigen" && id !== "mix";
@@ -1687,6 +1751,77 @@ fuelleSelect($("e-typ"), Object.entries(MAHLZEITEN).map(([k, v]) => [k, v.name])
 $("e-typ").value = "mahlzeit";
 $("g-art").innerHTML = getraenkOptionen();
 
+// ---------- Getränk wählen: erst Kategorie, dann Sorte (Blatt von unten) ----------
+// Die <select>-Felder bleiben als Datenträger, davor sitzt ein großer Knopf, der das Blatt öffnet.
+const GW_SYMBOL = { "Bier": "bier", "Wein & Co": "wein", "Longdrinks & Spritz": "long", "Cocktails": "cocktail", "Schnaps & Likör": "schnaps", "Sonstiges": "becher" };
+const GW_KURZ = { "Sonstiges": "Eigenes" };
+let gwSelect = null;
+function gwGruppen(sel) {
+  const gr = [];
+  sel.querySelectorAll("optgroup").forEach(og => gr.push({ name: og.label, ids: [...og.querySelectorAll("option")].map(o => o.value) }));
+  return gr;
+}
+function gwInfo(id) {
+  const g = GETRAENKE[id] || {};
+  if (!katalogGetraenk(id)) return id === "mix" ? "eigene Mischung" : "Menge und % selbst eingeben";
+  return (g.rezept ? "≈ " + Math.round(g.pct) : String(g.pct).replace(".", ",")) + " % · " + (g.ml >= 1000 ? komma(g.ml / 1000, 1) + " l" : g.ml + " ml");
+}
+function gwKnopfText(sel) {
+  const id = sel.value, g = GETRAENKE[id];
+  if (!g) return "Getränk wählen";
+  return `<span class="tile t-${GW_SYMBOL[g.gruppe] || "becher"}">${GLAS[GW_SYMBOL[g.gruppe] || "becher"]}</span><span class="gw-t"><b>${g.name}</b><small>${g.gruppe} · ${gwInfo(id)}</small></span><span class="gw-pfeil">›</span>`;
+}
+function gwAlle() {
+  document.querySelectorAll("#g-art, #nt-art, #s-zeilen select[data-feld=id]").forEach(sel => {
+    let k = sel.nextElementSibling;
+    if (!k || !k.classList.contains("gw-knopf")) {
+      k = document.createElement("button"); k.type = "button"; k.className = "gw-knopf";
+      sel.after(k); sel.classList.add("gw-verdeckt"); sel.tabIndex = -1;
+      k.addEventListener("click", () => gwOeffnen(sel));
+      if (sel.id) { const l = document.querySelector(`label[for="${sel.id}"]`); if (l) l.htmlFor = ""; }
+    }
+    k.innerHTML = gwKnopfText(sel);
+    k.setAttribute("aria-label", "Getränk: " + ((GETRAENKE[sel.value] || {}).name || "wählen") + ", ändern");
+  });
+}
+function gwOeffnen(sel) {
+  gwSelect = sel; gwKategorien();
+  $("overlay-gw").classList.remove("versteckt");
+}
+function gwZu() { $("overlay-gw").classList.add("versteckt"); gwSelect = null; }
+function gwKategorien() {
+  const akt = (GETRAENKE[gwSelect.value] || {}).gruppe;
+  const html = gwGruppen(gwSelect).map((g, i) => `<button type="button" class="gw-kat ${g.name === akt ? "an" : ""}" data-gw-kat="${i}">
+      <span class="tile t-${GW_SYMBOL[g.name] || "becher"}">${GLAS[GW_SYMBOL[g.name] || "becher"]}</span>
+      <b>${GW_KURZ[g.name] || g.name}</b><small>${g.ids.length === 1 ? "selbst eingeben" : g.ids.length + " Sorten"}</small></button>`).join("");
+  $("gw-blatt").innerHTML = `<div class="einst-kopf"><span></span><h2>Getränk wählen</h2><button class="wahl" type="button" data-gw-zu>Fertig</button></div>
+    <p class="klein gw-schritt">Schritt 1 von 2: Was für ein Getränk?</p><div class="gw-raster">${html}</div>`;
+  $("gw-blatt").querySelectorAll("[data-gw-kat]").forEach(b => b.addEventListener("click", () => {
+    const g = gwGruppen(gwSelect)[Number(b.dataset.gwKat)];
+    if (g.ids.length === 1) gwWaehle(g.ids[0]); else gwSorten(g);
+  }));
+  $("gw-blatt").querySelector("[data-gw-zu]").addEventListener("click", gwZu);
+}
+function gwSorten(g) {
+  const html = g.ids.map(id => `<button type="button" class="gw-sorte ${id === gwSelect.value ? "an" : ""}" data-gw-id="${id}">
+      <span class="gw-t"><b>${GETRAENKE[id].name}</b><small>${gwInfo(id)}</small></span>${id === gwSelect.value ? ICON.haken : ""}</button>`).join("");
+  $("gw-blatt").innerHTML = `<div class="einst-kopf"><button class="wahl" type="button" data-gw-zurueck>‹ Zurück</button><h2>${g.name}</h2><button class="wahl" type="button" data-gw-zu>Fertig</button></div>
+    <p class="klein gw-schritt">Schritt 2 von 2: Welche Sorte?</p><div class="gw-liste">${html}</div>`;
+  $("gw-blatt").querySelectorAll("[data-gw-id]").forEach(b => b.addEventListener("click", () => gwWaehle(b.dataset.gwId)));
+  $("gw-blatt").querySelector("[data-gw-zurueck]").addEventListener("click", gwKategorien);
+  $("gw-blatt").querySelector("[data-gw-zu]").addEventListener("click", gwZu);
+  $("gw-blatt").scrollTop = 0;
+}
+function gwWaehle(id) {
+  const sel = gwSelect; gwZu();
+  if (!sel) return;
+  const neu = sel.value !== id;
+  sel.value = id;
+  if (neu) sel.dispatchEvent(new Event("change", { bubbles: true }));
+  gwAlle();
+}
+$("overlay-gw").addEventListener("click", e => { if (e.target.id === "overlay-gw") gwZu(); });
+
 // ---------- Mehrere Personen auf einem Gerät ----------
 const PERSON_FELDER = ["profil", "tagebuch", "mixe", "schnell", "detail", "fahrt"];
 function personSpeichern() { // aktuelle Person in ihren Merkplatz legen
@@ -1914,7 +2049,7 @@ function schnellPlan(zeilen = zustand.schnell.zeilen) {
   const abstand = (e - s) / Math.max(1, liste.length);
   return {
     beginn: s, startMagen: SKALA[zustand.schnell.magen], mahlzeiten: [],
-    getraenke: liste.map((g, i) => ({ t: Math.round(s + i * abstand), gramm: gramm(g), dauer: Math.max(1, Math.round(abstand)), kaFaktor: g.ka || 1, stark: g.pct >= 15 })),
+    getraenke: liste.map((g, i) => ({ t: Math.round(s + i * abstand), gramm: gramm(g), dauer: Math.max(1, Math.round(abstand)), kaFaktor: g.ka || 1, anteil: g.anteil || 1, stark: g.pct >= 15 })),
   };
 }
 
@@ -1948,7 +2083,7 @@ let panelGroesse = null;
 // Im Getränke-Panel: Eigen- bzw. Mix-Felder ein-/ausblenden
 let panelMix = normMix();
 function panelSonderfelder() {
-  const art = $("g-art").value;
+  const art = $("g-art").value; gwAlle();
   $("g-eigen").classList.toggle("versteckt", art !== "eigen");
   $("g-mix").classList.toggle("versteckt", art !== "mix");
   $("g-groesse").classList.toggle("versteckt", !katalogGetraenk(art));
@@ -2118,7 +2253,7 @@ function detailPlan(eintraege = zustand.detail.eintraege) {
   return {
     beginn, startMagen: SKALA[zustand.detail.magen] || 0, // "auto": nur das eingetragene Essen zählt
     mahlzeiten: m.map(e => e.teile ? Object.assign({ t: e.ts }, essenWirkung(e.teile)) : { t: e.ts, typ: e.typ }),
-    getraenke: g.map(e => { const k = getraenkInfo(e); return { t: e.ts, gramm: gramm(k), dauer: TEMPO[e.tempo].min, kaFaktor: k.ka || 1, stark: k.pct >= 15 }; }),
+    getraenke: g.map(e => { const k = getraenkInfo(e); return { t: e.ts, gramm: gramm(k), dauer: TEMPO[e.tempo].min, kaFaktor: k.ka || 1, anteil: k.anteil || 1, stark: k.pct >= 15 }; }),
   };
 }
 
@@ -2393,6 +2528,7 @@ function zeichne() {
   $("s-magen-info").textContent = MAGEN_TEXT[zustand.schnell.magen][1];
   zeichneSchnellZeilen();
   zeichneDetailListe();
+  gwAlle();
   if (eingabe || istErg) zeichneErgebnis();
 }
 
@@ -2583,7 +2719,7 @@ function ntOeffnen(an) {
   $("nt-box").classList.toggle("versteckt", !an); $("nt-auf").classList.toggle("versteckt", an);
   if (!an) return;
   ntZeilen = []; $("nt-fehler").textContent = ""; $("nt-notiz").value = ""; $("nt-anz").value = 1; $("nt-magen").value = "leer";
-  const g = new Date(Date.now() - 86400000); $("nt-datum").value = isoTag(g); $("nt-art").value = "pils05"; $("nt-eigen").classList.add("versteckt");
+  const g = new Date(Date.now() - 86400000); $("nt-datum").value = isoTag(g); $("nt-art").value = "pils05"; $("nt-eigen").classList.add("versteckt"); gwAlle();
   ntListe();
 }
 $("nt-auf").addEventListener("click", () => ntOeffnen(true));
@@ -2663,8 +2799,8 @@ function protokollBauen() {
     <h2>Einzelne Abende</h2>
     <table class="dr-tab"><thead><tr><th>Datum, Zeit</th><th>Getränke</th><th class="r">Alkohol (g)</th><th class="r">Std.-Getr.*</th><th class="r">max. ‰ (geschätzt)</th><th>Notiz</th></tr></thead><tbody>${zeilen}</tbody></table>
     <p class="dr-fuss">* 1 Standardgetränk = 10 g reiner Alkohol. Alkohol in Gramm = Menge × Vol-% × 0,8, aus den eingetragenen Getränken.<br>
-    Die Promillewerte sind Schätzungen eines Rechenmodells (Widmark/Watson), keine Messwerte. Die Angaben stammen aus den eigenen Einträgen der Person. Es sind nur im Tagebuch abgeschlossene Abende enthalten. Tage ohne Eintrag sind nicht automatisch trinkfrei, falls nicht alles erfasst wurde. Kein ärztliches oder rechtliches Dokument.<br>
-    Erstellt mit dem Promillerechner, Version 1.4.0.</p>
+    Die Promillewerte sind Schätzungen eines Rechenmodells (Widmark/Watson/Seidl), keine Messwerte. Die Angaben stammen aus den eigenen Einträgen der Person. Es sind nur im Tagebuch abgeschlossene Abende enthalten. Tage ohne Eintrag sind nicht automatisch trinkfrei, falls nicht alles erfasst wurde. Kein ärztliches oder rechtliches Dokument.<br>
+    Erstellt mit dem Promillerechner, Version 1.6.0.</p>
   </div>`;
 }
 function protokollDrucken() {
@@ -2740,7 +2876,7 @@ $("sich-text-laden").addEventListener("click", () => sicherungPruefen($("import-
 // ---------- Testlabor ----------
 (function testlabor() {
   const B = { groesse: 180, gewicht: 71, alter: 38, geschlecht: "m" }; // promillerechner.de rechnet mit ganzen kg
-  const BIER = [500, 5.3, 0.9], B33 = [330, 5.3, 0.9], WEIN = [200, 12.5, 1], S2 = [20, 40, 0.9], S4 = [40, 40, 0.9];
+  const BIER = [500, 5.3, 0.7, 0.9], B33 = [330, 5.3, 0.7, 0.9], WEIN = [200, 12.5, 1], S2 = [20, 40, 0.9], S4 = [40, 40, 0.9];
   // Vergleichswerte promillerechner.de (Dritter, Stand 10.12.2026): Name, Profil-Änderung, Magen, Trinkende (Min., Beginn 19:00), Getränke, Max laut PR
   const PR = [
     ["Basis: 3 Bier 19–22", {}, "leer", 1320, [[3, BIER]], 0.77], ["Magen ¼", {}, "q14", 1320, [[3, BIER]], 0.74], ["Magen ½", {}, "q12", 1320, [[3, BIER]], 0.70],
@@ -2763,7 +2899,7 @@ $("sich-text-laden").addEventListener("click", () => sicherungPruefen($("import-
   const G1 = "Nüchtern, Männer", G2 = "Alter und Geschlecht (30 g in 15 Min., Atemmessung)", G3 = "Frauen, nüchtern", G4 = "Mit Essen davor";
   const W = { geschlecht: "w" };
   const STUDIEN = [
-    [G1, "Mitchell 2014: Bier 5 %", { groesse: 178, gewicht: 82.7, alter: 38 }, 0.5, 20, 5.1, 0.9, null, 0.503],
+    [G1, "Mitchell 2014: Bier 5 %", { groesse: 178, gewicht: 82.7, alter: 38 }, 0.5, 20, 5.1, 0.7, null, 0.503, 0.9],
     [G1, "Mitchell 2014: Wein 12,5 %", { groesse: 178, gewicht: 82.7, alter: 38 }, 0.5, 20, 12.5, 1, null, 0.617],
     [G1, "Mitchell 2014: Wodka-Tonic", { groesse: 178, gewicht: 82.7, alter: 38 }, 0.5, 20, 20, 1.2, null, 0.774],
     [G1, "Jones 1991: 0,8 g/kg Cocktail", { groesse: 178, gewicht: 78, alter: 40 }, 0.8, 30, 22, 1.05, null, 0.970],
@@ -2795,23 +2931,52 @@ $("sich-text-laden").addEventListener("click", () => sicherungPruefen($("import-
   const prZeilen = PR.map(([name, aend, magen, ende, getr, soll]) => {
     const liste = []; getr.forEach(([n, d]) => { for (let i = 0; i < n; i++) liste.push(d); });
     const ab = (ende - 1140) / liste.length;
-    const g = liste.map(([ml, pct, ka], i) => ({ t: 1140 + i * ab, gramm: ml * pct / 100 * 0.8, dauer: Math.min(30, ab), kaFaktor: ka, stark: pct >= 15 }));
+    const g = liste.map(([ml, pct, ka, anteil], i) => ({ t: 1140 + i * ab, gramm: ml * pct / 100 * 0.8, dauer: Math.min(30, ab), kaFaktor: ka, anteil: anteil || 1, stark: pct >= 15 }));
     const ist = maximum(simuliere(Object.assign({}, B, aend), { beginn: 1140, startMagen: SKALA[magen], getraenke: g, mahlzeiten: [] }, 0.15)).c;
     return zeile(name, soll, ist);
   });
-  const stZeilen = STUDIEN.map(([gruppe, name, p, gkg, dauer, pct, ka, essen, gl]) => {
+  const studienKurve = (p, gkg, dauer, pct, ka, essen, anteil, beta = 0.15) => {
     const prof = Object.assign({ geschlecht: "m" }, p), gramm = gkg * prof.gewicht, g = [];
-    for (let i = 0; i < 6; i++) g.push({ t: 600 + i * dauer / 6, gramm: gramm / 6, dauer: dauer / 6, kaFaktor: ka, stark: pct >= 15 });
+    for (let i = 0; i < 6; i++) g.push({ t: 600 + i * dauer / 6, gramm: gramm / 6, dauer: dauer / 6, kaFaktor: ka, anteil: anteil || 1, stark: pct >= 15 });
     const meal = essen ? [Object.assign({ t: 600 - essen.vor }, essenFormel(essen.kcal))] : [];
-    const ist = maximum(simuliere(prof, { beginn: 600, startMagen: 0, getraenke: g, mahlzeiten: meal }, 0.15)).c;
-    return Object.assign(zeile(name, gl / 1.055, ist), { gruppe });
+    return simuliere(prof, { beginn: 600, startMagen: 0, getraenke: g, mahlzeiten: meal }, beta);
+  };
+  const stZeilen = STUDIEN.map(([gruppe, name, p, gkg, dauer, pct, ka, essen, gl, anteil]) =>
+    Object.assign(zeile(name, gl / 1.055, maximum(studienKurve(p, gkg, dauer, pct, ka, essen, anteil)).c), { gruppe }));
+  // Zeitpunkt der Spitze (Minuten ab Trinkbeginn): Mitchell 2014 (Mittel 62/54/36), Klockhoff 2002 (30)
+  const MITCH = { groesse: 178, gewicht: 82.7, alter: 38 };
+  const ZEIT = [
+    ["Mitchell 2014: Bier", MITCH, 0.5, 20, 5.1, 0.7, null, 0.9, 62], ["Mitchell 2014: Wein", MITCH, 0.5, 20, 12.5, 1, null, 1, 54],
+    ["Mitchell 2014: Wodka-Tonic", MITCH, 0.5, 20, 20, 1.2, null, 1, 36],
+    ["Klockhoff 2002: Frauen, 95 %", Object.assign({ groesse: 166, gewicht: 78.1, alter: 40 }, W), 0.3, 5, 95, 0.9, null, 1, 30],
+  ];
+  const zeitZeilen = ZEIT.map(([name, p, gkg, dauer, pct, ka, essen, anteil, soll]) => {
+    const k = studienKurve(p, gkg, dauer, pct, ka, essen, anteil), ist = maximum(k).t - 600, d = ist - soll;
+    const f = Math.abs(d) <= 10 ? "var(--gruen)" : Math.abs(d) <= 20 ? "var(--gelb)" : "var(--rot)";
+    return `<tr><td>${name}</td><td>${soll} min</td><td>${ist} min</td><td style="color:${f};font-weight:600">${d > 0 ? "+" : ""}${d} min</td></tr>`;
   });
+  // Abbau-Prüfungen: Frauen schneller (Jones & Andersson 1996, Luger 2024), Essen beschleunigt (Ramchandani 2001)
+  const abbau = (p, essen) => { // mittlerer Abbau in ‰/h zwischen 1,0 und 0,4 ‰ nach 0,8 g/kg in 30 min
+    const k = studienKurve(p, 0.8, 30, 20, 1, essen, 1), m = maximum(k);
+    let t1 = null, t2 = null;
+    for (let t = m.t; t < k.t0 + k.c.length; t++) { const c = wertBei(k, t); if (t1 === null && c <= 0.8) t1 = t; if (c <= 0.4) { t2 = t; break; } }
+    return t1 !== null && t2 !== null ? 0.4 / ((t2 - t1) / 60) : NaN;
+  };
+  const PM = { groesse: 178, gewicht: 75, alter: 30 }, PW = { geschlecht: "w", groesse: 166, gewicht: 62, alter: 30 };
+  const bM = abbau(PM, null), bW = abbau(PW, null), bE = abbau(PM, { kcal: 600, vor: 30 });
+  const pruef = (name, soll, ok, wert) => `<tr><td>${name}</td><td>${soll}</td><td>${wert}</td><td style="color:${ok ? "var(--gruen)" : "var(--rot)"};font-weight:600">${ok ? "ok" : "nein"}</td></tr>`;
+  const abbauZeilen = [
+    pruef("Frau baut schneller ab als Mann", "+0,015 bis +0,04 ‰/h", bW - bM >= 0.015 && bW - bM <= 0.04, (bW - bM >= 0 ? "+" : "") + komma(bW - bM, 3)),
+    pruef("Mit Essen schnellerer Abbau", "+10 bis +45 %", bE / bM >= 1.1 && bE / bM <= 1.45, "+" + Math.round((bE / bM - 1) * 100) + " %"),
+  ];
   const gruppenHtml = [G1, G2, G3, G4].map(gr => {
     const z = stZeilen.filter(x => x.gruppe === gr);
     return `<tr><td colspan="4" style="padding-top:12px;color:var(--grau);font-size:12px;text-transform:uppercase;letter-spacing:.04em">${gr}</td></tr>` + z.map(x => x.html).join("") + mittel(z, "Mittel");
   }).join("");
   $("testlabor").innerHTML = prZeilen.map(z => z.html).join("") + mittel(prZeilen, "Mittel");
   $("fallstudien").innerHTML = gruppenHtml + mittel(stZeilen, "Alle Studienfälle");
+  $("zeitpunkt").innerHTML = zeitZeilen.join("");
+  $("abbautest").innerHTML = abbauZeilen.join("");
 })();
 
 // ---------- Start ----------

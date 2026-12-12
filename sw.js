@@ -1,6 +1,6 @@
 // Offline-Speicher: hält die Seite nach dem ersten Laden auf dem Gerät.
 // Bei jeder neuen Version ändert build.js die Versionsnummer, dann wird neu geladen.
-const VERSION = "vad3dd28720";
+const VERSION = "v09c8e16cd2";
 const DATEIEN = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(DATEIEN)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => {

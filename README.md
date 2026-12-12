@@ -28,7 +28,17 @@ Ein Promillerechner als einzelne Webseite (HTML, CSS, JavaScript), gedacht fürs
 
 ## Änderungen
 
-Aktuelle Version: **1.4.0**. Gezählt wird ab hier: Fehlerkorrekturen 1.0.x, neue Funktionen 1.x.0, große Umbauten 2.0. Die Einträge davor (11.12. und 12.12.) sind die Vorgeschichte.
+Aktuelle Version: **1.6.0**. Gezählt wird ab hier: Fehlerkorrekturen 1.0.x, neue Funktionen 1.x.0, große Umbauten 2.0. Die Einträge davor (11.12. und 12.12.) sind die Vorgeschichte.
+
+**1.6.0 (12.12.2026)**
+- **Rechnung an Studien geschärft**, der wahrscheinliche Wert ist jetzt realistischer fürs eigene Profil: Körperwasser als Mittel aus Watson und Seidl (bei hohem BMI deutlich genauer), Frauen bauen etwas schneller ab, Essen beschleunigt den Abbau bis +25 %, Bier geht langsamer ins Blut und kommt zu 90 % an. Die Getränkeart wirkt vor allem bei leerem Magen
+- Der **ungünstige Fall** bleibt vorsichtig: kleineres Körperwasser, kein Frauen- oder Essensvorteil beim Abbau, Bier zu 100 %. Bei hohem BMI wird er strenger
+- **Testlabor**: neue Prüfungen zum Zeitpunkt der Spitze (Mitchell 2014, Klockhoff 2002) und zum Abbau (Frauen, Essen). Studienfälle im Mittel −1 % ±10 % statt +3 % ±13 %
+- Quellen (Seidl 2000, Maskell 2019, Ramchandani 2001, Jones & Andersson 1996, Dettling, Luger 2024 u. a.), Kurzanleitung und Rechtliches angepasst
+
+**1.5.0 (12.12.2026)**
+- **Getränk wählen in zwei Schritten**: Ein Tipp aufs Getränkefeld öffnet ein Blatt mit großen Kategorie-Kacheln (Bier, Wein & Co, Longdrinks & Spritz, Cocktails, Schnaps & Likör, Eigenes), danach die Liste der Sorten mit % und Menge. Gilt im Detailmodus, im Schnellmodus und beim Nachtragen
+- Kurzanleitung angepasst
 
 **1.4.0 (12.12.2026)**
 - **Neue Optik** im iOS-Stil, alle Funktionen bleiben: einheitliche Strich-Icons statt Emojis, großer Titel je Reiter, schwebende Tab-Leiste aus Milchglas, neutralere Farben (Hell auf iOS-Grau, Dunkel auf echtem Schwarz), runde Ziffern für die Werte
