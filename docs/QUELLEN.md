@@ -4,7 +4,7 @@ Die Studienfälle im Testlabor der App stammen aus diesen Arbeiten. Werte sind v
 
 ## Nüchtern, Männer, schnelle Gabe
 - Mitchell et al. 2014, Alcohol Clin Exp Res: Bier und Spirituosen, Spitzenwerte nach Gewicht und Getränk. Bier-Aufnahme etwas langsamer als bei Spirituosen, daher `ka` 0,9 für Biere im Modell.
-- Jones 1991 / 1997 / 2010: Konzentrationsverläufe nach Whisky, Bier, Wein, mit und ohne Mahlzeit. Mittlerer Abbau etwa 0,15 g/L/h (Streuung 0,10-0,25). Hinweis: Die Zuordnung Jones 1991 „0,8 g/kg Cocktail“ im Testlabor ist nicht vollständig geprüft.
+- Jones 1991 / 1997 / 2010: Konzentrationsverläufe nach Whisky, Bier, Wein, mit und ohne Mahlzeit. Mittlerer Abbau etwa 0,15 g/L/h (Streuung 0,10-0,25). Jones, Jonsson, Neri 1991, J Forensic Sci 36:376: Männer, 0,8 g/kg Ethanol mit Orangensaft verdünnt, in 30 Minuten getrunken (laut Abstract), Spitzenwert im Mittel nach dem Trinkende; Profil im Testlabor ist eine Annahme.
 - Klockhoff et al. 2002: 12 Frauen, Mittel 40 Jahre, 78 kg, 1,66 m, 0,30 g/kg als 95-%-Bolus, nüchtern: Cmax 0,577 g/L, tmax 30 min, Abbau 0,139 g/L/h.
 
 ## Alter und Geschlecht
@@ -24,8 +24,8 @@ Die Studienfälle im Testlabor der App stammen aus diesen Arbeiten. Werte sind v
 - Marczinski und Fillmore: Diät-Mixer geben etwa 18 % höhere Spitzen als zuckerhaltige.
 - Roberts und Robinson 2007; Ridout et al. 2003: Kohlensäure beschleunigt die Aufnahme, bei Sekt nur kurz. Im Modell `ka` 1,1-1,2.
 
-## Vorbild promillerechner.de
-Das Testlabor vergleicht außerdem mit Werten von promillerechner.de. Bei vollem Magen liegt dieses Modell bewusst deutlich darunter, weil die Studien oben eine stärkere Bremswirkung zeigen. Für „sicher ab“ wird der Essenseffekt halbiert.
+## Vergleichswerte eines Drittanbieters
+Das Testlabor stellt zur Einordnung einige Ausgabewerte des Online-Rechners promillerechner.de daneben. Sie wurden am 10.12.2026 von Hand mit den im Testlabor genannten Eingaben abgefragt. Es wurden keine Texte, Grafiken, Quelltexte oder Datenbestände von dort übernommen, und es besteht keine Verbindung zu dem Angebot. Die Werte können sich dort inzwischen geändert haben, und es ist keine Bewertung. Bei vollem Magen rechnet dieses Modell mit einer stärkeren Bremswirkung des Essens, weil die Studien oben das zeigen. Für „sicher ab“ wird der Essenseffekt halbiert.
 
 ## Bekannte Schwächen
 - Die Streuung zwischen Personen ist größer als jeder Modellfehler, die Studienfälle sind Mittelwerte.

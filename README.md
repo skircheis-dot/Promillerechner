@@ -2,7 +2,7 @@
 
 Ein Promillerechner als einzelne Webseite (HTML, CSS, JavaScript), gedacht fürs Handy. Er schätzt den Blutalkohol über den Abend und sagt, ab wann man voraussichtlich wieder bei 0,0 ‰ ist.
 
-> **Nur eine Schätzung.** Der Rechner ersetzt keinen Atem- oder Bluttest. Ob du fahren darfst, kann er nicht sagen. Im Zweifel: nicht fahren.
+> **Nur eine Schätzung.** Der Rechner ersetzt keinen Atem- oder Bluttest. Ob du fahren darfst, kann er nicht sagen. Im Zweifel: nicht fahren. Haftung, Datenschutz und Marken: siehe [Rechtliches](#rechtliches).
 
 ## Was er kann
 
@@ -14,7 +14,7 @@ Ein Promillerechner als einzelne Webseite (HTML, CSS, JavaScript), gedacht fürs
 - **Mehrere Personen** auf einem Gerät: jede mit eigenem Profil, Tagebuch und Mischungen (alles lokal im Browser)
 - **Tagebuch** für abgeschlossene Abende, mit Sicherung als Datei
 - **Speicherort wählbar**: nur auf dem Gerät, in Dropbox oder in Google Drive (App-Ordner im eigenen Konto, kein Server). Beim ersten Start fragt ein Fenster danach und anschließend nach deinem Profil. Das **Profil** (Größe, Gewicht, Alter, Gewohnheit, Personen) und der Speicherort liegen unter ⚙️ Einstellungen, dort steht auch das Standardprofil für neue Personen. Einrichtung: [docs/CLOUD.md](docs/CLOUD.md)
-- **Testlabor**: Vergleich mit promillerechner.de und mit über 20 Studienfällen (Männer, Frauen, Alter, Essen). Quellen: [docs/QUELLEN.md](docs/QUELLEN.md)
+- **Testlabor**: Einordnung gegen Abfragewerte eines Drittanbieters (promillerechner.de, Stand 10.12.2026, keine Verbindung) und gegen über 20 Studienfälle (Männer, Frauen, Alter, Essen). Quellen: [docs/QUELLEN.md](docs/QUELLEN.md)
 
 ## Modell, kurz
 
@@ -25,6 +25,13 @@ Ein Promillerechner als einzelne Webseite (HTML, CSS, JavaScript), gedacht fürs
 - Abbaurate nach Trinkgewohnheit (0,13–0,16 ‰/h). Die Gewohnheit passt sich automatisch an: gleitende Wochenmenge aus dem Tagebuch (Zeitkonstante 2 Wochen, angelehnt an den Rückgang des Enzyms CYP2E1), nach unten begrenzt auf „selten“. „Sicher ab“ rechnet bewusst vorsichtig
 
 ## Änderungen
+
+**12.12.2026 (abends)**
+- Einstellungen als Kategorienliste: **Kurzanleitung** mit Beispielen, Profil, Darstellung (Hell/Dunkel/Auto, Textgröße, Startseite), Speicher & Backup (aus dem Tagebuch hierher verschoben), Neue Personen, Daten (alles löschen), **Rechtliches**, Über
+- Neu: Rechtliches mit Haftungsausschluss, gesetzlichen Grenzen, Datenschutz, Marken und Nährwerten, Quellen und Urheberrecht, Hilfe bei Alkoholproblemen
+- Fahrt-Check: neutralere Wortwahl („Rechnerisch ok“, „Auch im ungünstigen Fall…“) und Hinweis, dass es keine Freigabe zum Fahren ist
+- Vergleich mit promillerechner.de sachlich neu formuliert (Abfragewerte, Stand, keine Verbindung)
+- Rote Markierung am Zahnrad, wenn die letzte Sicherung länger als 14 Tage her ist
 
 **12.12.2026**
 - Neues Design: Tab-Leiste unten, mehr Luft, weiche Karten, großes Ergebnis
@@ -41,6 +48,16 @@ Ein Promillerechner als einzelne Webseite (HTML, CSS, JavaScript), gedacht fürs
 - Als Web-App auf dem Home-Bildschirm installierbar (GitHub Pages, Offline-Speicher)
 - Adaptive Trinkgewohnheit aus dem Tagebuch (Zeitkonstante 2 Wochen)
 - Modell an Studien angepasst, Testlabor erweitert, Quellen und Vorlage für Messungen
+
+## Rechtliches
+
+Kurzfassung (ausführlich in [docs/RECHTLICHES.md](docs/RECHTLICHES.md) und in der App unter Einstellungen › Rechtliches). Das ist keine Rechtsberatung.
+
+- **Keine Haftung für Ergebnisse**, soweit gesetzlich zulässig. Schätzung, kein Messgerät, keine Aussage zur Fahrtüchtigkeit.
+- **Datenschutz**: kein Konto, kein Tracking, keine Werbung. Daten bleiben im Browser, optional im eigenen Dropbox- oder Google-Drive-Ordner.
+- **Marken**: Namen von Ketten und Produkten sind Marken ihrer Inhaber und dienen nur zur Bezeichnung von Speisen. Keine Verbindung zu diesen Unternehmen, keine Logos. Nährwerte sind eigene grobe Schätzungen.
+- **promillerechner.de** ist ein unabhängiges Angebot Dritter. Verwendet wurden nur von Hand abgefragte Ausgabewerte zum Vergleich (Stand 10.12.2026), keine Inhalte, Texte, Grafiken oder Quelltext.
+- **Lizenz**: Zurzeit ist keine Open-Source-Lizenz gewählt. Der Quelltext ist einsehbar, alle Rechte bleiben beim Urheber.
 
 ## Benutzen
 
