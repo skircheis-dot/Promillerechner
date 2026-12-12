@@ -10,9 +10,10 @@ Ein Promillerechner als einzelne Webseite (HTML, CSS, JavaScript), gedacht fürs
 - **Ergebnis**-Reiter: aktueller Wert mit kleiner Kurve, Höchstwert, „unter 0,5 / 0,3 / nüchtern“ mit Spanne, Fahrt-Check, im Detailmodus „noch möglich: n Getränke“, dazu die Kurve
 - Große Getränkekarte (Bier, Wein, Sekt, Schnaps, Longdrinks, Cocktails), Glasgröße änderbar, eigene Mischungen mit mehreren Spirituosen
 - **Essen**-Reiter: Mahlzeit aus rund 480 Gerichten in 35 Kategorien zusammenstellen (Imbiss, Berliner Küche, viele Länderküchen, Ketten wie McDonald's, Burger King, KFC, Subway, IKEA …), mit Suchfeld, auch halbe Portionen. Kalorien und Fett bestimmen, wie stark das Essen die Aufnahme bremst. Die Nährwerte sind Näherungswerte
+- **Alkohol und Gesundheit**: Risiken in eigenen Worten mit Quellen, Erste Hilfe bei Alkoholvergiftung, Hilfe und Beratung
 - **Hell- und Dunkelmodus** automatisch nach der Einstellung des Handys
 - **Mehrere Personen** auf einem Gerät: jede mit eigenem Profil, Tagebuch und Mischungen (alles lokal im Browser)
-- **Tagebuch** für abgeschlossene Abende, mit **Auswertung der letzten 4 Wochen**, Nachtragen vergangener Abende und druckbarem **Protokoll** (Zeitraum wählbar, als PDF sicherbar)
+- **Tagebuch** für abgeschlossene Abende, mit **Auswertung der letzten 4 Wochen**, **Rückblick über 6 oder 12 Monate**, **Befinden am nächsten Tag** (Schlaf, Kater, Stimmung), Nachtragen vergangener Abende und druckbarem **Protokoll** (Zeitraum wählbar, als PDF sicherbar)
 - **Speicherort wählbar**: nur auf dem Gerät, in Dropbox oder in Google Drive (App-Ordner im eigenen Konto, kein Server). Beim ersten Start fragt ein Fenster danach und anschließend nach deinem Profil. Das **Profil** (Größe, Gewicht, Alter, Gewohnheit, Personen) und der Speicherort liegen unter Einstellungen (Zahnrad oben rechts), dort steht auch das Standardprofil für neue Personen. Einrichtung: [docs/CLOUD.md](docs/CLOUD.md)
 - **Testlabor**: Einordnung gegen von Hand abgefragte Werte eines anderen, unabhängigen Online-Rechners (promillerechner.de, Stand 10.12.2026; keine Verbindung, nur Vergleichszahlen, siehe Rechtliches) und gegen über 20 Studienfälle (Männer, Frauen, Alter, Essen), dazu Prüfungen zum Zeitpunkt der Spitze und zum Abbau. Quellen: [docs/QUELLEN.md](docs/QUELLEN.md)
 
@@ -28,7 +29,14 @@ Ein Promillerechner als einzelne Webseite (HTML, CSS, JavaScript), gedacht fürs
 
 ## Änderungen
 
-Aktuelle Version: **1.6.0**. Gezählt wird ab hier: Fehlerkorrekturen 1.0.x, neue Funktionen 1.x.0, große Umbauten 2.0. Die Einträge davor (11.12. und 12.12.) sind die Vorgeschichte.
+Aktuelle Version: **1.7.0**. Gezählt wird ab hier: Fehlerkorrekturen 1.0.x, neue Funktionen 1.x.0, große Umbauten 2.0. Die Einträge davor (11.12. und 12.12.) sind die Vorgeschichte.
+
+**1.7.0 (12.12.2026)**
+- **Rückblick** im Tagebuch: Gramm pro Woche als Balken über 6 oder 12 Monate (Farben wie die Auswertung), Schnitt, Wochen ohne Eintrag, Wochen ab 94 g, Trend und Monate im Überblick
+- **Befinden am nächsten Tag**: Schlaf, Kater und Stimmung pro Abend, freiwillig. Das Tagebuch fragt ein paar Stunden nach dem Abend danach. Der Rückblick zeigt ab 3 Abenden, wie oft Kater, schlechter Schlaf und schlechte Stimmung nach wenig, mittel oder viel Alkohol vorkamen. Im Protokoll steht das Befinden bei der Notiz
+- Neue Seite **Alkohol und Gesundheit** (Einstellungen): keine sichere Menge, Krebs, Herz und Kreislauf, Leber, Gehirn/Schlaf/Psyche, akute Gefahren, besondere Gruppen, Kalorien, Hilfe und Beratung mit Rufnummern zum Antippen
+- **Notfall**: Erste Hilfe bei Alkoholvergiftung mit 112-Knopf. Rechnet die App im ungünstigen Fall 2 ‰ oder mehr, erscheint im Ergebnis ein Warnhinweis
+- Kurzanleitung, Rechtliches und Quellen (WHO, IARC, DGE 2024 u. a.) angepasst
 
 **1.6.0 (12.12.2026)**
 - **Rechnung an Studien geschärft**, der wahrscheinliche Wert ist jetzt realistischer fürs eigene Profil: Körperwasser als Mittel aus Watson und Seidl (bei hohem BMI deutlich genauer), Frauen bauen etwas schneller ab, Essen beschleunigt den Abbau bis +25 %, Bier geht langsamer ins Blut und kommt zu 90 % an. Die Getränkeart wirkt vor allem bei leerem Magen
@@ -95,6 +103,7 @@ Kurzfassung (ausführlich in [docs/RECHTLICHES.md](docs/RECHTLICHES.md) und in d
 
 - **Keine Haftung für Ergebnisse**, soweit gesetzlich zulässig. Schätzung, kein Messgerät, keine Aussage zur Fahrtüchtigkeit.
 - **Datenschutz**: kein Konto, kein Tracking, keine Werbung. Daten bleiben im Browser, optional im eigenen Dropbox- oder Google-Drive-Ordner.
+- **Gesundheitsinfos**: allgemeine Informationen in eigenen Worten, keine medizinische Beratung. Der Notfallhinweis beruht nur auf der Schätzung, maßgeblich ist der Zustand der Person, im Zweifel 112.
 - **Marken**: Namen von Ketten und Produkten sind Marken ihrer Inhaber und dienen nur zur Bezeichnung von Speisen. Keine Verbindung zu diesen Unternehmen, keine Logos. Nährwerte sind eigene grobe Schätzungen.
 - **Vergleichswerte**: promillerechner.de ist ein Angebot eines anderen, unabhängigen Anbieters. Diese App steht in keiner Verbindung zu diesem Angebot und wird von dort weder unterstützt noch geprüft. Alle Rechte an jenem Angebot (Name, Inhalte, Rechenverfahren) liegen bei dessen Inhaber, nicht beim Urheber dieser App. Genannt wird es nur, um die Herkunft einzelner Vergleichszahlen anzugeben. Diese Zahlen wurden am 10.12.2026 von Hand mit den genannten Eingaben abgefragt. Übernommen wurden keine Texte, Grafiken, Quelltexte, Datenbestände oder Rechenverfahren. Die Gegenüberstellung ist weder Bewertung noch Werbung und sagt nichts darüber aus, welcher Rechner richtiger liegt. Die Werte dort können sich inzwischen geändert haben.
 - **Lizenz**: Zurzeit ist keine Open-Source-Lizenz gewählt. Der Quelltext ist einsehbar, alle Rechte bleiben beim Urheber.

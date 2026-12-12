@@ -52,6 +52,21 @@ Zum Unterschied: Bei vollem Magen rechnet dieses Modell mit einer stärkeren Bre
 - Kalorien: 7 kcal pro Gramm Alkohol (üblicher Näherungswert). Abbauzeit der Leber: grob 0,1 g pro kg Körpergewicht und Stunde, eine eigene Überschlagsrechnung mit großer Streuung.
 - Es werden nur Grenzwerte und Kernaussagen mit eigenen Worten genutzt, keine Texte oder Grafiken. Stand der Prüfung: 12.12.2026.
 
+## Gesundheitsinformationen (Seite „Alkohol und Gesundheit“, ab 1.7.0)
+Nur Kernaussagen mit eigenen Worten, keine Texte oder Grafiken. Stand der Prüfung: 12.12.2026.
+- WHO Europa, Erklärung vom 04.01.2023 („No level of alcohol consumption is safe for our health“), und Anderson et al., Lancet Public Health 2023 (Health and cancer risks associated with low levels of alcohol consumption): keine sichere Menge, Krebsrisiko beginnt beim ersten Glas.
+- IARC (WHO), Einstufung von Alkohol und Acetaldehyd aus alkoholischen Getränken in Gruppe 1; Krebsarten Mundhöhle, Rachen, Kehlkopf, Speiseröhre, Leber, Darm, weibliche Brust. IARC Evidence Summary Brief 6 (2025): Weniger oder kein Alkohol senkt das Risiko für Mund- und Speiseröhrenkrebs.
+- WHO Europa und IARC, gemeinsame Erklärung an das Europäische Parlament (06.11.2023) zum Zusammenhang von Alkohol und Krebs.
+- DGE-Positionspapier „Alkoholkonsum in Deutschland“ (2024): kein gesundheitlich unbedenklicher Konsum, am besten verzichten.
+- DHS-Empfehlungen (2023, siehe oben) und CCSA 2023 (Herz-Kreislauf, Vorhofflimmern, Bluthochdruck; früherer Schutzeffekt überschätzt).
+- Alkoholvergiftung und Erste Hilfe: allgemein anerkannte Erste-Hilfe-Regeln (Notruf, stabile Seitenlage, Wärmeerhalt, nicht allein lassen), wie sie u. a. Krankenkassen und Hilfsorganisationen beschreiben. Die Spannen „ab etwa 2 ‰ gefährlich, ab etwa 3 ‰ lebensbedrohlich“ sind grobe, häufig genannte Richtwerte mit großer Streuung.
+- Hilfsangebote: kenn-dein-limit.de (Bundesinstitut für Öffentliche Gesundheit, früher BZgA), Sucht & Drogen Hotline, TelefonSeelsorge, DHS. Rufnummern aus den Angaben der Anbieter übernommen, Kosten der Hotline nicht neu geprüft.
+- Kalorien: 7 kcal pro Gramm Alkohol, Beispielwerte für Bier und Wein gerundet.
+
+## Rückblick und Befinden (ab 1.7.0)
+- Wochen laufen von Montag bis Sonntag, die Farben folgen denselben Grenzen wie die Auswertung (27 g und 94 g pro Woche, CCSA 2023). Wochen vor dem ersten Eintrag zählen nicht mit.
+- Die Gegenüberstellung von Menge und Befinden teilt die Abende in unter 20 g, 20 g bis unter die Rauschgrenze und ab der Rauschgrenze (50 g Männer, 40 g Frauen). Es ist eine einfache Auszählung der eigenen Angaben, keine Statistik mit Signifikanz.
+
 ## Bekannte Schwächen
 - Die Streuung zwischen Personen ist größer als jeder Modellfehler, die Studienfälle sind Mittelwerte.
 - Wenige ältere Frauen, kaum Übergewichtige, keine Medikamente, keine Leberkranken.
