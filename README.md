@@ -26,6 +26,10 @@ Ein Promillerechner als einzelne Webseite (HTML, CSS, JavaScript), gedacht fürs
 
 ## Änderungen
 
+**12.12.2026 (spät)**
+- Kurve besser lesbar: höher, kräftigere Spanne mit gestrichelten Rändern, dicke Hauptlinie, Raster mit Beschriftung, Legende
+- Manifest-Farbe ans neue Design angepasst
+
 **12.12.2026 (abends)**
 - Einstellungen als Kategorienliste: **Kurzanleitung** mit Beispielen, Profil, Darstellung (Hell/Dunkel/Auto, Textgröße, Startseite), Speicher & Backup (aus dem Tagebuch hierher verschoben), Neue Personen, Daten (alles löschen), **Rechtliches**, Über
 - Neu: Rechtliches mit Haftungsausschluss, gesetzlichen Grenzen, Datenschutz, Marken und Nährwerten, Quellen und Urheberrecht, Hilfe bei Alkoholproblemen
