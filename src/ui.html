@@ -61,6 +61,7 @@
 </div>
 
 <!-- ===================== Einstellungen ===================== -->
+<div id="overlay-gw" class="overlay versteckt" role="dialog" aria-modal="true" aria-label="Getränk wählen"><div class="blatt" id="gw-blatt"></div></div>
 <div id="overlay-einst" class="overlay versteckt" role="dialog" aria-modal="true">
   <div class="blatt">
     <div class="einst-kopf"><button class="wahl" id="einst-zurueck">‹ Zurück</button><h2 id="einst-titel">Einstellungen</h2><button class="wahl" id="einst-zu">Fertig</button></div>
@@ -89,7 +90,7 @@
         <p><b>Schnell</b> ist für grobe Angaben, zum Planen oder Nachrechnen.</p>
         <div class="beispiel"><b>Beispiel:</b> Du gehst heute von 19 bis 22 Uhr aus und trinkst drei Bier à 0,5 l, vorher hast du nichts gegessen. Trag Trinkbeginn 19:00, Trinkende 22:00, Magen „leer“ und 3 × Pils ein. Oben im Streifen siehst du sofort deinen Höchstwert und wann du wieder nüchtern bist.</div>
         <p><b>Detail</b> ist zum Mitschreiben, während du trinkst. Jedes Getränk bekommt eine Uhrzeit.</p>
-        <div class="beispiel"><b>Beispiel:</b> Du sitzt in der Kneipe. Tipp bei jedem Getränk auf „+ Getränk“. Fürs nächste Bier derselben Sorte reicht „Nochmal das Gleiche“. Hast du die Uhrzeit vergessen, tippst du rechts im Eintrag auf die Uhrzeit und änderst sie. Ein Tipp auf den Eintrag selbst öffnet ihn zum Bearbeiten, das Kreuz löscht ihn (zweimal tippen). „Jetzt“ zeigt dir dann live, wo du stehst.</div>
+        <div class="beispiel"><b>Beispiel:</b> Du sitzt in der Kneipe. Tipp bei jedem Getränk auf „+ Getränk“ und dann aufs Getränkefeld: Erst wählst du die Kategorie (Bier, Wein, Longdrinks, Cocktails, Schnaps oder Eigenes), danach die Sorte. Fürs nächste Bier derselben Sorte reicht „Nochmal das Gleiche“. Hast du die Uhrzeit vergessen, tippst du rechts im Eintrag auf die Uhrzeit und änderst sie. Ein Tipp auf den Eintrag selbst öffnet ihn zum Bearbeiten, das Kreuz löscht ihn (zweimal tippen). „Jetzt“ zeigt dir dann live, wo du stehst.</div>
 
         <h4>3. Essen</h4>
         <p>Essen bremst die Aufnahme: Nach einem Döner steigt der Wert langsamer und bleibt niedriger. Im Reiter <b>Essen</b> suchst du ein Gericht, tippst es an und fügst es dem Abend hinzu. Das gilt für den Detailmodus. Im Schnellmodus wählst du den Magen von Hand.</p>
@@ -273,7 +274,7 @@
     </div>
 
     <div class="einst-seite versteckt" id="es-ueber">
-    <p class="klein">Der Promillerechner ist eine Schätzung und kein Messgerät. Version 1.4.0 (12.12.2026). Quelltext, Studienquellen und Messungen melden: <a href="https://github.com/skircheis-dot/Promillerechner" target="_blank" rel="noopener" style="color:var(--akzent)">GitHub</a>.</p>
+    <p class="klein">Der Promillerechner ist eine Schätzung und kein Messgerät. Version 1.5.0 (12.12.2026). Quelltext, Studienquellen und Messungen melden: <a href="https://github.com/skircheis-dot/Promillerechner" target="_blank" rel="noopener" style="color:var(--akzent)">GitHub</a>.</p>
     </div>
   </div>
 </div>
@@ -900,6 +901,36 @@
   .overlay .blatt { border-radius:26px 26px 0 0; }
   .tb-abend { border-top:1px solid var(--linie); }
   .st-gross { font-family:var(--zahl); }
+
+  /* Getränk wählen: Knopf und Blatt (1.5.0) */
+  select.gw-verdeckt { display:none; }
+  .gw-knopf { display:flex; align-items:center; gap:12px; width:100%; min-height:58px; padding:9px 12px; border:none; border-radius:16px; background:var(--feld); color:var(--text); text-align:left; font:inherit; min-width:0; }
+  .gw-knopf .gw-t { flex:1; min-width:0; }
+  .gw-t b { display:block; font-size:16px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .gw-t small { display:block; font-size:12.5px; color:var(--grau); margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .gw-pfeil { color:var(--grau); font-size:22px; line-height:1; }
+  .zeile-getraenk .gw-knopf { min-height:54px; padding:8px 10px; gap:9px; }
+  .zeile-getraenk .gw-knopf .tile { width:32px; height:32px; border-radius:10px; }
+  .zeile-getraenk { grid-template-columns:1fr 54px 54px; }
+  .zeile-getraenk .gw-knopf { grid-column:1 / -1; }
+  .zeile-getraenk .mixbox, .zeile-getraenk .gr, .zeile-getraenk .eigen { grid-column:1 / -1; }
+  .zeile-getraenk .gw-t b { font-size:15px; }
+  .zeile-getraenk .gw-t small { font-size:11.5px; }
+  .gw-schritt { margin:2px 0 14px; text-align:center; }
+  .gw-raster { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .gw-kat { display:flex; flex-direction:column; align-items:flex-start; gap:4px; padding:14px; min-height:112px; border:2px solid transparent; border-radius:18px; background:var(--feld); color:var(--text); text-align:left; font:inherit; }
+  .gw-kat .tile { width:44px; height:44px; border-radius:13px; margin-bottom:6px; }
+  .gw-kat .tile .ico { width:24px; height:24px; }
+  .gw-kat b { font-size:16.5px; font-weight:700; line-height:1.2; }
+  .gw-kat small { font-size:12.5px; color:var(--grau); }
+  .gw-kat.an { border-color:var(--akzent); }
+  .gw-liste { background:var(--feld); border-radius:18px; overflow:hidden; }
+  .gw-sorte { display:flex; align-items:center; gap:10px; width:100%; min-height:56px; padding:10px 16px; border:none; background:transparent; color:var(--text); text-align:left; font:inherit; position:relative; }
+  .gw-sorte + .gw-sorte::before { content:""; position:absolute; top:0; left:16px; right:0; border-top:1px solid var(--linie); }
+  .gw-sorte .gw-t { flex:1; min-width:0; }
+  .gw-sorte .ico { color:var(--akzent); width:20px; height:20px; stroke-width:2.6; }
+  .gw-sorte.an b { color:var(--akzent); }
+  .gw-sorte:active, .gw-kat:active, .gw-knopf:active { filter:brightness(.94); }
 </style>
   <section class="karte rechner" id="abschluss-karte">
     <button id="d-neu" class="tages-ende">Abend abschließen</button>
@@ -958,7 +989,7 @@ const GETRAENKE = { // eine Zeile pro Sorte, ml = Standardglas (änderbar)
   eierlikoer: { gruppe: "Schnaps & Likör", name: "Eierlikör",    ml: 20, pct: 20, tempo: "ex", ka: 1.1 },
   cremelik4:  { gruppe: "Schnaps & Likör", name: "Sahnelikör",   ml: 40, pct: 17, tempo: "zuegig" },
   // frei
-  mix:        { gruppe: "Longdrinks & Spritz", name: "🍹 Selbst mixen …", ml: 240, pct: 6.7, tempo: "normal" },
+  mix:        { gruppe: "Longdrinks & Spritz", name: "Selbst mixen …", ml: 240, pct: 6.7, tempo: "normal" },
   eigen:      { gruppe: "Sonstiges", name: "Eigenes Getränk …", ml: 330, pct: 5, tempo: "normal" },
 };
 const katalogGetraenk = id => id !== "eigen" && id !== "mix";
@@ -1541,6 +1572,77 @@ fuelleSelect($("e-typ"), Object.entries(MAHLZEITEN).map(([k, v]) => [k, v.name])
 $("e-typ").value = "mahlzeit";
 $("g-art").innerHTML = getraenkOptionen();
 
+// ---------- Getränk wählen: erst Kategorie, dann Sorte (Blatt von unten) ----------
+// Die <select>-Felder bleiben als Datenträger, davor sitzt ein großer Knopf, der das Blatt öffnet.
+const GW_SYMBOL = { "Bier": "bier", "Wein & Co": "wein", "Longdrinks & Spritz": "long", "Cocktails": "cocktail", "Schnaps & Likör": "schnaps", "Sonstiges": "becher" };
+const GW_KURZ = { "Sonstiges": "Eigenes" };
+let gwSelect = null;
+function gwGruppen(sel) {
+  const gr = [];
+  sel.querySelectorAll("optgroup").forEach(og => gr.push({ name: og.label, ids: [...og.querySelectorAll("option")].map(o => o.value) }));
+  return gr;
+}
+function gwInfo(id) {
+  const g = GETRAENKE[id] || {};
+  if (!katalogGetraenk(id)) return id === "mix" ? "eigene Mischung" : "Menge und % selbst eingeben";
+  return (g.rezept ? "≈ " + Math.round(g.pct) : String(g.pct).replace(".", ",")) + " % · " + (g.ml >= 1000 ? komma(g.ml / 1000, 1) + " l" : g.ml + " ml");
+}
+function gwKnopfText(sel) {
+  const id = sel.value, g = GETRAENKE[id];
+  if (!g) return "Getränk wählen";
+  return `<span class="tile t-${GW_SYMBOL[g.gruppe] || "becher"}">${GLAS[GW_SYMBOL[g.gruppe] || "becher"]}</span><span class="gw-t"><b>${g.name}</b><small>${g.gruppe} · ${gwInfo(id)}</small></span><span class="gw-pfeil">›</span>`;
+}
+function gwAlle() {
+  document.querySelectorAll("#g-art, #nt-art, #s-zeilen select[data-feld=id]").forEach(sel => {
+    let k = sel.nextElementSibling;
+    if (!k || !k.classList.contains("gw-knopf")) {
+      k = document.createElement("button"); k.type = "button"; k.className = "gw-knopf";
+      sel.after(k); sel.classList.add("gw-verdeckt"); sel.tabIndex = -1;
+      k.addEventListener("click", () => gwOeffnen(sel));
+      if (sel.id) { const l = document.querySelector(`label[for="${sel.id}"]`); if (l) l.htmlFor = ""; }
+    }
+    k.innerHTML = gwKnopfText(sel);
+    k.setAttribute("aria-label", "Getränk: " + ((GETRAENKE[sel.value] || {}).name || "wählen") + ", ändern");
+  });
+}
+function gwOeffnen(sel) {
+  gwSelect = sel; gwKategorien();
+  $("overlay-gw").classList.remove("versteckt");
+}
+function gwZu() { $("overlay-gw").classList.add("versteckt"); gwSelect = null; }
+function gwKategorien() {
+  const akt = (GETRAENKE[gwSelect.value] || {}).gruppe;
+  const html = gwGruppen(gwSelect).map((g, i) => `<button type="button" class="gw-kat ${g.name === akt ? "an" : ""}" data-gw-kat="${i}">
+      <span class="tile t-${GW_SYMBOL[g.name] || "becher"}">${GLAS[GW_SYMBOL[g.name] || "becher"]}</span>
+      <b>${GW_KURZ[g.name] || g.name}</b><small>${g.ids.length === 1 ? "selbst eingeben" : g.ids.length + " Sorten"}</small></button>`).join("");
+  $("gw-blatt").innerHTML = `<div class="einst-kopf"><span></span><h2>Getränk wählen</h2><button class="wahl" type="button" data-gw-zu>Fertig</button></div>
+    <p class="klein gw-schritt">Schritt 1 von 2: Was für ein Getränk?</p><div class="gw-raster">${html}</div>`;
+  $("gw-blatt").querySelectorAll("[data-gw-kat]").forEach(b => b.addEventListener("click", () => {
+    const g = gwGruppen(gwSelect)[Number(b.dataset.gwKat)];
+    if (g.ids.length === 1) gwWaehle(g.ids[0]); else gwSorten(g);
+  }));
+  $("gw-blatt").querySelector("[data-gw-zu]").addEventListener("click", gwZu);
+}
+function gwSorten(g) {
+  const html = g.ids.map(id => `<button type="button" class="gw-sorte ${id === gwSelect.value ? "an" : ""}" data-gw-id="${id}">
+      <span class="gw-t"><b>${GETRAENKE[id].name}</b><small>${gwInfo(id)}</small></span>${id === gwSelect.value ? ICON.haken : ""}</button>`).join("");
+  $("gw-blatt").innerHTML = `<div class="einst-kopf"><button class="wahl" type="button" data-gw-zurueck>‹ Zurück</button><h2>${g.name}</h2><button class="wahl" type="button" data-gw-zu>Fertig</button></div>
+    <p class="klein gw-schritt">Schritt 2 von 2: Welche Sorte?</p><div class="gw-liste">${html}</div>`;
+  $("gw-blatt").querySelectorAll("[data-gw-id]").forEach(b => b.addEventListener("click", () => gwWaehle(b.dataset.gwId)));
+  $("gw-blatt").querySelector("[data-gw-zurueck]").addEventListener("click", gwKategorien);
+  $("gw-blatt").querySelector("[data-gw-zu]").addEventListener("click", gwZu);
+  $("gw-blatt").scrollTop = 0;
+}
+function gwWaehle(id) {
+  const sel = gwSelect; gwZu();
+  if (!sel) return;
+  const neu = sel.value !== id;
+  sel.value = id;
+  if (neu) sel.dispatchEvent(new Event("change", { bubbles: true }));
+  gwAlle();
+}
+$("overlay-gw").addEventListener("click", e => { if (e.target.id === "overlay-gw") gwZu(); });
+
 // ---------- Mehrere Personen auf einem Gerät ----------
 const PERSON_FELDER = ["profil", "tagebuch", "mixe", "schnell", "detail", "fahrt"];
 function personSpeichern() { // aktuelle Person in ihren Merkplatz legen
@@ -1802,7 +1904,7 @@ let panelGroesse = null;
 // Im Getränke-Panel: Eigen- bzw. Mix-Felder ein-/ausblenden
 let panelMix = normMix();
 function panelSonderfelder() {
-  const art = $("g-art").value;
+  const art = $("g-art").value; gwAlle();
   $("g-eigen").classList.toggle("versteckt", art !== "eigen");
   $("g-mix").classList.toggle("versteckt", art !== "mix");
   $("g-groesse").classList.toggle("versteckt", !katalogGetraenk(art));
@@ -2247,6 +2349,7 @@ function zeichne() {
   $("s-magen-info").textContent = MAGEN_TEXT[zustand.schnell.magen][1];
   zeichneSchnellZeilen();
   zeichneDetailListe();
+  gwAlle();
   if (eingabe || istErg) zeichneErgebnis();
 }
 
@@ -2437,7 +2540,7 @@ function ntOeffnen(an) {
   $("nt-box").classList.toggle("versteckt", !an); $("nt-auf").classList.toggle("versteckt", an);
   if (!an) return;
   ntZeilen = []; $("nt-fehler").textContent = ""; $("nt-notiz").value = ""; $("nt-anz").value = 1; $("nt-magen").value = "leer";
-  const g = new Date(Date.now() - 86400000); $("nt-datum").value = isoTag(g); $("nt-art").value = "pils05"; $("nt-eigen").classList.add("versteckt");
+  const g = new Date(Date.now() - 86400000); $("nt-datum").value = isoTag(g); $("nt-art").value = "pils05"; $("nt-eigen").classList.add("versteckt"); gwAlle();
   ntListe();
 }
 $("nt-auf").addEventListener("click", () => ntOeffnen(true));
@@ -2518,7 +2621,7 @@ function protokollBauen() {
     <table class="dr-tab"><thead><tr><th>Datum, Zeit</th><th>Getränke</th><th class="r">Alkohol (g)</th><th class="r">Std.-Getr.*</th><th class="r">max. ‰ (geschätzt)</th><th>Notiz</th></tr></thead><tbody>${zeilen}</tbody></table>
     <p class="dr-fuss">* 1 Standardgetränk = 10 g reiner Alkohol. Alkohol in Gramm = Menge × Vol-% × 0,8, aus den eingetragenen Getränken.<br>
     Die Promillewerte sind Schätzungen eines Rechenmodells (Widmark/Watson), keine Messwerte. Die Angaben stammen aus den eigenen Einträgen der Person. Es sind nur im Tagebuch abgeschlossene Abende enthalten. Tage ohne Eintrag sind nicht automatisch trinkfrei, falls nicht alles erfasst wurde. Kein ärztliches oder rechtliches Dokument.<br>
-    Erstellt mit dem Promillerechner, Version 1.4.0.</p>
+    Erstellt mit dem Promillerechner, Version 1.5.0.</p>
   </div>`;
 }
 function protokollDrucken() {
