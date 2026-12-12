@@ -29,7 +29,7 @@ Ein Promillerechner als einzelne Webseite (HTML, CSS, JavaScript), gedacht fürs
 
 ## Änderungen
 
-Aktuelle Version: **1.3.7**. Die App ist noch in Entwicklung: Jede Änderung erhöht nur die letzte Stelle (1.3.x). Die mittlere Stelle steigt nur nach ausdrücklicher Freigabe, eine neue erste Stelle gibt es nur bei einem großen Umbau. Die Einträge vor 1.0.0 (11.12. und 12.12.) sind die Vorgeschichte.
+Aktuelle Version: **1.3.8**. Die App ist noch in Entwicklung: Jede Änderung erhöht nur die letzte Stelle (1.3.x). Die mittlere Stelle steigt nur nach ausdrücklicher Freigabe, eine neue erste Stelle gibt es nur bei einem großen Umbau. Die Einträge vor 1.0.0 (11.12. und 12.12.) sind die Vorgeschichte.
 
 > **Hinweis zu den Versionsnummern:** Am 12.12.2026 wurden fünf Versionen rückwirkend umbenannt. Sie waren zu schnell hochgezählt, obwohl die App noch in Entwicklung ist. Inhalte und Code sind gleich geblieben, nur die Nummern haben sich geändert. Die Titel der Pull Requests sind angepasst. In den Commit-Titeln auf `main` stehen noch die alten Nummern, weil sich veröffentlichte Commits nicht ändern lassen, ohne die Historie umzuschreiben.
 >
@@ -40,6 +40,9 @@ Aktuelle Version: **1.3.7**. Die App ist noch in Entwicklung: Jede Änderung erh
 > | 1.6.0 | 1.3.3 | Rechnung an Studien geschärft | #3 |
 > | 1.7.0 | 1.3.4 | Rückblick, Befinden, Alkohol und Gesundheit | #4 |
 > | 1.7.1 | 1.3.5 | Essensabbau und Bier-Anteil wieder entfernt | #5 |
+
+**1.3.8 (12.12.2026)**
+- Ergebnis: neue aufklappbare Erklärung „Wahrscheinlich, günstig, ungünstig: Was heißt das?“, mit den Annahmen beider Grenzen und dem Hinweis, dass auch der ungünstige Fall keine feste Obergrenze ist. Kurzanleitung angepasst
 
 **1.3.7 (12.12.2026)**
 - Umbenennung der Versionen nachvollziehbar gemacht: Hinweis mit Zuordnungstabelle alt → neu hier im README, Titel der Pull Requests #1 bis #5 mit der neuen Nummer und „(früher …)“
