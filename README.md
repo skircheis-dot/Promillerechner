@@ -6,14 +6,14 @@ Ein Promillerechner als einzelne Webseite (HTML, CSS, JavaScript), gedacht fürs
 
 ## Was er kann
 
-- **Schnell** und **Detail**: entweder grob „3 Bier von 19 bis 22 Uhr“ oder jedes Getränk mit Uhrzeit. Ein Streifen oben zeigt immer *Jetzt*, *Höchstwert* und *Nüchtern um*
-- **Ergebnis**-Reiter: aktueller Wert, Höchstwert, „unter 0,5 / 0,3 / nüchtern“ mit Spanne, Fahrt-Check, im Detailmodus „noch möglich: n Getränke“, dazu die Kurve
+- **Schnell** und **Detail**: entweder grob „3 Bier von 19 bis 22 Uhr“ oder jedes Getränk mit Uhrzeit. Ein Streifen oben zeigt immer groß den Wert von *jetzt*, daneben *Höchstwert* und *nüchtern um*
+- **Ergebnis**-Reiter: aktueller Wert mit kleiner Kurve, Höchstwert, „unter 0,5 / 0,3 / nüchtern“ mit Spanne, Fahrt-Check, im Detailmodus „noch möglich: n Getränke“, dazu die Kurve
 - Große Getränkekarte (Bier, Wein, Sekt, Schnaps, Longdrinks, Cocktails), Glasgröße änderbar, eigene Mischungen mit mehreren Spirituosen
 - **Essen**-Reiter: Mahlzeit aus rund 480 Gerichten in 35 Kategorien zusammenstellen (Imbiss, Berliner Küche, viele Länderküchen, Ketten wie McDonald's, Burger King, KFC, Subway, IKEA …), mit Suchfeld, auch halbe Portionen. Kalorien und Fett bestimmen, wie stark das Essen die Aufnahme bremst. Die Nährwerte sind Näherungswerte
 - **Hell- und Dunkelmodus** automatisch nach der Einstellung des Handys
 - **Mehrere Personen** auf einem Gerät: jede mit eigenem Profil, Tagebuch und Mischungen (alles lokal im Browser)
 - **Tagebuch** für abgeschlossene Abende, mit **Auswertung der letzten 4 Wochen**, Nachtragen vergangener Abende und druckbarem **Protokoll** (Zeitraum wählbar, als PDF sicherbar)
-- **Speicherort wählbar**: nur auf dem Gerät, in Dropbox oder in Google Drive (App-Ordner im eigenen Konto, kein Server). Beim ersten Start fragt ein Fenster danach und anschließend nach deinem Profil. Das **Profil** (Größe, Gewicht, Alter, Gewohnheit, Personen) und der Speicherort liegen unter ⚙️ Einstellungen, dort steht auch das Standardprofil für neue Personen. Einrichtung: [docs/CLOUD.md](docs/CLOUD.md)
+- **Speicherort wählbar**: nur auf dem Gerät, in Dropbox oder in Google Drive (App-Ordner im eigenen Konto, kein Server). Beim ersten Start fragt ein Fenster danach und anschließend nach deinem Profil. Das **Profil** (Größe, Gewicht, Alter, Gewohnheit, Personen) und der Speicherort liegen unter Einstellungen (Zahnrad oben rechts), dort steht auch das Standardprofil für neue Personen. Einrichtung: [docs/CLOUD.md](docs/CLOUD.md)
 - **Testlabor**: Einordnung gegen Abfragewerte eines Drittanbieters (promillerechner.de, Stand 10.12.2026, keine Verbindung) und gegen über 20 Studienfälle (Männer, Frauen, Alter, Essen). Quellen: [docs/QUELLEN.md](docs/QUELLEN.md)
 
 ## Modell, kurz
@@ -26,7 +26,14 @@ Ein Promillerechner als einzelne Webseite (HTML, CSS, JavaScript), gedacht fürs
 
 ## Änderungen
 
-Aktuelle Version: **1.3.0**. Gezählt wird ab hier: Fehlerkorrekturen 1.0.x, neue Funktionen 1.x.0, große Umbauten 2.0. Die Einträge davor (11.12. und 12.12.) sind die Vorgeschichte.
+Aktuelle Version: **1.4.0**. Gezählt wird ab hier: Fehlerkorrekturen 1.0.x, neue Funktionen 1.x.0, große Umbauten 2.0. Die Einträge davor (11.12. und 12.12.) sind die Vorgeschichte.
+
+**1.4.0 (12.12.2026)**
+- **Neue Optik** im iOS-Stil, alle Funktionen bleiben: einheitliche Strich-Icons statt Emojis, großer Titel je Reiter, schwebende Tab-Leiste aus Milchglas, neutralere Farben (Hell auf iOS-Grau, Dunkel auf echtem Schwarz), runde Ziffern für die Werte
+- Ergebnis als **Hero-Karte**: großer Wert, kleine Kurve (antippen springt zur großen Kurve), Fahrt-Check als Status-Pille, „unter 0,5 / 0,3 / nüchtern“ als drei Kacheln
+- Streifen auf Schnell/Detail: großer Jetzt-Wert, daneben Höchstwert und nüchtern
+- Getränkeliste im Detailmodus wie eine iOS-Liste mit farbigen Symbolkacheln, Uhrzeit rechts, kleines Kreuz zum Löschen
+- Einstellungen mit farbigen Symbolkacheln; Kurzanleitung an die neue Oberfläche angepasst
 
 **1.3.0 (12.12.2026)**
 - Tagebuch: **Abend nachtragen** (Datum, Von/Bis, Magen, Getränke), fließt in Auswertung und Protokoll ein

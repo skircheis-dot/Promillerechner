@@ -7,12 +7,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#efede7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
 <meta name="apple-mobile-web-app-title" content="Promille">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Promillerechner</title>
-<meta name="claude:search" content="Ein Promillerechner als Handy-Web-App mit Schnellmodus und Detailmodus. Im Detailmodus trägt man Getränke und Mahlzeiten live mit Uhrzeit ein, im Schnellmodus Trinkzeit und Anzahl. Ausgabe sind aktueller Wert, Höchstwert und Uhrzeiten für 0,5, 0,3 und 0,0 Promille als wahrscheinlicher Wert mit Bereich, dazu Fahrzeitpunkt-Check, Probegetränk und Kurve. Dunkles Design mit großen Knöpfen, ähnlich einem BAK- oder Alkoholrechner.">
+<meta name="claude:search" content="Ein Promillerechner als Handy-Web-App mit Schnellmodus und Detailmodus. Im Detailmodus trägt man Getränke und Mahlzeiten live mit Uhrzeit ein, im Schnellmodus Trinkzeit und Anzahl. Ausgabe sind aktueller Wert, Höchstwert und Uhrzeiten für 0,5, 0,3 und 0,0 Promille als wahrscheinlicher Wert mit Bereich, dazu Fahrzeitpunkt-Check, Probegetränk und Kurve. Modernes iOS-artiges Design in Hell und Dunkel, ähnlich einem BAK- oder Alkoholrechner.">
 <style>
   /* Plan: dunkle Karten, Bier-Gold als Akzent, große Tippflächen fürs Handy */
   :root { color-scheme:dark light;
@@ -70,17 +70,17 @@
 <div id="overlay-einst" class="overlay versteckt" role="dialog" aria-modal="true">
   <div class="blatt">
     <div class="einst-kopf"><button class="wahl" id="einst-zurueck">‹ Zurück</button><h2 id="einst-titel">Einstellungen</h2><button class="wahl" id="einst-zu">Fertig</button></div>
-    <p class="klein versteckt" id="einst-willkommen">Trag kurz dein Profil ein. Das brauchst du nur einmal. Später findest du es hier unter ⚙️ Einstellungen. Der Rechner ist eine Schätzung und kein Messgerät: Wer getrunken hat, fährt nicht. Die Hinweise findest du unter Einstellungen › Rechtliches.</p>
+    <p class="klein versteckt" id="einst-willkommen">Trag kurz dein Profil ein. Das brauchst du nur einmal. Später findest du es unter Einstellungen (Zahnrad oben rechts). Der Rechner ist eine Schätzung und kein Messgerät: Wer getrunken hat, fährt nicht. Die Hinweise findest du unter Einstellungen › Rechtliches.</p>
 
     <div class="einst-seite" id="es-liste">
-      <button class="es-zeile" data-seite="es-anleitung"><i>📖</i><span class="t"><b>Kurzanleitung</b><small id="es-anleitung-sub">So funktioniert die App, mit Beispielen</small></span></button>
-      <button class="es-zeile" data-seite="es-profil"><i>👤</i><span class="t"><b>Profil</b><small id="es-profil-sub"></small></span></button>
-      <button class="es-zeile" data-seite="es-darstellung"><i>🎨</i><span class="t"><b>Darstellung</b><small id="es-darstellung-sub"></small></span></button>
-      <button class="es-zeile" data-seite="es-speicher"><i>💾</i><span class="t"><b>Speicher &amp; Backup</b><small id="es-speicher-sub"></small></span></button>
-      <button class="es-zeile" data-seite="es-neue"><i>👥</i><span class="t"><b>Neue Personen</b><small id="es-neue-sub"></small></span></button>
-      <button class="es-zeile" data-seite="es-daten"><i>🗑</i><span class="t"><b>Daten</b><small id="es-daten-sub">Alles löschen</small></span></button>
-      <button class="es-zeile" data-seite="es-recht"><i>⚖️</i><span class="t"><b>Rechtliches</b><small id="es-recht-sub">Haftung, Datenschutz, Marken, Quellen</small></span></button>
-      <button class="es-zeile" data-seite="es-ueber"><i>ℹ️</i><span class="t"><b>Über</b><small id="es-ueber-sub">Quelltext und Hinweise</small></span></button>
+      <button class="es-zeile" data-seite="es-anleitung"><i style="background:#ff9f0a"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5c-3-.5-6 0-8 1.5zM12 6v14.5"/></svg></i><span class="t"><b>Kurzanleitung</b><small id="es-anleitung-sub">So funktioniert die App, mit Beispielen</small></span></button>
+      <button class="es-zeile" data-seite="es-profil"><i style="background:#0a84ff"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></i><span class="t"><b>Profil</b><small id="es-profil-sub"></small></span></button>
+      <button class="es-zeile" data-seite="es-darstellung"><i style="background:#5e5ce6"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></i><span class="t"><b>Darstellung</b><small id="es-darstellung-sub"></small></span></button>
+      <button class="es-zeile" data-seite="es-speicher"><i style="background:#30b0c7"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg></i><span class="t"><b>Speicher &amp; Backup</b><small id="es-speicher-sub"></small></span></button>
+      <button class="es-zeile" data-seite="es-neue"><i style="background:#34c759"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg></i><span class="t"><b>Neue Personen</b><small id="es-neue-sub"></small></span></button>
+      <button class="es-zeile" data-seite="es-daten"><i style="background:#ff453a"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></i><span class="t"><b>Daten</b><small id="es-daten-sub">Alles löschen</small></span></button>
+      <button class="es-zeile" data-seite="es-recht"><i style="background:#8e8e93"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg></i><span class="t"><b>Rechtliches</b><small id="es-recht-sub">Haftung, Datenschutz, Marken, Quellen</small></span></button>
+      <button class="es-zeile" data-seite="es-ueber"><i style="background:#636366"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></i><span class="t"><b>Über</b><small id="es-ueber-sub">Quelltext und Hinweise</small></span></button>
     </div>
 
     <div class="einst-seite versteckt" id="es-anleitung">
@@ -92,24 +92,24 @@
         <p>Größe, Gewicht, Alter und Geschlecht bestimmen, wie stark dich Alkohol trifft. Die Trinkgewohnheit beeinflusst, wie schnell dein Körper abbaut. Das trägst du einmal unter <b>Profil</b> ein und fasst es danach nicht mehr an.</p>
 
         <h4>2. Schnell oder Detail?</h4>
-        <p><b>⚡ Schnell</b> ist für grobe Angaben, zum Planen oder Nachrechnen.</p>
+        <p><b>Schnell</b> ist für grobe Angaben, zum Planen oder Nachrechnen.</p>
         <div class="beispiel"><b>Beispiel:</b> Du gehst heute von 19 bis 22 Uhr aus und trinkst drei Bier à 0,5 l, vorher hast du nichts gegessen. Trag Trinkbeginn 19:00, Trinkende 22:00, Magen „leer“ und 3 × Pils ein. Oben im Streifen siehst du sofort deinen Höchstwert und wann du wieder nüchtern bist.</div>
-        <p><b>📋 Detail</b> ist zum Mitschreiben, während du trinkst. Jedes Getränk bekommt eine Uhrzeit.</p>
-        <div class="beispiel"><b>Beispiel:</b> Du sitzt in der Kneipe. Tipp bei jedem Getränk auf „+ Getränk“. Fürs nächste Bier derselben Sorte reicht „Nochmal das Gleiche“. Hast du die Uhrzeit vergessen, tippst du auf den Eintrag und änderst sie. „Jetzt“ zeigt dir dann live, wo du stehst.</div>
+        <p><b>Detail</b> ist zum Mitschreiben, während du trinkst. Jedes Getränk bekommt eine Uhrzeit.</p>
+        <div class="beispiel"><b>Beispiel:</b> Du sitzt in der Kneipe. Tipp bei jedem Getränk auf „+ Getränk“. Fürs nächste Bier derselben Sorte reicht „Nochmal das Gleiche“. Hast du die Uhrzeit vergessen, tippst du rechts im Eintrag auf die Uhrzeit und änderst sie. Ein Tipp auf den Eintrag selbst öffnet ihn zum Bearbeiten, das Kreuz löscht ihn (zweimal tippen). „Jetzt“ zeigt dir dann live, wo du stehst.</div>
 
         <h4>3. Essen</h4>
-        <p>Essen bremst die Aufnahme: Nach einem Döner steigt der Wert langsamer und bleibt niedriger. Im Reiter <b>🍽 Essen</b> suchst du ein Gericht, tippst es an und fügst es dem Abend hinzu. Das gilt für den Detailmodus. Im Schnellmodus wählst du den Magen von Hand.</p>
+        <p>Essen bremst die Aufnahme: Nach einem Döner steigt der Wert langsamer und bleibt niedriger. Im Reiter <b>Essen</b> suchst du ein Gericht, tippst es an und fügst es dem Abend hinzu. Das gilt für den Detailmodus. Im Schnellmodus wählst du den Magen von Hand.</p>
         <div class="beispiel"><b>Beispiel:</b> Du isst um 20:05 einen Döner. Suche „Döner“, tippe ihn an, stell die Uhrzeit auf 20:05 und tippe „Zum Abend hinzufügen“. Direkt darunter steht, wie stark das Essen wirkt.</div>
 
         <h4>4. Ich will fahren</h4>
-        <p>Auf Schnell und Detail gibt es die einklappbare Karte „Ich will fahren“. Dort stellst du Tag, Uhrzeit und Zielwert ein. Die App zeigt dir, ob es passt (✅), knapp ist (⚠️) oder nicht passt (❌), und ab wann es sicher ist.</p>
+        <p>Auf Schnell und Detail gibt es die einklappbare Karte „Ich will fahren“. Dort stellst du Tag, Uhrzeit und Zielwert ein. Die App zeigt dir, ob es passt (grüner Haken), knapp ist (gelbes Warnzeichen) oder nicht passt (rotes Kreuz), und ab wann es auch im ungünstigen Fall passt.</p>
         <div class="beispiel"><b>Beispiel:</b> Du musst morgen um 7:00 Uhr los und willst nüchtern sein. Stell „morgen“, 07:00 und 0,0 ‰ ein. Im Detailmodus sagt dir „Noch möglich“ im Ergebnis zusätzlich, wie viele weitere Getränke bis dahin noch passen.</div>
 
         <h4>5. Streifen und Ergebnis</h4>
-        <p>Der Streifen oben zeigt <b>Jetzt</b>, den <b>Höchstwert</b> mit Uhrzeit und wann du <b>nüchtern</b> bist. Ein Tipp darauf öffnet den Reiter <b>📊 Ergebnis</b>. Dort stehen auch „unter 0,5 ‰“, „unter 0,3 ‰“, die Kurve und „Geht noch eins?“, das ein weiteres Getränk durchrechnet, bevor du es bestellst. Zu jedem Wert gibt es eine Spanne. Für die Fahrentscheidung zählt immer der ungünstige Fall.</p>
+        <p>Der Streifen oben zeigt groß den Wert von <b>jetzt</b>, daneben den <b>Höchstwert</b> mit Uhrzeit und wann du <b>nüchtern</b> bist. Ein Tipp darauf öffnet den Reiter <b>Ergebnis</b>. Dort siehst du oben den Wert mit einer kleinen Kurve (antippen springt zur großen Kurve), darunter drei Kacheln „unter 0,5 ‰“, „unter 0,3 ‰“ und „nüchtern“, außerdem die große Kurve und „Geht noch eins?“, das ein weiteres Getränk durchrechnet, bevor du es bestellst. Zu jedem Wert gibt es eine Spanne. Für die Fahrentscheidung zählt immer der ungünstige Fall.</p>
 
         <h4>6. Abend abschließen und Tagebuch</h4>
-        <p>Am Ende tippst du im Detailmodus unten auf den roten Knopf „Abend abschließen“. Der Abend landet im <b>📖 Tagebuch</b>. Die App lernt daraus: Wer regelmäßig trinkt, baut schneller ab, wer lange nichts getrunken hat, langsamer. Das lässt sich im Profil abschalten.</p>
+        <p>Am Ende tippst du im Detailmodus unten auf den roten Knopf „Abend abschließen“. Der Abend landet im <b>Tagebuch</b>. Die App lernt daraus: Wer regelmäßig trinkt, baut schneller ab, wer lange nichts getrunken hat, langsamer. Das lässt sich im Profil abschalten.</p>
         <div class="beispiel"><b>Beispiel:</b> Du hast drei Wochen nichts getrunken. Die App rechnet dann wieder vorsichtiger, also mit langsamerem Abbau, als wenn du jede Woche trinkst.</div>
         <p><b>Auswertung:</b> Ganz oben im Tagebuch zeigt „Deine letzten 4 Wochen“, wie viel Alkohol du im Schnitt pro Woche getrunken hast, eingeordnet nach einer Leitlinie, dazu Rauschabende, Entwicklung zu den 4 Wochen davor, Kalorien und die Zeit, die deine Leber mit dem Abbau beschäftigt ist. Das sind Richtwerte, keine Diagnose, und es zählen nur eingetragene Abende.</p>
         <p><b>Abend nachtragen:</b> Fehlt ein Abend aus der Vergangenheit? Tippe im Tagebuch auf „+ Abend nachtragen“, wähle Datum, Von und Bis, füge die Getränke hinzu und speichere. Die Getränke werden gleichmäßig über den Zeitraum verteilt, der Höchstwert ist deshalb nur grob.</p>
@@ -117,7 +117,7 @@
         <div class="beispiel"><b>Beispiel:</b> Vor einem Beratungstermin wählst du die letzten 3 Monate, tippst auf „Protokoll drucken“ und speicherst es als PDF.</div>
 
         <h4>7. Mehrere Personen</h4>
-        <p>Im Profil legst du mit „+ Neu“ weitere Personen an. Jede hat eigenes Profil, Tagebuch und eigene Mischungen. Mit dem Feld „👤 Name · wechseln“ unter dem Titel springst du zwischen ihnen.</p>
+        <p>Im Profil legst du mit „+ Neu“ weitere Personen an. Jede hat eigenes Profil, Tagebuch und eigene Mischungen. Mit dem Feld „Name · wechseln“ unter dem Titel springst du zwischen ihnen.</p>
         <div class="beispiel"><b>Beispiel:</b> Du und ein Freund nutzt dasselbe Handy. Jeder legt sein Profil an und sieht nur seine eigenen Werte.</div>
 
         <h4>8. Sichern und umziehen</h4>
@@ -174,8 +174,8 @@
     <div class="knopfreihe"><button class="wahl" data-anz="text:normal">Normal</button><button class="wahl" data-anz="text:gross">Groß</button></div>
     <label for="anz-start">Startseite</label>
     <select id="anz-start">
-      <option value="zuletzt">Zuletzt benutzte Seite</option><option value="schnell">⚡ Schnell</option><option value="detail">📋 Detail</option>
-      <option value="essen">🍽 Essen</option><option value="ergebnis">📊 Ergebnis</option>
+      <option value="zuletzt">Zuletzt benutzte Seite</option><option value="schnell">Schnell</option><option value="detail">Detail</option>
+      <option value="essen">Essen</option><option value="ergebnis">Ergebnis</option>
     </select>
     </div>
 
@@ -279,7 +279,7 @@
     </div>
 
     <div class="einst-seite versteckt" id="es-ueber">
-    <p class="klein">Der Promillerechner ist eine Schätzung und kein Messgerät. Version 1.3.0 (12.12.2026). Quelltext, Studienquellen und Messungen melden: <a href="https://github.com/skircheis-dot/Promillerechner" target="_blank" rel="noopener" style="color:var(--akzent)">GitHub</a>.</p>
+    <p class="klein">Der Promillerechner ist eine Schätzung und kein Messgerät. Version 1.4.0 (12.12.2026). Quelltext, Studienquellen und Messungen melden: <a href="https://github.com/skircheis-dot/Promillerechner" target="_blank" rel="noopener" style="color:var(--akzent)">GitHub</a>.</p>
     </div>
   </div>
 </div>
@@ -294,15 +294,15 @@
     .tabs button { flex:1; padding:11px 2px; border:none; border-radius:10px; background:transparent; font-size:14px; color:var(--grau); }
     .tabs button.aktiv { background:var(--akzent); color:#16181d; font-weight:700; }
   </style>
-  <h1><span style="white-space:nowrap">🍺 Promillerechner</span> <span style="display:flex;align-items:baseline;gap:8px;white-space:nowrap"><span id="speicher-status">lädt …</span><button id="einst-auf" aria-label="Einstellungen" style="background:none;border:none;font-size:22px;padding:0 2px;color:var(--text)">⚙️</button></span></h1>
+  <h1><span class="kopf-block"><small id="kopf-datum">Promillerechner</small><span id="kopf-titel">Promillerechner</span></span> <span class="kopf-rechts"><span id="speicher-status">lädt …</span><button id="einst-auf" aria-label="Einstellungen"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M19.0 12.0L21.6 12.0M16.9 16.9L18.8 18.8M12.0 19.0L12.0 21.6M7.1 16.9L5.2 18.8M5.0 12.0L2.4 12.0M7.1 7.1L5.2 5.2M12.0 5.0L12.0 2.4M16.9 7.1L18.8 5.2" stroke-width="3"/></svg></button></span></h1>
   <button id="person-zeile" class="versteckt" type="button"></button>
   <button id="streifen" class="versteckt" type="button" aria-label="Ergebnis öffnen"></button>
   <div class="tabs">
-    <button data-modus="essen"><i>🍽</i><span>Essen</span></button>
-    <button data-modus="schnell"><i>⚡</i><span>Schnell</span></button>
-    <button data-modus="detail"><i>📋</i><span>Detail</span></button>
-    <button data-modus="ergebnis"><i>📊</i><span>Ergebnis</span></button>
-    <button data-modus="tagebuch"><i>📖</i><span>Tagebuch</span></button>
+    <button data-modus="essen"><i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10M17 3c-1.7 0-3 2-3 5.5S15.3 13 17 13v8M17 3v18"/></svg></i><span>Essen</span></button>
+    <button data-modus="schnell"><i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></i><span>Schnell</span></button>
+    <button data-modus="detail"><i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></i><span>Detail</span></button>
+    <button data-modus="ergebnis"><i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c3 0 4-9 7-9s3 6 6 6 3-4 5-4"/><path d="M3 21h18"/></svg></i><span>Ergebnis</span></button>
+    <button data-modus="tagebuch"><i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19v2M9 7h6"/></svg></i><span>Tagebuch</span></button>
   </div>
 
   <!-- ===================== Profil ===================== -->
@@ -391,9 +391,9 @@
   <div id="ansicht-detail">
     <button class="uebernehmen versteckt" id="aus-schnell">↙ Werte aus dem Schnellmodus übernehmen</button>
     <div class="aktionen">
-      <button class="gross" id="d-nochmal">🍺 Nochmal das Gleiche</button>
-      <button class="mittel" id="d-plus-getraenk">+ Getränk</button>
-      <button class="mittel" id="d-plus-essen">+ Essen</button>
+      <button class="gross" id="d-nochmal">Nochmal das Gleiche</button>
+      <button class="mittel" id="d-plus-getraenk"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Getränk</button>
+      <button class="mittel" id="d-plus-essen"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Essen</button>
     </div>
     <div class="nochmal-wahl versteckt" id="d-nochmal-wahl"></div>
 
@@ -418,7 +418,7 @@
       <label for="e-typ">Was?</label><select id="e-typ"></select>
       <p class="klein" id="e-info"></p>
       <label for="e-zeit">Uhrzeit</label><input id="e-zeit" type="time">
-      <button class="link-knopf" id="e-zum-reiter" style="margin-top:10px">🍽 Lieber genau zusammenstellen …</button>
+      <button class="link-knopf" id="e-zum-reiter" style="margin-top:10px">Lieber genau zusammenstellen …</button>
       <div class="knopfreihe"><button class="abbr" data-zu="panel-essen">Abbrechen</button><button class="ok" id="e-ok">Eintragen</button></div>
     </section>
 
@@ -428,7 +428,7 @@
       <select id="d-magen"></select>
       <div class="klein" id="d-magen-info" style="margin-top:6px"></div>
       <div id="d-liste" style="margin-top:10px"></div>
-      <div class="fuss"><span class="klein" id="d-summe"></span></div>
+      <div class="fuss"><span class="klein" id="d-summe"></span><span class="klein" id="d-tipp">Eintrag antippen zum Ändern</span></div>
     </section>
   </div>
 
@@ -552,13 +552,15 @@
     #probe-box { margin-top:12px; padding:12px; border-radius:12px; background:var(--probe-bg); border:1px dashed var(--akzent); font-size:15px; line-height:1.45; }
   </style>
   <section class="karte rechner versteckt" id="ergebnis">
-    <div class="knopfreihe" id="quelle-wahl" style="margin-bottom:18px"><button class="wahl" data-quelle="schnell">⚡ aus Schnell</button><button class="wahl" data-quelle="detail">📋 aus Detail</button></div>
-    <h2 id="erg-titel">Ergebnis</h2>
+    <div class="seg" id="quelle-wahl" role="tablist" aria-label="Berechnung aus"><button class="wahl" data-quelle="schnell">aus Schnell</button><button class="wahl" data-quelle="detail">aus Detail</button></div>
+    <div class="hero-kopf"><h2 id="erg-titel">Ergebnis</h2><span id="erg-spitze"></span></div>
     <div class="gross-zahl" id="erg-zahl">–</div>
     <div class="unter" id="erg-unter">Noch nichts eingetragen.</div>
+    <svg id="mini-kurve" class="versteckt" viewBox="0 0 340 112" preserveAspectRatio="none" role="button" aria-label="Zur großen Kurve"></svg>
     <div id="fahrt-status-erg" class="versteckt"></div>
+    <div id="erg-kacheln" class="kacheln"></div>
     <div id="erg-zeilen"></div>
-    <button id="probe-knopf" class="versteckt">🤔 Geht noch eins?</button>
+    <button id="probe-knopf" class="versteckt"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17v.5"/></svg> Geht noch eins?</button>
     <div id="probe-box" class="versteckt"></div>
     <p class="klein" style="margin-top:12px">Wahrscheinlicher Wert, darunter der Bereich bei schnellerem bzw. langsamerem Abbau. Für die Fahrentscheidung zählt der ungünstige Fall. Schätzung aus einem Modell, keine Messung.</p>
   </section>
@@ -580,7 +582,7 @@
     th, td { padding:6px 4px; text-align:left; border-top:1px solid var(--linie); } th { color:var(--grau); font-weight:500; }
   </style>
   <details class="karte rechner versteckt" id="test-karte">
-    <summary class="kopf"><span>🧪 Testlabor</span></summary>
+    <summary class="kopf"><span class="mit-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21.5h11.6a2 2 0 0 0 1.7-3L14 9V3M7 15h10"/></svg>Testlabor</span></summary>
     <p class="klein">Zur Einordnung: Ergebnisse des Online-Rechners promillerechner.de, einem unabhängigen Angebot Dritter ohne Verbindung zu dieser App. Die Werte wurden am 10.12.2026 von Hand mit diesen Eingaben abgefragt (180 cm, 71 kg, 38 J., Mann, Magen leer, 19–22 Uhr, 3 × 0,5 l Bier mit 5,3 %), pro Test ist eine Sache geändert. Dort können sich die Werte inzwischen geändert haben. „Max PR“ ist der dort ausgegebene Höchstwert. Das ist keine Bewertung des anderen Angebots, die Rechner nutzen unterschiedliche Annahmen. Unser Modell rechnet hier mit Abbau 0,15 ‰/h und liegt im Schnitt etwas darunter. Bei vollem Magen rechnet es mit einer stärkeren Bremswirkung des Essens, wie sie die Studien unten zeigen.</p>
     <table><thead><tr><th>Test</th><th>Max PR</th><th>Max wir</th><th>Abw.</th></tr></thead><tbody id="testlabor"></tbody></table>
     <h2 style="margin-top:18px">Fallstudien: Trinkversuche mit Blutmessung</h2>
@@ -590,10 +592,10 @@
 
   <!-- ===================== Über / Hinweise ===================== -->
   <details class="karte rechner versteckt" id="ueber-karte">
-    <summary class="kopf"><span>ℹ️ Hinweise & Grenzen</span></summary>
+    <summary class="kopf"><span class="mit-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Hinweise & Grenzen</span></summary>
     <p class="klein"><b>Das ist eine Schätzung, keine Messung.</b> Die App kann dir nicht sagen, ob du fahren darfst. Wer getrunken hat, fährt nicht. Das gilt auch am nächsten Morgen. Auch ein Atemtester ist ungenau und ersetzt keinen Blutwert.</p>
     <p class="klein">Die Rechnung gilt für gesunde Erwachsene. Nicht berücksichtigt sind u. a. Medikamente, Lebererkrankungen, Schwangerschaft, Magen-Operationen, Müdigkeit und starke Gewöhnung. Die Streuung zwischen Menschen ist groß: Der Abbau liegt individuell grob zwischen 0,10 und 0,25 ‰ pro Stunde, der Spitzenwert nach gleicher Menge weicht oft um 20 % ab. Darum zeigt die App Bereiche, und für die Fahrentscheidung zählt der ungünstige Fall.</p>
-    <p class="klein">Die Marken 0,5 ‰ und 0,3 ‰ sind Rechenmarken und keine Erlaubnis zum Fahren. Gesetzlich zählen die tatsächliche Blutalkoholkonzentration und dein Zustand. In der Probezeit und unter 21 gilt 0,0 ‰. Nutzung auf eigene Verantwortung, es wird keine Haftung für die Ergebnisse übernommen, soweit gesetzlich zulässig. Mehr unter ⚙️ Einstellungen › Rechtliches.</p>
+    <p class="klein">Die Marken 0,5 ‰ und 0,3 ‰ sind Rechenmarken und keine Erlaubnis zum Fahren. Gesetzlich zählen die tatsächliche Blutalkoholkonzentration und dein Zustand. In der Probezeit und unter 21 gilt 0,0 ‰. Nutzung auf eigene Verantwortung, es wird keine Haftung für die Ergebnisse übernommen, soweit gesetzlich zulässig. Mehr unter Einstellungen (Zahnrad oben rechts) › Rechtliches.</p>
     <p class="klein">Deine Eingaben bleiben auf deinem Gerät (bzw. in deinem eigenen Konto), es gibt kein Tracking.</p>
     <p class="klein">Mit Messwerten, die du kennst (Blutprobe oder gutes Messgerät), kannst du die Rechnung verbessern: <a href="https://github.com/skircheis-dot/Promillerechner/issues/new/choose" style="color:var(--akzent)">Messung melden</a>. Quellen und Methode stehen im Repository.</p>
   </details>
@@ -753,6 +755,157 @@
   #ansicht-schnell, #ansicht-detail, #ansicht-tagebuch, #ansicht-essen { animation:rein .25s ease; }
   .overlay { z-index:60; }
   .overlay .blatt { border-radius:28px 28px 0 0; padding:26px 22px calc(26px + env(safe-area-inset-bottom)); }
+</style>
+<style id="design3">
+  /* ===== Design 3 (1.4.0): iOS-Optik, echte Icons, schwebende Tab-Leiste, Ergebnis als Hero ===== */
+  :root { --hg:#000000; --karte:#151518; --feld:#222226; --feld2:#1c1c20; --rand:#2c2c31; --rand2:#2c2c31; --linie:rgba(255,255,255,.08);
+          --text:#f5f5f7; --grau:#8e8e96; --akzent:#f2b23a; --rot:#ff6369; --gelb:#f5d04a; --gruen:#3ccf7a; --eingabe:#1c1c20;
+          --akzent-weich:rgba(242,178,58,.16); --ok-bg:rgba(60,207,122,.14); --ok-text:#62dc94; --warn-bg:rgba(245,208,74,.14); --warn-text:#f5d04a;
+          --nein-bg:rgba(255,99,105,.15); --nein-text:#ff8a8f; --an-bg:rgba(242,178,58,.16);
+          --schatten:none; --leiste:rgba(28,28,32,.72); --zahl:"SF Pro Rounded", ui-rounded, -apple-system, system-ui, sans-serif; }
+  @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
+          --hg:#f2f2f7; --karte:#ffffff; --feld:#f2f2f6; --feld2:#f4f4f7; --rand:#e3e3e8; --rand2:#e3e3e8; --linie:rgba(0,0,0,.07);
+          --text:#111114; --grau:#82828b; --akzent:#e39a12; --rot:#e5484d; --gelb:#b58900; --gruen:#1f9d55; --eingabe:#f7f7fa;
+          --akzent-weich:rgba(227,154,18,.14); --ok-bg:rgba(31,157,85,.11); --ok-text:#1a7f45; --warn-bg:rgba(214,160,0,.13); --warn-text:#8a6400;
+          --nein-bg:rgba(229,72,77,.11); --nein-text:#c2363b; --an-bg:rgba(227,154,18,.14);
+          --schatten:0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.06); --leiste:rgba(255,255,255,.72); } }
+  :root[data-theme="light"] {
+          --hg:#f2f2f7; --karte:#ffffff; --feld:#f2f2f6; --feld2:#f4f4f7; --rand:#e3e3e8; --rand2:#e3e3e8; --linie:rgba(0,0,0,.07);
+          --text:#111114; --grau:#82828b; --akzent:#e39a12; --rot:#e5484d; --gelb:#b58900; --gruen:#1f9d55; --eingabe:#f7f7fa;
+          --akzent-weich:rgba(227,154,18,.14); --ok-bg:rgba(31,157,85,.11); --ok-text:#1a7f45; --warn-bg:rgba(214,160,0,.13); --warn-text:#8a6400;
+          --nein-bg:rgba(229,72,77,.11); --nein-text:#c2363b; --an-bg:rgba(227,154,18,.14);
+          --schatten:0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.06); --leiste:rgba(255,255,255,.72); color-scheme:light; }
+  body { padding:calc(14px + env(safe-area-inset-top)) 16px calc(118px + env(safe-area-inset-bottom)); -webkit-font-smoothing:antialiased; }
+  .ico { width:1.15em; height:1.15em; flex:none; vertical-align:-.2em; }
+
+  /* Kopf: großer Titel wie in iOS-Apps */
+  h1 { margin:6px 2px 16px; align-items:flex-end; }
+  .kopf-block { display:flex; flex-direction:column; min-width:0; }
+  #kopf-datum { font-size:13px; font-weight:600; color:var(--grau); letter-spacing:0; }
+  #kopf-titel { font-size:32px; font-weight:800; letter-spacing:-.03em; line-height:1.15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .kopf-rechts { display:flex; align-items:center; gap:8px; white-space:nowrap; padding-bottom:4px; }
+  #einst-auf { width:38px; height:38px; display:grid; place-items:center; border:none; color:var(--text) !important; font-size:20px !important; }
+  #einst-auf .ico { width:21px; height:21px; }
+  #einst-auf.punkt::after { top:2px; right:2px; }
+  #person-zeile { display:inline-flex; align-items:center; gap:6px; margin:-6px 0 14px 2px; font-weight:600; font-size:13.5px; padding:7px 12px 7px 9px; }
+  #person-zeile .ico { color:var(--akzent); }
+
+  /* Karten */
+  .karte { border-radius:24px; padding:20px 18px; margin-bottom:14px; }
+  .karte h2 { font-size:19px; }
+  details.karte > summary::after { font-size:24px; }
+  .mit-ico { display:inline-flex; align-items:center; gap:10px; }
+  .mit-ico .ico { color:var(--akzent); width:20px; height:20px; }
+
+  /* Felder ruhiger */
+  input, select { border-radius:14px; min-height:50px; padding:13px 15px; }
+  label { margin:16px 0 7px; font-size:13.5px; font-weight:600; }
+  .klein { font-size:13px; }
+
+  /* Knöpfe */
+  .gross { display:flex; align-items:center; justify-content:center; gap:9px; padding:17px; font-size:17px; font-weight:700; border-radius:18px; box-shadow:none; }
+  .gross .ico { width:19px; height:19px; }
+  .mittel { display:flex; align-items:center; justify-content:center; gap:7px; padding:15px; border-radius:18px; font-size:16px; }
+  .mittel .ico { width:17px; height:17px; }
+  .aktionen { gap:10px; margin-bottom:14px; }
+  .ok, .abbr { border-radius:14px; }
+  .tages-ende { border-radius:18px; font-size:18px; font-weight:700; padding:18px 14px; }
+  #probe-knopf { display:flex; align-items:center; justify-content:center; gap:8px; border-radius:16px; }
+  #probe-knopf.versteckt { display:none; }
+
+  /* Segment-Schalter (aus Schnell / aus Detail) */
+  .seg { display:flex; gap:0; background:var(--feld); border-radius:12px; padding:3px; margin:0 0 18px; }
+  .seg .wahl { flex:1; padding:8px; font-size:14px; font-weight:600; border:none; border-radius:9px !important; background:transparent; color:var(--grau); }
+  .seg .wahl.aktiv { background:var(--karte); color:var(--text); border:none; box-shadow:0 1px 3px rgba(0,0,0,.14); }
+  :root[data-theme="dark"] .seg .wahl.aktiv { background:#3a3a40; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .seg .wahl.aktiv { background:#3a3a40; } }
+
+  /* Ergebnis als Hero-Karte */
+  #ergebnis { background:var(--karte); padding:18px 18px 18px; }
+  .hero-kopf { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+  #ergebnis h2 { font-size:13px; text-transform:none; letter-spacing:0; text-align:left; margin:0; color:var(--grau); font-weight:600; }
+  #erg-spitze { font-size:13px; color:var(--grau); font-weight:600; white-space:nowrap; }
+  .gross-zahl { font-family:var(--zahl); font-variant-numeric:tabular-nums; font-size:76px; font-weight:700; letter-spacing:-.03em; text-align:left; margin:8px 0 2px; line-height:1; }
+  .gross-zahl small { font-size:32px; font-weight:600; color:var(--grau); margin-left:6px; letter-spacing:0; }
+  .unter { text-align:left; font-size:13.5px; margin-bottom:0; }
+  #mini-kurve { display:block; width:100%; height:112px; margin:14px 0 2px; cursor:pointer; }
+  #mini-kurve.versteckt { display:none; }
+  #mini-kurve text { fill:var(--grau); font-size:10px; font-family:-apple-system,system-ui,sans-serif; }
+  #fahrt-status-erg { margin:14px 0 0; }
+
+  /* Fahrt-Check als Status-Pille */
+  .st-ok, .st-knapp, .st-nein { display:flex; gap:10px; align-items:flex-start; border-radius:16px; padding:12px 14px; font-size:14.5px; line-height:1.4; }
+  .st-ic { flex:none; width:22px; height:22px; border-radius:50%; display:grid; place-items:center; color:#fff; margin-top:1px; }
+  .st-ic .ico { width:14px; height:14px; stroke-width:3; }
+  .st-ok .st-ic { background:var(--gruen); } .st-knapp .st-ic { background:var(--gelb); } .st-nein .st-ic { background:var(--rot); }
+  .st-sub { margin-top:4px; font-size:12px; color:var(--grau); }
+
+  /* Kacheln 0,5 / 0,3 / nüchtern */
+  .kacheln { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin:14px 0 4px; }
+  .kacheln:empty { display:none; }
+  .kachel { background:var(--feld); border-radius:16px; padding:11px 11px 10px; min-width:0; }
+  .k-t { display:flex; align-items:center; gap:5px; font-size:12px; font-weight:600; color:var(--grau); white-space:nowrap; }
+  .k-t i { width:8px; height:8px; border-radius:50%; flex:none; }
+  .k-z { font-family:var(--zahl); font-variant-numeric:tabular-nums; font-size:25px; font-weight:700; letter-spacing:-.02em; margin-top:5px; }
+  .k-s { font-size:11px; line-height:1.3; color:var(--grau); margin-top:2px; font-variant-numeric:tabular-nums; }
+  .erg-zeile { padding:13px 0; font-size:15.5px; }
+
+  /* Streifen auf Schnell/Detail: große Zahl, daneben Höchstwert und nüchtern */
+  #streifen { display:flex; align-items:center; gap:14px; padding:12px 16px; text-align:left; border-radius:22px; margin:0 0 14px; top:calc(8px + env(safe-area-inset-top)); }
+  #streifen.versteckt { display:none; }
+  .sw-zahl { font-family:var(--zahl); font-variant-numeric:tabular-nums; font-size:38px; font-weight:700; letter-spacing:-.02em; line-height:1; display:flex; flex-direction:column; }
+  .sw-zahl small { font-family:-apple-system,system-ui,sans-serif; font-size:11px; font-weight:600; letter-spacing:0; color:var(--grau); text-transform:none; margin-bottom:3px; }
+  .sw-zahl em { font-style:normal; font-size:18px; font-weight:600; color:var(--grau); margin-left:3px; }
+  .sw-info { flex:1; font-size:13px; line-height:1.45; color:var(--grau); min-width:0; }
+  .sw-info b { color:var(--text); font-variant-numeric:tabular-nums; }
+  .sw-pfeil { color:var(--grau); font-size:24px; line-height:1; }
+  #streifen .leer { flex:1; text-align:center; }
+
+  /* Getränkeliste wie eine iOS-Liste */
+  .eintrag { grid-template-columns:36px 1fr auto 30px; gap:12px; padding:9px 0; border-top:none; position:relative; }
+  .eintrag + .eintrag::before { content:""; position:absolute; top:0; left:48px; right:0; border-top:1px solid var(--linie); }
+  .eintrag .was { font-size:15.5px; font-weight:600; min-width:0; }
+  .eintrag .was small { font-weight:500; font-size:12.5px; margin-top:1px; }
+  .eintrag .was small::after { content:none; }
+  .eintrag.essen .was { color:var(--text); }
+  .eintrag input[type=time] { width:auto; min-width:0; min-height:0; padding:4px 2px; border:none; background:transparent; color:var(--grau); font-size:15px; font-weight:600; text-align:right; font-variant-numeric:tabular-nums; }
+  .eintrag input[type=time]::-webkit-calendar-picker-indicator { display:none; }
+  .eintrag .x { width:30px; height:30px; border-radius:50%; display:grid; place-items:center; font-size:12px; background:var(--feld); padding:0; }
+  .eintrag .x .ico { width:13px; height:13px; }
+  .eintrag .x.sicher { width:auto; padding:0 8px; border-radius:15px; grid-column:4; }
+  .tile { width:36px; height:36px; border-radius:11px; display:grid; place-items:center; cursor:pointer; }
+  .tile .ico { width:19px; height:19px; }
+  .t-bier { background:rgba(227,154,18,.15); color:var(--akzent); }
+  .t-wein { background:rgba(175,82,222,.14); color:#b05fd8; }
+  .t-schnaps { background:rgba(229,72,77,.13); color:var(--rot); }
+  .t-long { background:rgba(10,132,255,.13); color:#2b8cf0; }
+  .t-cocktail { background:rgba(255,55,140,.13); color:#ec4c8f; }
+  .t-becher { background:var(--feld); color:var(--grau); }
+  .t-essen { background:rgba(31,157,85,.13); color:var(--gruen); }
+  .fuss { flex-wrap:wrap; }
+  #d-tipp { margin:0; }
+  .nochmal-wahl button { display:inline-flex; align-items:center; gap:6px; border:none; background:var(--karte); box-shadow:var(--schatten); }
+  .nochmal-wahl button .ico { width:16px; height:16px; color:var(--akzent); }
+
+  /* Einstellungen: farbige Symbolkacheln wie in iOS */
+  .es-zeile i { width:34px; height:34px; border-radius:9px; color:#fff; font-size:18px; }
+  .es-zeile i .ico { width:19px; height:19px; }
+  .es-zeile { padding:11px 2px; }
+  .es-zeile b { font-size:16.5px; }
+
+  /* Tab-Leiste: schwebend, Milchglas */
+  .tabs { left:12px; right:12px; bottom:calc(10px + env(safe-area-inset-bottom)); padding:6px; border-radius:32px; border:1px solid var(--linie);
+          max-width:520px; margin:0 auto; box-shadow:0 10px 30px rgba(0,0,0,.18); gap:2px; }
+  .tabs button { font-size:10.5px; font-weight:600; gap:3px; padding:7px 2px 6px; border-radius:26px; color:var(--grau); }
+  .tabs button i { padding:0; background:none !important; filter:none; opacity:1; display:grid; place-items:center; }
+  .tabs button i .ico { width:24px; height:24px; }
+  .tabs button.aktiv { color:var(--akzent); background:var(--akzent-weich); font-weight:700; }
+  .tabs button.aktiv .ico { stroke-width:2.3; }
+
+  /* Overlay-Blätter */
+  .overlay .blatt { border-radius:26px 26px 0 0; }
+  .tb-abend { border-top:1px solid var(--linie); }
+  .st-gross { font-family:var(--zahl); }
 </style>
   <section class="karte rechner" id="abschluss-karte">
     <button id="d-neu" class="tages-ende">Abend abschließen</button>
@@ -1418,7 +1571,7 @@ function anzeigeAnwenden() {
   document.querySelectorAll('meta[name="theme-color"]').forEach(m => {
     if (m.dataset.ur === undefined) { m.dataset.ur = m.content; m.dataset.med = m.getAttribute("media") || ""; }
     if (anzeige.theme === "auto") { m.content = m.dataset.ur; if (m.dataset.med) m.setAttribute("media", m.dataset.med); }
-    else { m.removeAttribute("media"); m.content = anzeige.theme === "hell" ? "#efede7" : "#0f1114"; }
+    else { m.removeAttribute("media"); m.content = anzeige.theme === "hell" ? "#f2f2f7" : "#000000"; }
   });
   document.querySelectorAll("[data-anz]").forEach(b => { const [k, v] = b.dataset.anz.split(":"); b.classList.toggle("aktiv", anzeige[k] === v); });
   const st = document.getElementById("anz-start"); if (st) st.value = anzeige.start;
@@ -1620,6 +1773,7 @@ function profilFehler() {
 document.querySelectorAll("[data-modus]").forEach(k => k.addEventListener("click", () => {
   zustand.modus = k.dataset.modus; probe = null; geaendert(); window.scrollTo && window.scrollTo(0, 0); }));
 document.querySelectorAll("[data-quelle]").forEach(b => b.addEventListener("click", () => { zustand.quelle = b.dataset.quelle; probe = null; geaendert(); }));
+$("mini-kurve").addEventListener("click", () => { const k = $("kurve-karte"); k.scrollIntoView && k.scrollIntoView({ behavior: "smooth", block: "start" }); });
 $("streifen").addEventListener("click", () => { zustand.modus = "ergebnis"; probe = null; geaendert(); window.scrollTo && window.scrollTo(0, 0); });
 $("person-zeile").addEventListener("click", () => einstellungenOeffnen("es-profil"));
 
@@ -1847,7 +2001,12 @@ function nochmal(vorlage) {
   zustand.detail.eintraege.push(Object.assign(JSON.parse(JSON.stringify(vorlage)), { ts: jetzt() })); probe = null; geaendert();
 }
 $("d-nochmal").addEventListener("click", () => nochmal(letztesGetraenk()));
-const symbol = e => e.id === "mix" ? "🍹" : ({ "Bier": "🍺", "Wein & Co": "🍷", "Schnaps & Likör": "🥃", "Longdrinks & Spritz": "🍹", "Cocktails": "🍸" })[(GETRAENKE[e.id] || {}).gruppe] || "🥤";
+const ICON = {essen:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10M17 3c-1.7 0-3 2-3 5.5S15.3 13 17 13v8M17 3v18"/></svg>',schnell:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',detail:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>',ergebnis:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c3 0 4-9 7-9s3 6 6 6 3-4 5-4"/><path d="M3 21h18"/></svg>',tagebuch:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19v2M9 7h6"/></svg>',zahnrad:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M19.0 12.0L21.6 12.0M16.9 16.9L18.8 18.8M12.0 19.0L12.0 21.6M7.1 16.9L5.2 18.8M5.0 12.0L2.4 12.0M7.1 7.1L5.2 5.2M12.0 5.0L12.0 2.4M16.9 7.1L18.8 5.2" stroke-width="3"/></svg>',person:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',personen:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg>',buch:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5c-3-.5-6 0-8 1.5zM12 6v14.5"/></svg>',pinsel:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>',speicher:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg>',papierkorb:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>',waage:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg>',info:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>',kolben:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21.5h11.6a2 2 0 0 0 1.7-3L14 9V3M7 15h10"/></svg>',haken:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>',warn:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17v.5"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>',kreuz:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',wdh:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/></svg>',plus:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',frage:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17v.5"/></svg>'};
+const GLAS = {bier:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h10v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM15 10h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2"/><path d="M5 8a3 3 0 0 1 3-3 3 3 0 0 1 5 0 2.5 2.5 0 0 1 2 3"/></svg>',wein:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l-.5 6a3.5 3.5 0 0 1-7 0zM12 13v8M8 21h8"/></svg>',schnaps:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5h10l-1.5 15h-7zM7.6 10h8.8"/></svg>',long:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10l-1 14H8zM14 7l2-5M7.4 12h9.2"/></svg>',cocktail:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16l-8 9zM12 13v8M8 21h8M15 4l3-2"/></svg>',becher:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12l-1.5 17h-9zM6.5 9h11"/></svg>',teller:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10M17 3c-1.7 0-3 2-3 5.5S15.3 13 17 13v8M17 3v18"/></svg>'};
+// Getränkeart -> Symbol und Farbklasse (Kachel in der Liste)
+const glasArt = e => e.id === "mix" ? "long" : ({ "Bier": "bier", "Wein & Co": "wein", "Schnaps & Likör": "schnaps", "Longdrinks & Spritz": "long", "Cocktails": "cocktail" })[(GETRAENKE[e.id] || {}).gruppe] || "becher";
+const symbol = e => GLAS[glasArt(e)];
+const kachel = e => e.art === "g" ? `<span class="tile t-${glasArt(e)}">${symbol(e)}</span>` : `<span class="tile t-essen">${GLAS.teller}</span>`;
 const getraenkSchluessel = e => e.id + "|" + (e.groesse || "") + "|" + (e.mix ? mixSchluessel(e.mix) : "") + "|" + (e.id === "eigen" ? e.ml + "|" + e.pct : "");
 // Verschiedene Getränke des Abends, zuletzt getrunkenes zuerst
 function verschiedeneGetraenke() {
@@ -1857,7 +2016,7 @@ function verschiedeneGetraenke() {
 function zeichneNochmal() {
   const l = letztesGetraenk(), arten = verschiedeneGetraenke();
   $("d-nochmal").disabled = !l;
-  $("d-nochmal").textContent = l ? `${symbol(l)} Nochmal: ${getraenkInfo(l).name}` : "🍺 Nochmal das Gleiche";
+  $("d-nochmal").innerHTML = l ? `${ICON.wdh} Nochmal: ${getraenkInfo(l).name}` : `${ICON.wdh} Nochmal das Gleiche`;
   const box = $("d-nochmal-wahl");
   box.classList.toggle("versteckt", arten.length < 2);
   if (arten.length < 2) { box.innerHTML = ""; return; }
@@ -1875,12 +2034,13 @@ function zeichneDetailListe() {
     const i = zustand.detail.eintraege.indexOf(e);
     const tag = tagText(e.ts);
     const was = e.art === "g"
-      ? `${symbol(e)} ${getraenkInfo(e).name}<small>${TEMPO[e.tempo].name}${tag ? " · " + tag : ""}</small>`
-      : `🍽 ${essenName(e)}<small>${e.teile ? "≈ " + essenWirkung(e.teile).kcal + " kcal" + (tag ? " · " + tag : "") : tag || "&nbsp;"}</small>`;
+      ? `${getraenkInfo(e).name}<small>${TEMPO[e.tempo].name}${tag ? " · " + tag : ""}</small>`
+      : `${essenName(e)}<small>${e.teile ? "≈ " + essenWirkung(e.teile).kcal + " kcal" + (tag ? " · " + tag : "") : tag || "&nbsp;"}</small>`;
     return `<div class="eintrag ${e.art === "e" ? "essen" : ""}">
-      <input type="time" value="${hhmm(e.ts)}" data-zeit="${i}" aria-label="Uhrzeit ändern">
+      <span data-bearbeite="${i}" role="button" aria-label="Ändern">${kachel(e)}</span>
       <div class="was" data-bearbeite="${i}" role="button">${was}</div>
-      <button class="x ${loeschKandidat === i ? "sicher" : ""}" data-loesch="${i}" aria-label="Löschen">${loeschKandidat === i ? "weg?" : "✕"}</button></div>`;
+      <input type="time" value="${hhmm(e.ts)}" data-zeit="${i}" aria-label="Uhrzeit ändern">
+      <button class="x ${loeschKandidat === i ? "sicher" : ""}" data-loesch="${i}" aria-label="Löschen">${loeschKandidat === i ? "weg?" : ICON.kreuz}</button></div>`;
   }).join("");
   const g = liste.filter(e => e.art === "g");
   $("d-summe").textContent = g.length + " Getränk" + (g.length === 1 ? "" : "e") + " · " + Math.round(g.reduce((s, e) => s + gramm(getraenkInfo(e)), 0)) + " g Alkohol";
@@ -2000,10 +2160,10 @@ function fahrtCheck(band, ft, schwelle) {
   const hoch = wertBei(band.hoch, ft), mitte = wertBei(band.mitte, ft);
   const sicherAb = unterAb(band.hoch, schwelle);
   const sicherText = schwelle === 0.05 ? "auch im ungünstigen Fall nüchtern" : "auch im ungünstigen Fall unter " + zielText(schwelle);
-  const hinweis = `<div style="margin-top:6px;font-size:12.5px;opacity:.85">Schätzung, keine Freigabe zum Fahren. Gesetzliche Grenzen und Ausfallerscheinungen zählen unabhängig davon.</div>`;
-  if (hoch < schwelle) return { klasse: "st-ok", text: `✅ <b>Rechnerisch ok.</b> Um ${uhr(ft)} wahrscheinlich ${komma(mitte)} ‰, ${sicherText}.${hinweis}` };
-  if (mitte < schwelle) return { klasse: "st-knapp", text: `⚠️ <b>Knapp.</b> Wahrscheinlich ja (${komma(mitte)} ‰), aber im ungünstigen Fall noch ${komma(hoch)} ‰. ${schwelle === 0.05 ? "Auch im ungünstigen Fall nüchtern" : "Auch im ungünstigen Fall unter " + zielText(schwelle)} erst ab ${uhr(sicherAb)}.${hinweis}` };
-  return { klasse: "st-nein", text: `❌ <b>Passt nicht.</b> Um ${uhr(ft)} wahrscheinlich noch ${komma(mitte)} ‰. ${schwelle === 0.05 ? "Auch im ungünstigen Fall nüchtern" : "Auch im ungünstigen Fall unter " + zielText(schwelle)} erst ab ${uhr(sicherAb)}.${hinweis}` };
+  const hinweis = `<div class="st-sub">Schätzung, keine Freigabe zum Fahren. Gesetzliche Grenzen und Ausfallerscheinungen zählen unabhängig davon.</div>`;
+  if (hoch < schwelle) return { klasse: "st-ok", text: `<span class="st-ic">${ICON.haken}</span><div><b>Rechnerisch ok.</b> Um ${uhr(ft)} wahrscheinlich ${komma(mitte)} ‰, ${sicherText}.${hinweis}</div>` };
+  if (mitte < schwelle) return { klasse: "st-knapp", text: `<span class="st-ic">${ICON.warn}</span><div><b>Knapp.</b> Wahrscheinlich ja (${komma(mitte)} ‰), aber im ungünstigen Fall noch ${komma(hoch)} ‰. ${schwelle === 0.05 ? "Auch im ungünstigen Fall nüchtern" : "Auch im ungünstigen Fall unter " + zielText(schwelle)} erst ab ${uhr(sicherAb)}.${hinweis}</div>` };
+  return { klasse: "st-nein", text: `<span class="st-ic">${ICON.kreuz}</span><div><b>Passt nicht.</b> Um ${uhr(ft)} wahrscheinlich noch ${komma(mitte)} ‰. ${schwelle === 0.05 ? "Auch im ungünstigen Fall nüchtern" : "Auch im ungünstigen Fall unter " + zielText(schwelle)} erst ab ${uhr(sicherAb)}.${hinweis}</div>` };
 }
 
 // ---------- Probegetränk ----------
@@ -2022,7 +2182,7 @@ function zeichneProbe(p, beta, bandOhne) {
   const ohne = unterAb(bandOhne.hoch, 0.05), mit = unterAb(bandMit.hoch, 0.05);
   const ft = fahrtZeit(), schwelle = Number(zustand.fahrt.ziel);
   let fahrt = "";
-  if (ft) { const c = fahrtCheck(bandMit, ft, schwelle); fahrt = `<div style="margin-top:8px">${c.text}</div>`; }
+  if (ft) { const c = fahrtCheck(bandMit, ft, schwelle); fahrt = `<div class="${c.klasse}" style="margin-top:10px">${c.text}</div>`; }
   box.innerHTML = `<b>Mit noch einem ${getraenkInfo(probe).name}</b> (ab ${hhmm(probe.ts)}):<br>
     Höchstwert ${komma(maximum(bandMit.mitte).c)} ‰ statt ${komma(maximum(bandOhne.mitte).c)} ‰<br>
     Nüchtern (ungünstiger Fall) ${uhr(mit)} statt ${uhr(ohne)} (+${komma((mit - ohne) / 60, 1)} h)${fahrt}
@@ -2041,13 +2201,43 @@ function zeile(titel, band, schwelle, jetztMin) {
   else wert = (m === null ? "–" : uhr(m)) + `<span class="bereich">${t === null ? "nie" : hhmm(t)} – ${hhmm(h)} ${tagText(h)}</span>`;
   return `<div class="erg-zeile"><span>${titel}</span><b>${wert}</b></div>`;
 }
+function kachelZeit(titel, punkt, band, schwelle, jetztMin) {
+  const m = unterAb(band.mitte, schwelle), t = unterAb(band.tief, schwelle), h = unterAb(band.hoch, schwelle);
+  let wert, sub;
+  if (h === null) { wert = "nie"; sub = "nicht erreicht"; }
+  else if (jetztMin !== null && h <= jetztMin) { wert = "✓"; sub = "schon drunter"; }
+  else { wert = m === null ? "–" : hhmm(m); sub = `${t === null ? "nie" : hhmm(t)}–${hhmm(h)}`; }
+  const tg = m !== null && !(jetztMin !== null && h !== null && h <= jetztMin) ? tagText(m) : "";
+  return `<div class="kachel"><div class="k-t"><i style="background:${punkt}"></i>${titel}</div><div class="k-z">${wert}</div><div class="k-s">${tg ? tg + ", " : ""}${sub}</div></div>`;
+}
+function zeichneMiniKurve(band, nun) {
+  const svg = $("mini-kurve");
+  if (!band) { svg.classList.add("versteckt"); return; }
+  svg.classList.remove("versteckt");
+  const W = 340, H = 112, U = 16, O = 6;
+  const t0 = band.hoch.t0, t1 = Math.max(unterAb(band.hoch, 0.01) || t0 + 60, nun || 0) + 30;
+  const cMax = Math.max(0.6, maximum(band.hoch).c * 1.1);
+  const x = t => (t - t0) / (t1 - t0) * W, y = c => H - U - c / cMax * (H - U - O);
+  const schritt = Math.max(1, Math.round((t1 - t0) / 120));
+  const pfad = k => { const p = []; for (let t = t0; t <= t1; t += schritt) p.push(x(t).toFixed(1) + "," + y(wertBei(k, t)).toFixed(1)); return p; };
+  const mitte = pfad(band.mitte), oben = pfad(band.hoch), unten = pfad(band.tief).reverse();
+  let s = `<defs><linearGradient id="mk-verlauf" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--akzent)" stop-opacity=".35"/><stop offset="1" stop-color="var(--akzent)" stop-opacity="0"/></linearGradient></defs>`;
+  [[0.5, "var(--rot)"], [0.3, "var(--gelb)"]].forEach(([c, f]) => { if (c < cMax) s += `<line x1="0" x2="${W}" y1="${y(c)}" y2="${y(c)}" style="stroke:${f}" stroke-opacity=".55" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/>`; });
+  s += `<polygon points="${oben.concat(unten).join(" ")}" style="fill:var(--akzent)" fill-opacity=".14"/>`;
+  s += `<polygon points="0,${H - U} ${mitte.join(" ")} ${W},${H - U}" fill="url(#mk-verlauf)"/>`;
+  s += `<polyline points="${mitte.join(" ")}" fill="none" style="stroke:var(--akzent)" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
+  if (nun && nun > t0 && nun < t1) s += `<line x1="${x(nun)}" x2="${x(nun)}" y1="${O}" y2="${H - U}" style="stroke:var(--text)" stroke-opacity=".25" vector-effect="non-scaling-stroke"/><circle cx="${x(nun)}" cy="${y(wertBei(band.mitte, nun))}" r="4.5" style="fill:var(--karte);stroke:var(--akzent)" stroke-width="2.5" vector-effect="non-scaling-stroke"/>`;
+  const dauer = t1 - t0, takt = dauer > 1440 ? 360 : dauer > 600 ? 180 : dauer > 240 ? 120 : 60;
+  for (let t = Math.ceil(t0 / takt) * takt; t <= t1 - takt / 3; t += takt) s += `<text x="${x(t)}" y="${H - 2}" text-anchor="${x(t) < 20 ? "start" : "middle"}">${hhmm(t)}</text>`;
+  svg.innerHTML = s;
+}
 function farbe(c) { return c >= 0.5 ? "var(--rot)" : c >= 0.3 ? "var(--gelb)" : c >= 0.05 ? "var(--akzent)" : "var(--gruen)"; }
 
 const quelleModus = () => (zustand.modus === "schnell" || zustand.modus === "detail") ? zustand.modus : (zustand.quelle || "detail");
 function streifenText(c, max, nuech, nueTag) {
-  return `<span class="sz"><small>Jetzt</small><b style="color:${farbe(c)}">${komma(c)} ‰</b></span>`
-    + `<span class="sz"><small>Höchstwert</small><b>${komma(max.c)} ‰</b><em>um ${hhmm(max.t)}${tagText(max.t) ? " " + tagText(max.t) : ""}</em></span>`
-    + `<span class="sz"><small>Nüchtern</small><b>${nuech}</b><em>${nueTag}</em></span>`;
+  return `<span class="sw-zahl" style="color:${farbe(c)}"><small>Jetzt</small><span>${komma(c)}<em>‰</em></span></span>`
+    + `<span class="sw-info">Höchstwert <b>${komma(max.c)}</b> um ${hhmm(max.t)}${tagText(max.t) ? " " + tagText(max.t) : ""}<br>nüchtern ${/\d/.test(nuech) ? "ca. " : ""}<b>${nuech}</b>${nueTag ? " " + nueTag : ""}</span>`
+    + `<span class="sw-pfeil">›</span>`;
 }
 function zeichneErgebnis() {
   const fehler = profilFehler();
@@ -2056,7 +2246,7 @@ function zeichneErgebnis() {
   const beta = gewohnheitBeta(zustand).beta;
   $("probe-knopf").classList.toggle("versteckt", !istDetail);
   if (fehler || !plan.getraenke.length) {
-    $("erg-zahl").textContent = "–"; $("erg-zahl").style.color = "";
+    $("erg-zahl").textContent = "–"; $("erg-zahl").style.color = ""; $("erg-spitze").textContent = ""; $("erg-kacheln").innerHTML = ""; zeichneMiniKurve(null);
     $("erg-unter").textContent = fehler || "Noch nichts eingetragen.";
     $("erg-zeilen").innerHTML = ""; $("fahrt-status").classList.add("versteckt"); $("probe-box").classList.add("versteckt");
     $("fahrt-status-erg").classList.add("versteckt");
@@ -2068,12 +2258,12 @@ function zeichneErgebnis() {
   let html = "";
   // Kopf: aktueller Wert (Detail und Schnell gleich), der Höchstwert steht darunter mit Uhrzeit
   const c = wertBei(band.mitte, nun);
-  $("erg-titel").textContent = "Jetzt (" + hhmm(nun) + " Uhr)";
-  $("erg-zahl").textContent = komma(c) + " ‰"; $("erg-zahl").style.color = farbe(c);
-  $("erg-unter").textContent = "Bereich " + komma(wertBei(band.tief, nun)) + " – " + komma(wertBei(band.hoch, nun)) + " ‰";
-  html += `<div class="erg-zeile"><span>Höchstwert</span><b>${komma(max.c)} ‰ <span class="tag">um ${hhmm(max.t)} ${tagText(max.t)}</span></b></div>`;
+  $("erg-titel").textContent = "Jetzt · " + hhmm(nun) + " Uhr";
+  $("erg-spitze").textContent = "Höchstwert " + komma(max.c) + " um " + hhmm(max.t) + (tagText(max.t) ? " " + tagText(max.t) : "");
+  $("erg-zahl").innerHTML = komma(c) + "<small>‰</small>"; $("erg-zahl").style.color = farbe(c);
+  $("erg-unter").textContent = "wahrscheinlich, Bereich " + komma(wertBei(band.tief, nun)) + " – " + komma(wertBei(band.hoch, nun)) + " ‰";
   const nurZukunft = istDetail ? nun : null;
-  html += zeile("Unter 0,5 ‰", band, 0.5, nurZukunft) + zeile("Unter 0,3 ‰", band, 0.3, nurZukunft) + zeile("Nüchtern (unter 0,05 ‰)", band, 0.05, nurZukunft);
+  $("erg-kacheln").innerHTML = kachelZeit("unter 0,5 ‰", "var(--rot)", band, 0.5, nurZukunft) + kachelZeit("unter 0,3 ‰", "var(--gelb)", band, 0.3, nurZukunft) + kachelZeit("nüchtern", "var(--gruen)", band, 0.05, nurZukunft);
   html += `<div class="erg-zeile"><span>Reiner Alkohol</span><b>${Math.round(plan.getraenke.reduce((s, g) => s + g.gramm, 0))} g</b></div>`;
 
   const ft = fahrtZeit(), schwelle = Number(zustand.fahrt.ziel);
@@ -2090,7 +2280,7 @@ function zeichneErgebnis() {
     const ziel = ft ? "bis zur Fahrt (" + uhr(ft) + ", " + zielText(schwelle) + ")" : "bis Höchstwert unter 0,5 ‰";
     let text;
     if (n < 0) text = `<b style="color:var(--rot)">Schon jetzt zu viel</b> – kein weiteres Getränk.`;
-    else if (n >= MAXN) text = `<b style="color:var(--gruen)">Beliebig viele ✅</b>`;
+    else if (n >= MAXN) text = `<b style="color:var(--gruen)">Beliebig viele</b>`;
     else text = `<b style="color:${n > 0 ? "var(--gruen)" : "var(--rot)"}">Noch höchstens ${n} × ${name}${n === 0 ? " – keins mehr" : ""}</b>`;
     html += `<div class="erg-zeile" style="display:block"><span style="color:var(--grau);font-size:14px">Noch möglich ${ziel}:</span><div style="margin-top:4px">${text}</div>`
       + (n > 0 && n < MAXN ? `<span class="klein">ab ${hhmm(ab)}, eins nach dem anderen im Abstand von ca. ${abstand} min, vorsichtig gerechnet</span>` : "") + `</div>`;
@@ -2114,7 +2304,7 @@ function zeichneErgebnis() {
     if (mitNeben < 0) text = `<b style="color:var(--rot)">Schon die Nebengetränke sind zu viel.</b> Ohne sie gingen höchstens ${ohneNeben} × ${name}.`;
     else {
       const ok = zh.anzahl <= mitNeben;
-      text = `<b style="color:${ok ? "var(--gruen)" : "var(--rot)"}">Höchstens ${mitNeben} × ${name} ${ok ? "✅" : "❌"}</b> (geplant: ${Number(zh.anzahl)})`;
+      text = `<b style="color:${ok ? "var(--gruen)" : "var(--rot)"}">Höchstens ${mitNeben} × ${name}</b> (geplant: ${Number(zh.anzahl)}${ok ? ", passt" : ", passt nicht"})`;
       if (hatNeben) text += `<br><span class="klein">mit den Nebengetränken wie eingetragen · ohne sie: ${ohneNeben}</span>`;
     }
     html += `<div class="erg-zeile" style="display:block"><span style="color:var(--grau);font-size:14px">Bis zur Fahrt (★ = Hauptgetränk):</span><div style="margin-top:4px">${text}</div></div>`;
@@ -2131,6 +2321,7 @@ function zeichneErgebnis() {
 
   zeichneProbe(zustand.profil, beta, band);
   zeichneKurve(band, nun, ft);
+  zeichneMiniKurve(band, nun);
   return band;
 }
 
@@ -2168,6 +2359,8 @@ function zeichne() {
   const istDetail = zustand.modus === "detail", istTb = zustand.modus === "tagebuch", istErg = zustand.modus === "ergebnis";
   const eingabe = zustand.modus === "schnell" || istDetail;
   document.querySelectorAll("[data-modus]").forEach(k => k.classList.toggle("aktiv", k.dataset.modus === zustand.modus));
+  $("kopf-titel").textContent = { essen: "Essen", schnell: "Schnellrechner", detail: "Heute Abend", ergebnis: "Ergebnis", tagebuch: "Tagebuch" }[zustand.modus] || "Promillerechner";
+  { const d = new Date(); $("kopf-datum").textContent = "Promillerechner · " + d.toLocaleDateString("de-DE", { weekday: "short", day: "numeric", month: "short" }); }
   $("ansicht-schnell").classList.toggle("versteckt", zustand.modus !== "schnell");
   $("ansicht-detail").classList.toggle("versteckt", !istDetail);
   $("ansicht-tagebuch").classList.toggle("versteckt", !istTb);
@@ -2178,7 +2371,7 @@ function zeichne() {
   document.querySelectorAll("[data-quelle]").forEach(b => b.classList.toggle("aktiv", b.dataset.quelle === (zustand.quelle || "detail")));
   const mehrere = Object.keys(zustand.personen).length > 1;
   $("person-zeile").classList.toggle("versteckt", !mehrere);
-  $("person-zeile").textContent = "👤 " + zustand.person.name + " · wechseln";
+  $("person-zeile").innerHTML = ICON.person + " " + zustand.person.name + " · wechseln";
   zeichneEssen();
   zeichneTagebuch();
   const hatDetail = zustand.detail.eintraege.some(e => e.art === "g");
@@ -2312,7 +2505,7 @@ function zeichneTagebuch() {
       <div class="tb-kopf" data-tb="${a.id}"><div>${datumText(a.beginn)} · ${hhmm(a.beginn)}–${hhmm(a.ende)}${a.notiz ? " 📝" : ""}</div><span class="klein">${offen ? "▲" : "▼"}</span></div>
       ${offen ? `<div class="tb-detail">
         <div class="klein" style="margin-bottom:6px">${g.length} Getränk${g.length === 1 ? "" : "e"} · ${a.gramm} g Alkohol · max ${komma(a.max)} ‰</div>
-        ${a.eintraege.map(e => `<div class="zeile"><span>${hhmm(e.ts)}</span><span>${e.art === "g" ? symbol(e) + " " + getraenkInfo(e).name : "🍽 " + essenName(e)}</span></div>`).join("")}
+        ${a.eintraege.map(e => `<div class="zeile"><span>${hhmm(e.ts)}</span><span>${e.art === "g" ? getraenkInfo(e).name : essenName(e)}</span></div>`).join("")}
         <textarea data-notiz="${a.id}" placeholder="Notiz, z. B. Anlass, wie ging's dir am nächsten Morgen …">${(a.notiz || "").replace(/</g, "&lt;")}</textarea>
         <div class="tb-knoepfe"><button data-tb-oeffnen="${a.id}">Wieder öffnen</button>
         <button data-tb-weg="${a.id}" class="${tbLoeschen === a.id ? "sicher" : ""}">${tbLoeschen === a.id ? "Wirklich löschen?" : "Löschen"}</button></div></div>` : ""}</div>`;
@@ -2471,7 +2664,7 @@ function protokollBauen() {
     <table class="dr-tab"><thead><tr><th>Datum, Zeit</th><th>Getränke</th><th class="r">Alkohol (g)</th><th class="r">Std.-Getr.*</th><th class="r">max. ‰ (geschätzt)</th><th>Notiz</th></tr></thead><tbody>${zeilen}</tbody></table>
     <p class="dr-fuss">* 1 Standardgetränk = 10 g reiner Alkohol. Alkohol in Gramm = Menge × Vol-% × 0,8, aus den eingetragenen Getränken.<br>
     Die Promillewerte sind Schätzungen eines Rechenmodells (Widmark/Watson), keine Messwerte. Die Angaben stammen aus den eigenen Einträgen der Person. Es sind nur im Tagebuch abgeschlossene Abende enthalten. Tage ohne Eintrag sind nicht automatisch trinkfrei, falls nicht alles erfasst wurde. Kein ärztliches oder rechtliches Dokument.<br>
-    Erstellt mit dem Promillerechner, Version 1.3.0.</p>
+    Erstellt mit dem Promillerechner, Version 1.4.0.</p>
   </div>`;
 }
 function protokollDrucken() {
