@@ -108,7 +108,7 @@
         <div class="beispiel"><b>Beispiel:</b> Du musst morgen um 7:00 Uhr los und willst nüchtern sein. Stell „morgen“, 07:00 und 0,0 ‰ ein. Im Detailmodus sagt dir „Noch möglich“ im Ergebnis zusätzlich, wie viele weitere Getränke bis dahin noch passen.</div>
 
         <h4>5. Streifen und Ergebnis</h4>
-        <p>Der Streifen oben zeigt groß den Wert von <b>jetzt</b>, daneben den <b>Höchstwert</b> mit Uhrzeit und wann du <b>nüchtern</b> bist. Ein Tipp darauf öffnet den Reiter <b>Ergebnis</b>. Dort siehst du oben den Wert mit einer kleinen Kurve (antippen springt zur großen Kurve), darunter drei Kacheln „unter 0,5 ‰“, „unter 0,3 ‰“ und „nüchtern“, außerdem die große Kurve und „Geht noch eins?“, das ein weiteres Getränk durchrechnet, bevor du es bestellst. Zu jedem Wert gibt es eine Spanne. Für die Fahrentscheidung zählt immer der ungünstige Fall.</p>
+        <p>Der Streifen oben zeigt groß den Wert von <b>jetzt</b>, daneben den <b>Höchstwert</b> mit Uhrzeit und wann du <b>nüchtern</b> bist. Ein Tipp darauf öffnet den Reiter <b>Ergebnis</b>. Dort siehst du oben den Wert mit einer kleinen Kurve (antippen springt zur großen Kurve), darunter drei Kacheln „unter 0,5 ‰“, „unter 0,3 ‰“ und „nüchtern“, außerdem die große Kurve und „Geht noch eins?“, das ein weiteres Getränk durchrechnet, bevor du es bestellst. Zu jedem Wert gibt es eine Spanne. Für die Fahrentscheidung zählt immer der ungünstige Fall. Was „wahrscheinlich“, „günstig“ und „ungünstig“ genau bedeuten, steht im Ergebnis unter der Karte zum Aufklappen.</p>
 
         <h4>6. Abend abschließen und Tagebuch</h4>
         <p>Am Ende tippst du im Detailmodus unten auf den roten Knopf „Abend abschließen“. Der Abend landet im <b>Tagebuch</b>. Die App lernt daraus: Wer regelmäßig trinkt, baut schneller ab, wer lange nichts getrunken hat, langsamer. Das lässt sich im Profil abschalten.</p>
@@ -335,7 +335,7 @@
     </div>
 
     <div class="einst-seite versteckt" id="es-ueber">
-    <p class="klein">Der Promillerechner ist eine Schätzung und kein Messgerät. Version 1.3.6 (12.12.2026). Quelltext, Studienquellen und Messungen melden: <a href="https://github.com/skircheis-dot/Promillerechner" target="_blank" rel="noopener" style="color:var(--akzent)">GitHub</a>.</p>
+    <p class="klein">Der Promillerechner ist eine Schätzung und kein Messgerät. Version 1.3.8 (12.12.2026). Quelltext, Studienquellen und Messungen melden: <a href="https://github.com/skircheis-dot/Promillerechner" target="_blank" rel="noopener" style="color:var(--akzent)">GitHub</a>.</p>
     </div>
   </div>
 </div>
@@ -635,7 +635,13 @@
     <div id="erg-zeilen"></div>
     <button id="probe-knopf" class="versteckt"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17v.5"/></svg> Geht noch eins?</button>
     <div id="probe-box" class="versteckt"></div>
-    <p class="klein" style="margin-top:12px">Wahrscheinlicher Wert für dein Profil, darunter der Bereich bei schnellerem bzw. langsamerem Abbau. Im ungünstigen Fall rechnet die App mit weniger Körperwasser, langsamerem Abbau und halber Bremswirkung des Essens. Für die Fahrentscheidung zählt der ungünstige Fall. Schätzung aus einem Modell, keine Messung.</p>
+    <details class="erg-erklaerung" style="margin-top:12px">
+      <summary class="klein"><b>Wahrscheinlich, günstig, ungünstig: Was heißt das?</b></summary>
+      <p class="klein"><b>Wahrscheinlich</b> ist die Mitte, also der Wert, der für jemanden mit deinem Profil am ehesten zu erwarten ist. Danach richten sich die großen Zahlen.</p>
+      <p class="klein"><b>Günstig</b> ist die untere Grenze des Bereichs: etwas schnellerer Abbau (0,015 ‰ pro Stunde mehr) und etwas weniger Alkohol im Blut. So niedrig kann es bei dir laufen, verlassen solltest du dich darauf nicht.</p>
+      <p class="klein"><b>Ungünstig</b> ist die obere Grenze: weniger Körperwasser, langsamerer Abbau (0,025 ‰ pro Stunde weniger), Essen bremst nur halb so stark, etwas mehr Alkohol im Blut und ohne den etwas schnelleren Abbau, den Frauen im Schnitt haben. Alle Aussagen zum Fahren rechnen mit diesem Fall („auch im ungünstigen Fall“).</p>
+      <p class="klein"><b>Warum ein Bereich?</b> Menschen unterscheiden sich stark, und auch dieselbe Person baut von Tag zu Tag unterschiedlich ab. Auch der ungünstige Fall ist keine feste Obergrenze: Müdigkeit, Krankheit oder Medikamente können den Wert weiter erhöhen. Es bleibt eine Schätzung aus einem Modell, keine Messung und keine Freigabe zum Fahren.</p>
+    </details>
   </section>
 
   <!-- ===================== Kurve ===================== -->
@@ -3080,7 +3086,7 @@ function protokollBauen() {
     <table class="dr-tab"><thead><tr><th>Datum, Zeit</th><th>Getränke</th><th class="r">Alkohol (g)</th><th class="r">Std.-Getr.*</th><th class="r">max. ‰ (geschätzt)</th><th>Notiz, Befinden</th></tr></thead><tbody>${zeilen}</tbody></table>
     <p class="dr-fuss">* 1 Standardgetränk = 10 g reiner Alkohol. Alkohol in Gramm = Menge × Vol-% × 0,8, aus den eingetragenen Getränken.<br>
     Die Promillewerte sind Schätzungen eines Rechenmodells (Widmark/Watson/Seidl), keine Messwerte. Die Angaben stammen aus den eigenen Einträgen der Person. Es sind nur im Tagebuch abgeschlossene Abende enthalten. Tage ohne Eintrag sind nicht automatisch trinkfrei, falls nicht alles erfasst wurde. Kein ärztliches oder rechtliches Dokument.<br>
-    Erstellt mit dem Promillerechner, Version 1.3.6.</p>
+    Erstellt mit dem Promillerechner, Version 1.3.8.</p>
   </div>`;
 }
 function protokollDrucken() {
