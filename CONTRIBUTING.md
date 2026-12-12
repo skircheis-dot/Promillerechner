@@ -10,4 +10,4 @@ Gute Messungen haben: bekannte Menge und Zeitpunkte der Getränke, bekanntes Ess
 
 Code-Änderungen: `src/engine.js` (Rechnung), `src/ui.html` (Oberfläche), danach `node build.js`. Wer die Parameter ändert, prüft im Testlabor der App, dass die Studienfälle nicht schlechter werden, und schreibt in den Pull Request, was sich verschoben hat.
 
-Der Rechner ist eine Schätzung und kein Messgerät. Bitte nutzt ihn nicht, um Fahrentscheidungen zu begründen.
+Beiträge (Messungen, Code) werden unter den im Repository geltenden Bedingungen veröffentlicht, bitte nur eigene Inhalte einreichen. Der Rechner ist eine Schätzung und kein Messgerät. Bitte nutzt ihn nicht, um Fahrentscheidungen zu begründen.

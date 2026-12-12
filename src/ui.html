@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var _a=JSON.parse(localStorage.getItem("promille_anzeige")||"{}");if(_a.theme==="hell")document.documentElement.dataset.theme="light";else if(_a.theme==="dunkel")document.documentElement.dataset.theme="dark";if(_a.text==="gross")document.documentElement.dataset.text="gross";}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Promillerechner</title>
 <meta name="claude:search" content="Ein Promillerechner als Handy-Web-App mit Schnellmodus und Detailmodus. Im Detailmodus trägt man Getränke und Mahlzeiten live mit Uhrzeit ein, im Schnellmodus Trinkzeit und Anzahl. Ausgabe sind aktueller Wert, Höchstwert und Uhrzeiten für 0,5, 0,3 und 0,0 Promille als wahrscheinlicher Wert mit Bereich, dazu Fahrzeitpunkt-Check, Probegetränk und Kurve. Dunkles Design mit großen Knöpfen, ähnlich einem BAK- oder Alkoholrechner.">
@@ -15,13 +16,17 @@
           --ok-bg:#1f3a29; --ok-text:#a9e6bb; --nein-bg:#4a2620; --nein-text:#ffb4a6; --eingabe:#1d2026;
           --probe-bg:#2b2a22; --lila:#cdb6ff; --gestrichelt:#4a505a; --abdunkeln:rgba(8,9,12,.82); }
   /* Hell-Modus: folgt der Einstellung des Handys (Einstellungen > Anzeige & Helligkeit) */
-  @media (prefers-color-scheme: light) {
-    :root { --hg:#f4f1ea; --karte:#ffffff; --feld:#efece5; --rand:#d3cfc4; --linie:#e6e2d8;
+  @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --hg:#f4f1ea; --karte:#ffffff; --feld:#efece5; --rand:#d3cfc4; --linie:#e6e2d8;
             --text:#1c1d21; --grau:#666972; --akzent:#d38f12; --rot:#c8432c; --gelb:#9a7400; --gruen:#2f8f4e;
             --feld2:#f2efe8; --rand2:#d3cfc4; --an-bg:#fbefcf; --warn-bg:#fbf0c9; --warn-text:#6e5200;
             --ok-bg:#dff3e5; --ok-text:#1d6a3a; --nein-bg:#fbe1db; --nein-text:#9b2c1a; --eingabe:#f7f5ef;
-            --probe-bg:#fdf5df; --lila:#6b45c9; --gestrichelt:#bdb8ab; --abdunkeln:rgba(30,30,35,.45); }
-  }
+            --probe-bg:#fdf5df; --lila:#6b45c9; --gestrichelt:#bdb8ab; --abdunkeln:rgba(30,30,35,.45); } }
+  :root[data-theme="light"] { --hg:#f4f1ea; --karte:#ffffff; --feld:#efece5; --rand:#d3cfc4; --linie:#e6e2d8;
+            --text:#1c1d21; --grau:#666972; --akzent:#d38f12; --rot:#c8432c; --gelb:#9a7400; --gruen:#2f8f4e;
+            --feld2:#f2efe8; --rand2:#d3cfc4; --an-bg:#fbefcf; --warn-bg:#fbf0c9; --warn-text:#6e5200;
+            --ok-bg:#dff3e5; --ok-text:#1d6a3a; --nein-bg:#fbe1db; --nein-text:#9b2c1a; --eingabe:#f7f5ef;
+            --probe-bg:#fdf5df; --lila:#6b45c9; --gestrichelt:#bdb8ab; --abdunkeln:rgba(30,30,35,.45);  color-scheme:light; }
+  :root[data-theme="dark"] { color-scheme:dark; }
   * { box-sizing:border-box; }
   body { margin:0; padding:16px 14px 48px; background:var(--hg); color:var(--text);
          font-family:-apple-system,system-ui,sans-serif; font-size:17px; -webkit-text-size-adjust:100%; }
@@ -47,7 +52,7 @@
   <div class="blatt">
     <h2>Willkommen 👋</h2>
     <p class="klein">Wo sollen deine Daten (Profil, Tagebuch) gespeichert werden? Das kannst du später jederzeit in den Einstellungen ändern.</p>
-    <button class="gross" id="start-lokal">📱 Nur auf diesem Gerät<small>Im Browser gespeichert. Sicherungsdatei gibt es im Tagebuch.</small></button>
+    <button class="gross" id="start-lokal">📱 Nur auf diesem Gerät<small>Im Browser gespeichert. Eine Sicherungsdatei gibt es in den Einstellungen.</small></button>
     <button class="gross" id="start-dropbox">Dropbox<small>Eigener App-Ordner in deinem Dropbox-Konto, mehrere Geräte möglich.</small></button>
     <button class="gross" id="start-google">Google Drive<small>Versteckter App-Ordner in deinem Google-Konto, mehrere Geräte möglich.</small></button>
     <p class="klein" id="start-fehler" style="color:var(--rot)"></p>
@@ -58,11 +63,63 @@
 <!-- ===================== Einstellungen ===================== -->
 <div id="overlay-einst" class="overlay versteckt" role="dialog" aria-modal="true">
   <div class="blatt">
-    <div style="display:flex;justify-content:space-between;align-items:center"><h2 id="einst-titel">Einstellungen</h2><button class="wahl" id="einst-zu" style="flex:none;padding:8px 14px">Fertig</button></div>
+    <div class="einst-kopf"><button class="wahl" id="einst-zurueck">‹ Zurück</button><h2 id="einst-titel">Einstellungen</h2><button class="wahl" id="einst-zu">Fertig</button></div>
+    <p class="klein versteckt" id="einst-willkommen">Trag kurz dein Profil ein. Das brauchst du nur einmal. Später findest du es hier unter ⚙️ Einstellungen. Der Rechner ist eine Schätzung und kein Messgerät: Wer getrunken hat, fährt nicht. Die Hinweise findest du unter Einstellungen › Rechtliches.</p>
 
-  <p class="klein versteckt" id="einst-willkommen">Trag kurz dein Profil ein. Das brauchst du nur einmal. Später findest du es hier unter ⚙️ Einstellungen.</p>
+    <div class="einst-seite" id="es-liste">
+      <button class="es-zeile" data-seite="es-anleitung"><i>📖</i><span class="t"><b>Kurzanleitung</b><small id="es-anleitung-sub">So funktioniert die App, mit Beispielen</small></span></button>
+      <button class="es-zeile" data-seite="es-profil"><i>👤</i><span class="t"><b>Profil</b><small id="es-profil-sub"></small></span></button>
+      <button class="es-zeile" data-seite="es-darstellung"><i>🎨</i><span class="t"><b>Darstellung</b><small id="es-darstellung-sub"></small></span></button>
+      <button class="es-zeile" data-seite="es-speicher"><i>💾</i><span class="t"><b>Speicher &amp; Backup</b><small id="es-speicher-sub"></small></span></button>
+      <button class="es-zeile" data-seite="es-neue"><i>👥</i><span class="t"><b>Neue Personen</b><small id="es-neue-sub"></small></span></button>
+      <button class="es-zeile" data-seite="es-daten"><i>🗑</i><span class="t"><b>Daten</b><small id="es-daten-sub">Alles löschen</small></span></button>
+      <button class="es-zeile" data-seite="es-recht"><i>⚖️</i><span class="t"><b>Rechtliches</b><small id="es-recht-sub">Haftung, Datenschutz, Marken, Quellen</small></span></button>
+      <button class="es-zeile" data-seite="es-ueber"><i>ℹ️</i><span class="t"><b>Über</b><small id="es-ueber-sub">Quelltext und Hinweise</small></span></button>
+    </div>
+
+    <div class="einst-seite versteckt" id="es-anleitung">
+      <div class="anl">
+        <h4>Worum geht es?</h4>
+        <p>Der Promillerechner schätzt, wie viel Alkohol du im Blut hast, wie der Wert im Lauf des Abends steigt und wann du wieder nüchtern bist. Er ist eine Schätzung und kein Messgerät. Wer getrunken hat, fährt nicht.</p>
+
+        <h4>1. Profil, einmal ausfüllen</h4>
+        <p>Größe, Gewicht, Alter und Geschlecht bestimmen, wie stark dich Alkohol trifft. Die Trinkgewohnheit beeinflusst, wie schnell dein Körper abbaut. Das trägst du einmal unter <b>Profil</b> ein und fasst es danach nicht mehr an.</p>
+
+        <h4>2. Schnell oder Detail?</h4>
+        <p><b>⚡ Schnell</b> ist für grobe Angaben, zum Planen oder Nachrechnen.</p>
+        <div class="beispiel"><b>Beispiel:</b> Du gehst heute von 19 bis 22 Uhr aus und trinkst drei Bier à 0,5 l, vorher hast du nichts gegessen. Trag Trinkbeginn 19:00, Trinkende 22:00, Magen „leer“ und 3 × Pils ein. Oben im Streifen siehst du sofort deinen Höchstwert und wann du wieder nüchtern bist.</div>
+        <p><b>📋 Detail</b> ist zum Mitschreiben, während du trinkst. Jedes Getränk bekommt eine Uhrzeit.</p>
+        <div class="beispiel"><b>Beispiel:</b> Du sitzt in der Kneipe. Tipp bei jedem Getränk auf „+ Getränk“. Fürs nächste Bier derselben Sorte reicht „Nochmal das Gleiche“. Hast du die Uhrzeit vergessen, tippst du auf den Eintrag und änderst sie. „Jetzt“ zeigt dir dann live, wo du stehst.</div>
+
+        <h4>3. Essen</h4>
+        <p>Essen bremst die Aufnahme: Nach einem Döner steigt der Wert langsamer und bleibt niedriger. Im Reiter <b>🍽 Essen</b> suchst du ein Gericht, tippst es an und fügst es dem Abend hinzu. Das gilt für den Detailmodus. Im Schnellmodus wählst du den Magen von Hand.</p>
+        <div class="beispiel"><b>Beispiel:</b> Du isst um 20:05 einen Döner. Suche „Döner“, tippe ihn an, stell die Uhrzeit auf 20:05 und tippe „Zum Abend hinzufügen“. Direkt darunter steht, wie stark das Essen wirkt.</div>
+
+        <h4>4. Ich will fahren</h4>
+        <p>Auf Schnell und Detail gibt es die einklappbare Karte „Ich will fahren“. Dort stellst du Tag, Uhrzeit und Zielwert ein. Die App zeigt dir, ob es passt (✅), knapp ist (⚠️) oder nicht passt (❌), und ab wann es sicher ist.</p>
+        <div class="beispiel"><b>Beispiel:</b> Du musst morgen um 7:00 Uhr los und willst nüchtern sein. Stell „morgen“, 07:00 und 0,0 ‰ ein. Im Detailmodus sagt dir „Noch möglich“ im Ergebnis zusätzlich, wie viele weitere Getränke bis dahin noch passen.</div>
+
+        <h4>5. Streifen und Ergebnis</h4>
+        <p>Der Streifen oben zeigt <b>Jetzt</b>, den <b>Höchstwert</b> mit Uhrzeit und wann du <b>nüchtern</b> bist. Ein Tipp darauf öffnet den Reiter <b>📊 Ergebnis</b>. Dort stehen auch „unter 0,5 ‰“, „unter 0,3 ‰“, die Kurve und „Geht noch eins?“, das ein weiteres Getränk durchrechnet, bevor du es bestellst. Zu jedem Wert gibt es eine Spanne. Für die Fahrentscheidung zählt immer der ungünstige Fall.</p>
+
+        <h4>6. Abend abschließen und Tagebuch</h4>
+        <p>Am Ende tippst du im Detailmodus unten auf den roten Knopf „Abend abschließen“. Der Abend landet im <b>📖 Tagebuch</b>. Die App lernt daraus: Wer regelmäßig trinkt, baut schneller ab, wer lange nichts getrunken hat, langsamer. Das lässt sich im Profil abschalten.</p>
+        <div class="beispiel"><b>Beispiel:</b> Du hast drei Wochen nichts getrunken. Die App rechnet dann wieder vorsichtiger, also mit langsamerem Abbau, als wenn du jede Woche trinkst.</div>
+
+        <h4>7. Mehrere Personen</h4>
+        <p>Im Profil legst du mit „+ Neu“ weitere Personen an. Jede hat eigenes Profil, Tagebuch und eigene Mischungen. Mit dem Feld „👤 Name · wechseln“ unter dem Titel springst du zwischen ihnen.</p>
+        <div class="beispiel"><b>Beispiel:</b> Du und ein Freund nutzt dasselbe Handy. Jeder legt sein Profil an und sieht nur seine eigenen Werte.</div>
+
+        <h4>8. Sichern und umziehen</h4>
+        <p>Unter <b>Speicher &amp; Backup</b> sicherst du alles in eine Datei. Ein roter Punkt am Zahnrad erinnert dich, wenn die letzte Sicherung länger als 14 Tage her ist.</p>
+        <div class="beispiel"><b>Beispiel:</b> Du bekommst ein neues Handy. Drück auf „Sichern“, leg die Datei in iCloud ab und tipp auf dem neuen Gerät auf „Wiederherstellen“.</div>
+      </div>
+
+    </div>
+
+    <div class="einst-seite versteckt" id="es-profil">
     <div id="profil-karte">
-    <h3>Profil</h3>
+    
     <span id="profil-kurz" style="display:none"></span>
     <label for="p-person">Person</label>
     <div style="display:flex;gap:8px">
@@ -97,8 +154,25 @@
     <p class="klein" id="p-speichern-fehler" style="color:var(--rot);display:none"></p>
     <button class="ok versteckt" id="p-los" style="width:100%;margin-top:18px">Los geht’s</button>
   </div>
+    </div>
+
+    <div class="einst-seite versteckt" id="es-darstellung">
+    <label>Erscheinungsbild</label>
+    <div class="knopfreihe"><button class="wahl" data-anz="theme:auto">Auto</button><button class="wahl" data-anz="theme:hell">Hell</button><button class="wahl" data-anz="theme:dunkel">Dunkel</button></div>
+    <p class="klein">„Automatisch“ folgt der Einstellung deines Handys. Gilt nur für dieses Gerät.</p>
+    <label>Textgröße</label>
+    <div class="knopfreihe"><button class="wahl" data-anz="text:normal">Normal</button><button class="wahl" data-anz="text:gross">Groß</button></div>
+    <label for="anz-start">Startseite</label>
+    <select id="anz-start">
+      <option value="zuletzt">Zuletzt benutzte Seite</option><option value="schnell">⚡ Schnell</option><option value="detail">📋 Detail</option>
+      <option value="essen">🍽 Essen</option><option value="ergebnis">📊 Ergebnis</option>
+    </select>
+    </div>
+
+    <div class="einst-seite versteckt" id="es-speicher">
+    <p class="klein versteckt" id="speicher-claude">Deine Daten liegen auf diesem Gerät und zusätzlich in der privaten Datenbank deines Claude-Kontos. Sie werden automatisch abgeglichen.</p>
     <div id="cloud-sektion">
-      <h3>Speicherort <span id="cloud-kurz" style="text-transform:none;letter-spacing:0;color:var(--text);font-weight:400"></span></h3>
+      <h4>Speicherort <span id="cloud-kurz" style="font-weight:400;color:var(--grau)"></span></h4>
       <select id="c-anbieter">
         <option value="lokal">Nur dieses Gerät</option>
         <option value="dropbox">Dropbox</option>
@@ -113,9 +187,22 @@
       <p class="klein" id="c-status" style="margin-top:8px"></p>
       <p class="klein">Die Daten liegen in einem App-Ordner in deinem eigenen Konto, nicht bei mir. Mehrere Geräte werden zusammengeführt: Abende aus beiden Quellen bleiben erhalten, gelöschte Abende bleiben gelöscht.</p>
     </div>
+    <h4>Sicherung &amp; Wiederherstellung</h4>
+    <div id="sicherung"></div>
+    <div class="sich-knoepfe"><button class="haupt" id="sich-export">💾 Sichern</button><button id="sich-import">📂 Wiederherstellen</button></div>
+    <input type="file" id="sich-datei" accept="application/json,.json,text/plain" class="versteckt">
+    <div id="sich-frage" class="versteckt" style="margin-top:10px"></div>
+    <details style="margin-top:10px"><summary class="klein">Klappt die Datei nicht? Als Text sichern …</summary>
+      <div class="sich-knoepfe"><button id="sich-kopieren">Als Text kopieren</button><button id="sich-text-laden">Text einfügen &amp; laden</button></div>
+      <textarea id="import-text" placeholder="Hier gesicherten Text einfügen …"></textarea>
+    </details>
+    <p class="klein" style="margin-top:10px">Die Sicherungsdatei ist deine eigene Kopie mit allen Personen, Profilen und Abenden. Leg sie z. B. in iCloud Drive ab. Beim Wiederherstellen ersetzt sie die aktuellen Daten.</p>
+    </div>
 
+    <div class="einst-seite versteckt" id="es-neue">
     <div id="std-sektion">
-    <h3>Standardprofil für neue Personen</h3>
+    
+    <h4>Standardprofil</h4>
     <p class="klein">Diese Werte bekommt jede neu angelegte Person als Startpunkt. Das Profil der aktuellen Person ändert das nicht.</p>
     <div class="zwei">
       <div><label for="s-groesse">Größe (cm)</label><input id="s-groesse" type="number" inputmode="numeric"></div>
@@ -134,6 +221,53 @@
     </select>
     <button class="gross" id="s-uebernehmen" style="margin-top:14px">Aktuelles Profil als Standard übernehmen</button>
     <p class="klein" id="s-info"></p>
+    </div>
+    </div>
+
+    <div class="einst-seite versteckt" id="es-daten">
+    <button class="wahl" id="daten-loeschen" style="width:100%;color:var(--rot);border-color:var(--rot)">Alle Daten löschen</button>
+    <p class="klein" id="daten-info">Löscht Profile, Tagebuch und Mischungen auf diesem Gerät. Mach vorher eine Sicherung.</p>
+    </div>
+
+    <div class="einst-seite versteckt" id="es-recht">
+      <div class="recht">
+        <details open><summary>Haftungsausschluss</summary>
+          <p>Der Promillerechner liefert Schätzungen aus einem Rechenmodell und veröffentlichten Studien. Er ist kein Messgerät, kein Atem- oder Bluttest und kein medizinisches Produkt.</p>
+          <p>Die Ergebnisse sagen nichts über Fahrtüchtigkeit, Verkehrstauglichkeit oder Schuldfähigkeit aus und ersetzen weder eine Messung noch ärztlichen oder rechtlichen Rat. Wer getrunken hat, fährt nicht, auch nicht am nächsten Morgen.</p>
+          <p>Die Abweichungen zwischen Menschen sind groß (Körperbau, Medikamente, Erkrankungen, Müdigkeit, Gewöhnung). Das Modell kennt sie nicht.</p>
+          <p>Die Nutzung erfolgt auf eigene Verantwortung. Für Schäden, die aus der Nutzung oder aus dem Vertrauen auf die Ergebnisse entstehen, wird keine Haftung übernommen, soweit das gesetzlich zulässig ist. Unberührt bleibt die Haftung bei Vorsatz und grober Fahrlässigkeit, bei Verletzung von Leben, Körper und Gesundheit und nach zwingenden gesetzlichen Vorschriften. Alle Angaben ohne Gewähr auf Richtigkeit, Vollständigkeit und Aktualität. Die App richtet sich an Erwachsene.</p>
+        </details>
+        <details><summary>Gesetzliche Grenzen (Deutschland)</summary>
+          <p>Stand Dezember 2026, keine Rechtsberatung und ohne Gewähr:</p>
+          <p>Ab 0,5 ‰ am Steuer eines Kraftfahrzeugs droht eine Ordnungswidrigkeit (§ 24a StVG). Schon ab 0,3 ‰ kann es eine Straftat sein, wenn Ausfallerscheinungen oder ein Unfall dazukommen (§ 316 StGB). Ab 1,1 ‰ gilt man als absolut fahruntüchtig. In der Probezeit und unter 21 Jahren gilt 0,0 ‰ (§ 24c StVG). Für andere Fahrzeuge, Berufe und andere Länder gelten andere Regeln.</p>
+          <p>Die Marken „unter 0,5 ‰“ und „unter 0,3 ‰“ in der App sind Rechenmarken und keine Erlaubnis. Maßgeblich ist die tatsächliche Blutalkoholkonzentration, nicht die Schätzung der App.</p>
+        </details>
+        <details><summary>Datenschutz</summary>
+          <p>Die App hat kein Benutzerkonto, kein Tracking, keine Werbung und setzt selbst keine Cookies. Solange du keinen Cloud-Speicher verbindest, lädt sie nichts von Drittanbietern nach.</p>
+          <p>Deine Eingaben (Profil, Getränke, Essen, Tagebuch) liegen im Speicher deines Browsers auf diesem Gerät. Der Anbieter der App sieht sie nicht. In der Claude-Version liegen sie zusätzlich in der privaten Datenbank deines Claude-Kontos.</p>
+          <p>Optional kannst du Dropbox oder Google Drive verbinden. Dann liegt eine Sicherungsdatei in einem App-Ordner in deinem eigenen Konto. Beim Verbinden und Abgleichen werden Daten an den Anbieter übertragen (bei Google wird dafür ein Skript von Google geladen). Es gelten dessen Datenschutzbestimmungen. Deine Anmeldedaten sieht die App nicht, sie speichert nur ein Zugriffs-Token auf deinem Gerät.</p>
+          <p>Angaben zu Alkoholkonsum und Körperdaten können Gesundheitsdaten sein. Behandle Sicherungsdateien und Screenshots entsprechend vorsichtig.</p>
+          <p>Wo die App gehostet wird (zum Beispiel GitHub Pages oder Claude), verarbeitet der Hosting-Anbieter technisch bedingt Verbindungsdaten wie die IP-Adresse. Darauf hat die App keinen Einfluss, es gelten die Datenschutzhinweise des jeweiligen Anbieters.</p>
+          <p>Löschen: Einstellungen › Daten › Alle Daten löschen oder die Website-Daten im Browser entfernen.</p>
+        </details>
+        <details><summary>Marken und Nährwerte</summary>
+          <p>Namen von Unternehmen, Marken und Produkten (zum Beispiel McDonald’s, Burger King, KFC, Subway, Starbucks, IKEA, Big Mac, Whopper) sind Marken oder geschützte Bezeichnungen ihrer jeweiligen Inhaber. Sie werden nur genannt, um Speisen zu bezeichnen. Es besteht keine Verbindung zu diesen Unternehmen, und sie unterstützen die App nicht. Logos und Bilder werden nicht verwendet.</p>
+          <p>Kalorien und Fett sind eigene grobe Schätzungen (Durchschnittswerte), keine Herstellerangaben. Verbindlich sind nur die Angaben der Anbieter selbst.</p>
+        </details>
+        <details><summary>Quellen, Urheberrecht, Vergleichswerte</summary>
+          <p>Das Rechenmodell beruht auf bekannten Formeln (Widmark, Watson) und Zahlenwerten aus veröffentlichten Studien. Übernommen sind nur Messzahlen, keine Texte oder Abbildungen. Die Rechte an den Veröffentlichungen liegen bei ihren Autoren und Verlagen. Die Quellen stehen in docs/QUELLEN.md im Repository.</p>
+          <p>Die Vergleichswerte von promillerechner.de stammen aus einer eigenen, manuellen Abfrage am 10.12.2026. Es ist ein unabhängiges Angebot Dritter ohne Verbindung zu dieser App.</p>
+          <p>Oberfläche, Texte, Symbol und Quelltext dieser App sind eigene Arbeiten, es sind keine fremden Programmbibliotheken eingebunden. Der Quelltext ist öffentlich einsehbar. Eine Open-Source-Lizenz ist derzeit nicht gewählt, es gelten die gesetzlichen Rechte des Urhebers.</p>
+          <p>Wenn du Rechte an einem Inhalt hast und etwas gelöscht oder geändert werden soll, eröffne bitte ein Issue im GitHub-Repository.</p>
+        </details>
+        <details><summary>Hilfe bei Alkoholproblemen</summary>
+          <p>Wenn du dir Sorgen um deinen Alkoholkonsum machst oder um den eines Menschen in deiner Nähe: kenn-dein-limit.de (Online-Beratung), Sucht &amp; Drogen Hotline 01806 313031 (rund um die Uhr, kostenpflichtig), TelefonSeelsorge 0800 111 0 111 (kostenlos, rund um die Uhr). Rufnummern ohne Gewähr.</p>
+        </details>
+      </div>
+    </div>
+
+    <div class="einst-seite versteckt" id="es-ueber">
+    <p class="klein">Der Promillerechner ist eine Schätzung und kein Messgerät. Stand der App: 12.12.2026. Quelltext, Studienquellen und Messungen melden: <a href="https://github.com/skircheis-dot/Promillerechner" target="_blank" rel="noopener" style="color:var(--akzent)">GitHub</a>.</p>
     </div>
   </div>
 </div>
@@ -339,18 +473,6 @@
   </style>
   <div id="ansicht-tagebuch" class="versteckt">
     <section class="karte">
-      <h2>Sicherung</h2>
-      <div id="sicherung"></div>
-      <div class="sich-knoepfe"><button class="haupt" id="sich-export">💾 Sichern</button><button id="sich-import">📂 Wiederherstellen</button></div>
-      <input type="file" id="sich-datei" accept="application/json,.json,text/plain" class="versteckt">
-      <div id="sich-frage" class="versteckt" style="margin-top:10px"></div>
-      <details style="margin-top:10px"><summary class="klein">Klappt die Datei nicht? Als Text sichern …</summary>
-        <div class="sich-knoepfe"><button id="sich-kopieren">Als Text kopieren</button><button id="sich-text-laden">Text einfügen &amp; laden</button></div>
-        <textarea id="import-text" placeholder="Hier gesicherten Text einfügen …"></textarea>
-      </details>
-      <p class="klein" style="margin-top:10px">Das Tagebuch liegt auf diesem Gerät (mit Pro zusätzlich in deinem Claude-Konto). Die Sicherungsdatei ist deine eigene Kopie – leg sie z. B. in iCloud Drive ab.</p>
-    </section>
-    <section class="karte">
       <h2>Vergangene Abende</h2>
       <div id="tb-liste"></div>
       <p class="klein" style="margin-top:8px">Ein Abend landet hier, wenn du im Detailmodus „Abend abschließen“ tippst.</p>
@@ -412,7 +534,7 @@
   </style>
   <details class="karte rechner versteckt" id="test-karte">
     <summary class="kopf"><span>🧪 Testlabor</span></summary>
-    <p class="klein">Vergleich mit promillerechner.de (Abfragen vom 10.12.2026): Basis 180 cm, 71 kg, 38 J., Mann, Magen leer, 19–22 Uhr, 3 × 0,5 l Bier mit 5,3 %. Pro Test ist eine Sache geändert. Unser Modell rechnet hier mit Abbau 0,15 ‰/h. Ziel: im Schnitt knapp unter dem Vorbild, das beim stern-TV-Test ~10 % über der Blutprobe lag. Bei vollem Magen liegen wir bewusst deutlich unter dem Vorbild, weil Studien dort stärkere Wirkung zeigen.</p>
+    <p class="klein">Zur Einordnung: Ergebnisse des Online-Rechners promillerechner.de, einem unabhängigen Angebot Dritter ohne Verbindung zu dieser App. Die Werte wurden am 10.12.2026 von Hand mit diesen Eingaben abgefragt (180 cm, 71 kg, 38 J., Mann, Magen leer, 19–22 Uhr, 3 × 0,5 l Bier mit 5,3 %), pro Test ist eine Sache geändert. Dort können sich die Werte inzwischen geändert haben. „Max PR“ ist der dort ausgegebene Höchstwert. Das ist keine Bewertung des anderen Angebots, die Rechner nutzen unterschiedliche Annahmen. Unser Modell rechnet hier mit Abbau 0,15 ‰/h und liegt im Schnitt etwas darunter. Bei vollem Magen rechnet es mit einer stärkeren Bremswirkung des Essens, wie sie die Studien unten zeigen.</p>
     <table><thead><tr><th>Test</th><th>Max PR</th><th>Max wir</th><th>Abw.</th></tr></thead><tbody id="testlabor"></tbody></table>
     <h2 style="margin-top:18px">Fallstudien: Trinkversuche mit Blutmessung</h2>
     <p class="klein">Gemessene Spitzenwerte (Mittel der Versuchspersonen) aus veröffentlichten Studien, umgerechnet in ‰. Profile sind Studienmittel oder Annahmen, wenn die Studie keine angibt (Größe bei Kechagias, Alter bei Pepino, Kalorien bei Jones). Werte aus Atemmessungen (US-Promille) sind wie Blutwerte behandelt. Grün ±10 %, gelb ±20 %. Zu viele Treffer nur in eine Richtung wären ein Warnsignal, deshalb steht unter jeder Gruppe der Mittelwert mit Vorzeichen. Bei Essen liegt die App im Mittel über den Messwerten, rechnet also eher zu hoch als zu niedrig. Die Quellen stehen in docs/QUELLEN.md im Repository.</p>
@@ -424,6 +546,7 @@
     <summary class="kopf"><span>ℹ️ Hinweise & Grenzen</span></summary>
     <p class="klein"><b>Das ist eine Schätzung, keine Messung.</b> Die App kann dir nicht sagen, ob du fahren darfst. Wer getrunken hat, fährt nicht. Das gilt auch am nächsten Morgen. Auch ein Atemtester ist ungenau und ersetzt keinen Blutwert.</p>
     <p class="klein">Die Rechnung gilt für gesunde Erwachsene. Nicht berücksichtigt sind u. a. Medikamente, Lebererkrankungen, Schwangerschaft, Magen-Operationen, Müdigkeit und starke Gewöhnung. Die Streuung zwischen Menschen ist groß: Der Abbau liegt individuell grob zwischen 0,10 und 0,25 ‰ pro Stunde, der Spitzenwert nach gleicher Menge weicht oft um 20 % ab. Darum zeigt die App Bereiche, und für die Fahrentscheidung zählt der ungünstige Fall.</p>
+    <p class="klein">Die Marken 0,5 ‰ und 0,3 ‰ sind Rechenmarken und keine Erlaubnis zum Fahren. Gesetzlich zählen die tatsächliche Blutalkoholkonzentration und dein Zustand. In der Probezeit und unter 21 gilt 0,0 ‰. Nutzung auf eigene Verantwortung, es wird keine Haftung für die Ergebnisse übernommen, soweit gesetzlich zulässig. Mehr unter ⚙️ Einstellungen › Rechtliches.</p>
     <p class="klein">Deine Eingaben bleiben auf deinem Gerät (bzw. in deinem eigenen Konto), es gibt kein Tracking.</p>
     <p class="klein">Mit Messwerten, die du kennst (Blutprobe oder gutes Messgerät), kannst du die Rechnung verbessern: <a href="https://github.com/skircheis-dot/Promillerechner/issues/new/choose" style="color:var(--akzent)">Messung melden</a>. Quellen und Methode stehen im Repository.</p>
   </details>
@@ -433,10 +556,11 @@
   /* ===== Design 2: ruhiger, mehr Luft, klare Trennung ===== */
   :root { --hg:#0f1114; --karte:#191c21; --feld:#23272e; --rand:#2e333b; --linie:#262a31;
           --schatten:0 1px 0 rgba(255,255,255,.04) inset, 0 10px 30px rgba(0,0,0,.35); --leiste:rgba(22,25,30,.82); }
-  @media (prefers-color-scheme: light) {
-    :root { --hg:#efede7; --karte:#ffffff; --feld:#f3f1ec; --rand:#dedad0; --linie:#ece9e1;
-            --schatten:0 1px 2px rgba(40,35,20,.06), 0 10px 28px rgba(40,35,20,.08); --leiste:rgba(255,255,255,.86); }
-  }
+  @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --hg:#efede7; --karte:#ffffff; --feld:#f3f1ec; --rand:#dedad0; --linie:#ece9e1;
+            --schatten:0 1px 2px rgba(40,35,20,.06), 0 10px 28px rgba(40,35,20,.08); --leiste:rgba(255,255,255,.86); } }
+  :root[data-theme="light"] { --hg:#efede7; --karte:#ffffff; --feld:#f3f1ec; --rand:#dedad0; --linie:#ece9e1;
+            --schatten:0 1px 2px rgba(40,35,20,.06), 0 10px 28px rgba(40,35,20,.08); --leiste:rgba(255,255,255,.86);  color-scheme:light; }
+  :root[data-theme="dark"] { color-scheme:dark; }
   body { padding:22px 16px calc(112px + env(safe-area-inset-bottom)); font-size:17px; line-height:1.4; }
   main { max-width:540px; }
   h1 { font-size:28px; letter-spacing:-.02em; font-weight:800; margin:4px 2px 22px; align-items:center; }
@@ -466,8 +590,35 @@
   #streifen .leer { grid-column:1 / 4; font-size:14px; color:var(--grau); padding:6px 4px; border:none; }
   #fahrt-status-erg { margin:0 0 12px; }
   #fahrt-status-erg.versteckt { display:none; }
-  .overlay.erststart #cloud-sektion, .overlay.erststart #std-sektion, .overlay.erststart #einst-zu { display:none; }
+  .overlay.erststart #einst-zu, .overlay.erststart #einst-zurueck { display:none; }
+  .einst-kopf { display:grid; grid-template-columns:96px 1fr 96px; align-items:center; gap:8px; margin-bottom:10px; }
+  .einst-kopf h2 { text-align:center; margin:0; font-size:18px; font-weight:700; }
+  .einst-kopf .wahl { flex:none; padding:9px 12px; font-size:15px; white-space:nowrap; }
+  .overlay.erststart .einst-kopf { grid-template-columns:1fr; }
+  .es-zeile { display:flex; align-items:center; gap:14px; width:100%; text-align:left; padding:13px 2px; border:none; border-bottom:1px solid var(--linie); background:transparent; color:inherit; font:inherit; }
+  .es-zeile:last-child { border-bottom:none; }
+  .es-zeile i { position:relative; flex:none; width:42px; height:42px; display:grid; place-items:center; font-style:normal; font-size:21px; border-radius:13px; background:var(--feld); }
+  .es-zeile .t { flex:1; min-width:0; }
+  .es-zeile b { display:block; font-size:17px; font-weight:600; }
+  .es-zeile small { display:block; margin-top:2px; font-size:13px; color:var(--grau); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .es-zeile::after { content:"›"; color:var(--grau); font-size:26px; line-height:1; }
+  .es-zeile.punkt i::after { content:""; position:absolute; top:-3px; right:-3px; width:11px; height:11px; border-radius:50%; background:var(--rot); border:2px solid var(--karte); }
+  .recht details { border-bottom:1px solid var(--linie); padding:6px 0; }
+  .recht summary { font-size:16px; font-weight:600; padding:10px 0; cursor:pointer; }
+  .recht p { margin:6px 0 10px; font-size:14.5px; line-height:1.5; }
+  .anl h4 { margin:24px 0 6px; font-size:17px; }
+  .anl h4:first-child { margin-top:6px; }
+  .anl p { margin:6px 0; font-size:15.5px; line-height:1.5; }
+  .anl .beispiel { margin:8px 0 4px; padding:12px 14px; border-radius:14px; background:var(--feld2); border-left:4px solid var(--akzent); font-size:14.5px; line-height:1.5; }
   #profil-karte h3 { margin-top:16px; }
+  .overlay h3 { font-size:13px; margin:30px 0 6px; padding-top:18px; border-top:1px solid var(--linie); }
+  .overlay h4 { font-size:16px; font-weight:600; margin:18px 0 6px; color:var(--text); }
+  .overlay .blatt > #profil-karte h3 { border-top:none; padding-top:0; margin-top:14px; }
+  .overlay.erststart .einst-rest { display:none; }
+  html[data-text="gross"] main, html[data-text="gross"] .overlay .blatt { zoom:1.14; }
+  #einst-auf { position:relative; }
+  .overlay .gross { box-shadow:none; }
+  #einst-auf.punkt::after { content:""; position:absolute; top:6px; right:6px; width:10px; height:10px; border-radius:50%; background:var(--rot); border:2px solid var(--karte); }
 
   /* Felder */
   label { margin:20px 0 8px; font-size:14px; font-weight:500; color:var(--grau); }
@@ -1033,6 +1184,28 @@ let zustand = JSON.parse(JSON.stringify(STANDARD));
 // 1. Schnell: was dieses Gerät zuletzt hatte
 try { const s = localStorage.getItem("promillerechner"); if (s) zustand = migriere(Object.assign(zustand, JSON.parse(s))); } catch (e) {}
 
+// Anzeige-Einstellungen gelten nur für dieses Gerät (nicht im Abgleich)
+const ANZEIGE_KEY = "promille_anzeige";
+const anzeige = { theme: "auto", text: "normal", start: "zuletzt" };
+try { Object.assign(anzeige, JSON.parse(localStorage.getItem(ANZEIGE_KEY) || "{}")); } catch (e) {}
+function anzeigeAnwenden() {
+  const r = document.documentElement;
+  if (anzeige.theme === "hell") r.dataset.theme = "light"; else if (anzeige.theme === "dunkel") r.dataset.theme = "dark"; else delete r.dataset.theme;
+  if (anzeige.text === "gross") r.dataset.text = "gross"; else delete r.dataset.text;
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m => {
+    if (m.dataset.ur === undefined) { m.dataset.ur = m.content; m.dataset.med = m.getAttribute("media") || ""; }
+    if (anzeige.theme === "auto") { m.content = m.dataset.ur; if (m.dataset.med) m.setAttribute("media", m.dataset.med); }
+    else { m.removeAttribute("media"); m.content = anzeige.theme === "hell" ? "#efede7" : "#0f1114"; }
+  });
+  document.querySelectorAll("[data-anz]").forEach(b => { const [k, v] = b.dataset.anz.split(":"); b.classList.toggle("aktiv", anzeige[k] === v); });
+  const st = document.getElementById("anz-start"); if (st) st.value = anzeige.start;
+}
+function anzeigeSetzen(k, v) { anzeige[k] = v; try { localStorage.setItem(ANZEIGE_KEY, JSON.stringify(anzeige)); } catch (e) {} anzeigeAnwenden(); }
+document.querySelectorAll("[data-anz]").forEach(b => b.addEventListener("click", () => { const [k, v] = b.dataset.anz.split(":"); anzeigeSetzen(k, v); }));
+document.getElementById("anz-start").addEventListener("change", e => anzeigeSetzen("start", e.target.value));
+anzeigeAnwenden();
+if (anzeige.start !== "zuletzt") zustand.modus = anzeige.start;
+
 // 2. Sicher: die private Datenbank in deinem Claude-Konto
 let dbDoc = null, dbBereit = false, schreibt = Promise.resolve(), schreibTimer = null;
 const status = text => { document.getElementById("speicher-status").textContent = text; };
@@ -1053,7 +1226,7 @@ async function verbindeDatenbank() {
       if (snap.exists) {
         const d = snap.data();
         if (d.geaendert > zustand.geaendert) {
-          try { zustand = migriere(Object.assign(JSON.parse(JSON.stringify(STANDARD)), JSON.parse(d.zustand))); lokalSichern(); alleEingabenFuellen(); zeichne();
+          try { const reiter = zustand.modus; zustand = migriere(Object.assign(JSON.parse(JSON.stringify(STANDARD)), JSON.parse(d.zustand))); zustand.modus = reiter; lokalSichern(); alleEingabenFuellen(); zeichne();
             const ov = document.getElementById("overlay-einst"); if (ov && ov.classList.contains("erststart")) { ov.classList.add("versteckt"); ov.classList.remove("erststart"); }
           } catch (e) {}
         } else if (zustand.geaendert > d.geaendert) speichernPlanen();
@@ -1225,7 +1398,7 @@ document.querySelectorAll("[data-modus]").forEach(k => k.addEventListener("click
   zustand.modus = k.dataset.modus; probe = null; geaendert(); window.scrollTo && window.scrollTo(0, 0); }));
 document.querySelectorAll("[data-quelle]").forEach(b => b.addEventListener("click", () => { zustand.quelle = b.dataset.quelle; probe = null; geaendert(); }));
 $("streifen").addEventListener("click", () => { zustand.modus = "ergebnis"; probe = null; geaendert(); window.scrollTo && window.scrollTo(0, 0); });
-$("person-zeile").addEventListener("click", () => einstellungenOeffnen());
+$("person-zeile").addEventListener("click", () => einstellungenOeffnen("es-profil"));
 
 // ---------- Schnellmodus ----------
 ["s-start", "s-ende", "s-magen"].forEach(id => $(id).addEventListener("change", () => {
@@ -1604,9 +1777,10 @@ function fahrtCheck(band, ft, schwelle) {
   const hoch = wertBei(band.hoch, ft), mitte = wertBei(band.mitte, ft);
   const sicherAb = unterAb(band.hoch, schwelle);
   const sicherText = schwelle === 0.05 ? "auch im ungünstigen Fall nüchtern" : "auch im ungünstigen Fall unter " + zielText(schwelle);
-  if (hoch < schwelle) return { klasse: "st-ok", text: `✅ <b>Passt.</b> Um ${uhr(ft)} wahrscheinlich ${komma(mitte)} ‰, ${sicherText}.` };
-  if (mitte < schwelle) return { klasse: "st-knapp", text: `⚠️ <b>Knapp.</b> Wahrscheinlich ja (${komma(mitte)} ‰), aber im ungünstigen Fall noch ${komma(hoch)} ‰. Sicher erst ab ${uhr(sicherAb)}.` };
-  return { klasse: "st-nein", text: `❌ <b>Passt nicht.</b> Um ${uhr(ft)} wahrscheinlich noch ${komma(mitte)} ‰. ${schwelle === 0.05 ? "Sicher nüchtern" : "Sicher unter " + zielText(schwelle)} erst ab ${uhr(sicherAb)}.` };
+  const hinweis = `<div style="margin-top:6px;font-size:12.5px;opacity:.85">Schätzung, keine Freigabe zum Fahren. Gesetzliche Grenzen und Ausfallerscheinungen zählen unabhängig davon.</div>`;
+  if (hoch < schwelle) return { klasse: "st-ok", text: `✅ <b>Rechnerisch ok.</b> Um ${uhr(ft)} wahrscheinlich ${komma(mitte)} ‰, ${sicherText}.${hinweis}` };
+  if (mitte < schwelle) return { klasse: "st-knapp", text: `⚠️ <b>Knapp.</b> Wahrscheinlich ja (${komma(mitte)} ‰), aber im ungünstigen Fall noch ${komma(hoch)} ‰. ${schwelle === 0.05 ? "Auch im ungünstigen Fall nüchtern" : "Auch im ungünstigen Fall unter " + zielText(schwelle)} erst ab ${uhr(sicherAb)}.${hinweis}` };
+  return { klasse: "st-nein", text: `❌ <b>Passt nicht.</b> Um ${uhr(ft)} wahrscheinlich noch ${komma(mitte)} ‰. ${schwelle === 0.05 ? "Auch im ungünstigen Fall nüchtern" : "Auch im ungünstigen Fall unter " + zielText(schwelle)} erst ab ${uhr(sicherAb)}.${hinweis}` };
 }
 
 // ---------- Probegetränk ----------
@@ -1628,7 +1802,7 @@ function zeichneProbe(p, beta, bandOhne) {
   if (ft) { const c = fahrtCheck(bandMit, ft, schwelle); fahrt = `<div style="margin-top:8px">${c.text}</div>`; }
   box.innerHTML = `<b>Mit noch einem ${getraenkInfo(probe).name}</b> (ab ${hhmm(probe.ts)}):<br>
     Höchstwert ${komma(maximum(bandMit.mitte).c)} ‰ statt ${komma(maximum(bandOhne.mitte).c)} ‰<br>
-    Sicher nüchtern ${uhr(mit)} statt ${uhr(ohne)} (+${komma((mit - ohne) / 60, 1)} h)${fahrt}
+    Nüchtern (ungünstiger Fall) ${uhr(mit)} statt ${uhr(ohne)} (+${komma((mit - ohne) / 60, 1)} h)${fahrt}
     <div class="knopfreihe" style="margin-top:10px"><button class="abbr" id="probe-nein">Lass ich</button><button class="ok" id="probe-ja">Getrunken ✓</button></div>`;
   box.classList.remove("versteckt");
   $("probe-nein").addEventListener("click", () => { probe = null; zeichne(); });
@@ -1891,6 +2065,7 @@ function zeichneTagebuch() {
   const tage = zustand.letzteSicherung ? Math.floor((Date.now() - zustand.letzteSicherung) / 86400000) : null;
   const warn = tb.length > 0 && (tage === null || tage >= 14);
   $("sicherung").classList.toggle("warnung", warn);
+  $("einst-auf").classList.toggle("punkt", warn);
   $("sicherung").textContent = (tage === null ? "Noch nie gesichert." : tage === 0 ? "Zuletzt heute gesichert." : `Zuletzt vor ${tage} Tag${tage === 1 ? "" : "en"} gesichert.`)
     + ` ${tb.length} Abend${tb.length === 1 ? "" : "e"} im Tagebuch.` + (warn ? " Zeit für eine Sicherung!" : "");
   if (!tb.length) { $("tb-liste").innerHTML = '<div class="leer-hinweis">Noch keine Abende.</div>'; return; }
@@ -1969,7 +2144,7 @@ function frage(text, mitKnopf) {
   $("sich-ja").addEventListener("click", () => {
     zustand = migriere(Object.assign(JSON.parse(JSON.stringify(STANDARD)), wartendeSicherung));
     zustand.modus = "tagebuch"; wartendeSicherung = null; $("sich-frage").classList.add("versteckt"); $("import-text").value = "";
-    alleEingabenFuellen(); geaendert(); });
+    alleEingabenFuellen(); geaendert(); einstellungenSchliessen(); });
 }
 $("sich-import").addEventListener("click", () => $("sich-datei").click());
 $("sich-datei").addEventListener("change", () => {
@@ -1982,7 +2157,7 @@ $("sich-text-laden").addEventListener("click", () => sicherungPruefen($("import-
 (function testlabor() {
   const B = { groesse: 180, gewicht: 71, alter: 38, geschlecht: "m" }; // promillerechner.de rechnet mit ganzen kg
   const BIER = [500, 5.3, 0.9], B33 = [330, 5.3, 0.9], WEIN = [200, 12.5, 1], S2 = [20, 40, 0.9], S4 = [40, 40, 0.9];
-  // Vergleich mit promillerechner.de: Name, Profil-Änderung, Magen, Trinkende (Min., Beginn 19:00), Getränke, Max laut PR
+  // Vergleichswerte promillerechner.de (Dritter, Stand 10.12.2026): Name, Profil-Änderung, Magen, Trinkende (Min., Beginn 19:00), Getränke, Max laut PR
   const PR = [
     ["Basis: 3 Bier 19–22", {}, "leer", 1320, [[3, BIER]], 0.77], ["Magen ¼", {}, "q14", 1320, [[3, BIER]], 0.74], ["Magen ½", {}, "q12", 1320, [[3, BIER]], 0.70],
     ["Magen ¾", {}, "q34", 1320, [[3, BIER]], 0.66], ["Magen voll", {}, "voll", 1320, [[3, BIER]], 0.60], ["in 1 h getrunken", {}, "leer", 1200, [[3, BIER]], 1.04],
@@ -2274,7 +2449,7 @@ function cloudZeichnen() {
   document.getElementById("c-trennen").classList.toggle("versteckt", !verb);
   document.getElementById("cloud-kurz").textContent = !an ? "nur dieses Gerät" : verb ? (cloudCfg.fehler ? "⚠️ Fehler" : "☁️ " + (cloudCfg.anbieter === "dropbox" ? "Dropbox" : "Google Drive")) : "nicht verbunden";
   document.getElementById("c-info").textContent = !an
-    ? "Die Daten bleiben im Browser dieses Geräts. Eine Datei-Sicherung machst du im Tagebuch."
+    ? "Die Daten bleiben im Browser dieses Geräts. Eine Datei-Sicherung machst du weiter unten bei „Sicherung“."
     : !an.bereit() ? "Dieser Anbieter ist in dieser Installation noch nicht eingerichtet (App-Kennung fehlt, siehe docs/CLOUD.md)."
     : verb ? "Verbunden. Änderungen werden automatisch abgeglichen." + (an === GOOGLE ? " Google verlangt nach etwa einer Stunde eine erneute Bestätigung." : "")
     : "Tippe auf Verbinden. Du meldest dich beim Anbieter an und erlaubst der App einen eigenen Ordner.";
@@ -2306,7 +2481,7 @@ async function cloudStart() {
   }
   cloudZeichnen();
   einstellungenFuellen();
-  if (cloudEinstellungenOeffnen) einstellungenOeffnen();
+  if (cloudEinstellungenOeffnen) einstellungenOeffnen("es-speicher");
   else if (ersterStart()) document.getElementById("overlay-start").classList.remove("versteckt");
   setTimeout(cloudAbgleich, 1200);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") cloudAbgleich(); });
@@ -2334,7 +2509,7 @@ document.getElementById("start-lokal").addEventListener("click", () => { cloudCf
   erstStartOeffnen(); });
 document.getElementById("start-dropbox").addEventListener("click", async () => {
   cloudCfg.anbieter = "dropbox"; cloudSichern(); startFertig(); // geht per Weiterleitung zu Dropbox und kommt zurück
-  try { await DROPBOX.anmelden(); } catch (e) { cloudCfg.fehler = e.message; cloudSichern(); cloudZeichnen(); einstellungenOeffnen(); }
+  try { await DROPBOX.anmelden(); } catch (e) { cloudCfg.fehler = e.message; cloudSichern(); cloudZeichnen(); einstellungenOeffnen("es-speicher"); }
 });
 document.getElementById("start-google").addEventListener("click", async () => {
   cloudCfg.anbieter = "google"; cloudSichern(); startFehler("");
@@ -2343,27 +2518,74 @@ document.getElementById("start-google").addEventListener("click", async () => {
 });
 
 // ---------- Einstellungen ----------
-function einstellungenOeffnen() { einstellungenFuellen(); cloudZeichnen(); document.getElementById("overlay-einst").classList.remove("versteckt"); }
+const EINST_TITEL = { "es-anleitung": "Kurzanleitung", "es-profil": "Profil", "es-darstellung": "Darstellung", "es-speicher": "Speicher & Backup", "es-neue": "Neue Personen", "es-daten": "Daten", "es-recht": "Rechtliches", "es-ueber": "Über" };
+let einstSeite = "es-liste";
+function einstSeiteZeigen(id, ohnePruefung) {
+  const box = document.getElementById("p-speichern-fehler");
+  if (!ohnePruefung && einstSeite === "es-profil" && id !== "es-profil") {
+    const f = profilFehler();
+    if (f) { box.textContent = f; box.style.display = "block"; return false; }
+    box.style.display = "none";
+  }
+  einstSeite = id;
+  document.querySelectorAll(".einst-seite").forEach(el => el.classList.toggle("versteckt", el.id !== id));
+  document.getElementById("einst-titel").textContent = id === "es-liste" ? "Einstellungen" : EINST_TITEL[id];
+  document.getElementById("einst-zurueck").style.visibility = id === "es-liste" ? "hidden" : "visible";
+  document.querySelector("#overlay-einst .blatt").scrollTop = 0;
+  return true;
+}
+function einstListeFuellen() {
+  const p = zustand.profil, n = Object.keys(zustand.personen).length;
+  const set = (id, t) => { document.getElementById(id + "-sub").textContent = t; };
+  set("es-profil", (n > 1 ? zustand.person.name + " · " : "") + `${p.groesse} cm · ${komma(Number(p.gewicht), p.gewicht % 1 ? 1 : 0)} kg · ${p.alter} J.`);
+  set("es-darstellung", { auto: "Automatisch", hell: "Hell", dunkel: "Dunkel" }[anzeige.theme] + " · Text " + (anzeige.text === "gross" ? "groß" : "normal"));
+  const tage = zustand.letzteSicherung ? Math.floor((Date.now() - zustand.letzteSicherung) / 86400000) : null;
+  const warn = (zustand.tagebuch || []).length > 0 && (tage === null || tage >= 14);
+  const ort = cloudInApp ? "Claude-Konto" : cloudCfg.anbieter === "dropbox" ? "Dropbox" : cloudCfg.anbieter === "google" ? "Google Drive" : "nur dieses Gerät";
+  set("es-speicher", ort + " · " + (tage === null ? "noch nie gesichert" : tage === 0 ? "heute gesichert" : `vor ${tage} Tag${tage === 1 ? "" : "en"} gesichert`));
+  document.querySelector('.es-zeile[data-seite="es-speicher"]').classList.toggle("punkt", warn);
+  const sp = standardProfil(); set("es-neue", `Standard: ${sp.groesse} cm · ${sp.gewicht} kg · ${sp.alter} J.`);
+}
+function einstellungenOeffnen(seite) {
+  einstellungenFuellen(); cloudZeichnen(); anzeigeAnwenden(); zeichneTagebuch();
+  document.getElementById("speicher-claude").classList.toggle("versteckt", !cloudInApp);
+  document.getElementById("daten-info").textContent = "Löscht Profile, Tagebuch und Mischungen auf diesem Gerät" + (cloudInApp ? " und die Kopie in deinem Claude-Konto" : cloudCfg.anbieter && cloudCfg.anbieter !== "lokal" ? ". Die Kopie in deiner Cloud bleibt bestehen und kommt beim nächsten Abgleich zurück, trenne sie vorher" : "") + ". Mach vorher eine Sicherung."; document.getElementById("overlay-einst").classList.remove("versteckt");
+  einstListeFuellen(); einstSeiteZeigen(typeof seite === "string" ? seite : "es-liste", true);
+  document.getElementById("overlay-einst").classList.remove("versteckt");
+}
 function einstellungenSchliessen() {
   const f = profilFehler(), box = document.getElementById("p-speichern-fehler");
-  if (f) { box.textContent = f; box.style.display = "block"; return; }
+  if (f) { einstSeiteZeigen("es-profil", true); box.textContent = f; box.style.display = "block"; return; }
   box.style.display = "none";
   const ov = document.getElementById("overlay-einst");
   if (!zustand.profilBestaetigt || ov.classList.contains("erststart")) { zustand.profilBestaetigt = true; geaendert(); }
   ov.classList.add("versteckt"); ov.classList.remove("erststart");
-  document.getElementById("einst-titel").textContent = "Einstellungen";
   document.getElementById("einst-willkommen").classList.add("versteckt"); document.getElementById("p-los").classList.add("versteckt");
+  einstSeiteZeigen("es-liste", true);
   window.scrollTo && window.scrollTo(0, 0);
 }
 // Erster Start: Profil als Willkommens-Overlay
 function erstStartOeffnen() {
   const ov = document.getElementById("overlay-einst");
   einstellungenFuellen(); ov.classList.add("erststart"); ov.classList.remove("versteckt");
+  einstSeiteZeigen("es-profil", true);
   document.getElementById("einst-titel").textContent = "Willkommen 👋";
+  document.getElementById("einst-zurueck").style.visibility = "hidden";
   document.getElementById("einst-willkommen").classList.remove("versteckt"); document.getElementById("p-los").classList.remove("versteckt");
 }
+document.querySelectorAll(".es-zeile").forEach(b => b.addEventListener("click", () => einstSeiteZeigen(b.dataset.seite)));
+document.getElementById("einst-zurueck").addEventListener("click", () => einstSeiteZeigen("es-liste"));
 document.getElementById("p-los").addEventListener("click", einstellungenSchliessen);
-document.getElementById("einst-auf").addEventListener("click", einstellungenOeffnen);
+document.getElementById("einst-auf").addEventListener("click", () => einstellungenOeffnen());
+let datenLoeschenKandidat = false;
+document.getElementById("daten-loeschen").addEventListener("click", () => {
+  const b = document.getElementById("daten-loeschen");
+  if (!datenLoeschenKandidat) { datenLoeschenKandidat = true; b.textContent = "Wirklich alles löschen? Nochmal tippen"; b.style.background = "var(--rot)"; b.style.color = "#fff";
+    setTimeout(() => { datenLoeschenKandidat = false; b.textContent = "Alle Daten löschen"; b.style.background = ""; b.style.color = "var(--rot)"; }, 4000); return; }
+  datenLoeschenKandidat = false; b.textContent = "Alle Daten löschen"; b.style.background = ""; b.style.color = "var(--rot)";
+  zustand = migriere(JSON.parse(JSON.stringify(STANDARD))); alleEingabenFuellen(); geaendert();
+  document.getElementById("overlay-einst").classList.remove("versteckt"); erstStartOeffnen();
+});
 document.getElementById("einst-zu").addEventListener("click", einstellungenSchliessen);
 document.getElementById("overlay-einst").addEventListener("click", e => { if (e.target.id === "overlay-einst" && !e.target.classList.contains("erststart")) einstellungenSchliessen(); });
 
