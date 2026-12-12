@@ -230,6 +230,9 @@
     .fuss { display:flex; justify-content:space-between; align-items:center; margin-top:10px; gap:8px; }
     .fuss button { border:none; background:transparent; color:var(--grau); font-size:14px; padding:6px 0; }
     .fuss button.sicher { color:var(--rot); font-weight:600; }
+    .tages-ende { display:block; width:100%; padding:20px 14px; border:none; border-radius:16px; background:#c8321f; color:#fff; font-size:21px; font-weight:800; letter-spacing:.2px; }
+    .tages-ende:active { filter:brightness(.88); }
+    .tages-ende.sicher { background:#8f1d10; color:#fff; box-shadow:0 0 0 4px rgba(200,50,31,.35); }
   </style>
   <div id="ansicht-detail">
     <button class="uebernehmen versteckt" id="aus-schnell">↙ Werte aus dem Schnellmodus übernehmen</button>
@@ -271,7 +274,7 @@
       <select id="d-magen"></select>
       <div class="klein" id="d-magen-info" style="margin-top:6px"></div>
       <div id="d-liste" style="margin-top:10px"></div>
-      <div class="fuss"><span class="klein" id="d-summe"></span><button id="d-neu">Abend abschließen</button></div>
+      <div class="fuss"><span class="klein" id="d-summe"></span></div>
     </section>
   </div>
 
@@ -414,6 +417,11 @@
     <p class="klein">Deine Eingaben bleiben auf deinem Gerät (bzw. in deinem eigenen Konto), es gibt kein Tracking.</p>
     <p class="klein">Mit Messwerten, die du kennst (Blutprobe oder gutes Messgerät), kannst du die Rechnung verbessern: <a href="https://github.com/skircheis-dot/Promillerechner/issues/new/choose" style="color:var(--akzent)">Messung melden</a>. Quellen und Methode stehen im Repository.</p>
   </details>
+
+  <section class="karte rechner" id="abschluss-karte">
+    <button id="d-neu" class="tages-ende">Abend abschließen</button>
+    <p class="klein" style="margin-top:8px;text-align:center">Legt den Abend ins Tagebuch und beginnt einen neuen.</p>
+  </section>
 
 </main>
 
@@ -1634,6 +1642,7 @@ function zeichne() {
   $("ansicht-tagebuch").classList.toggle("versteckt", !istTb);
   $("ansicht-essen").classList.toggle("versteckt", zustand.modus !== "essen");
   document.querySelectorAll(".rechner").forEach(el => el.classList.toggle("versteckt", istTb || zustand.modus === "essen"));
+  $("abschluss-karte").classList.toggle("versteckt", !istDetail);
   zeichneEssen();
   zeichneTagebuch();
   const hatDetail = zustand.detail.eintraege.some(e => e.art === "g");
