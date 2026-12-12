@@ -1,6 +1,6 @@
 # Rechtliches
 
-Stand: 12.12.2026 (zuletzt geprüft mit Version 1.3.0). Das ist keine Rechtsberatung. Alle Angaben ohne Gewähr.
+Stand: 12.12.2026 (zuletzt geprüft mit Version 1.6.0). Das ist keine Rechtsberatung. Alle Angaben ohne Gewähr.
 
 ## Haftung
 Der Promillerechner liefert Schätzungen aus einem Rechenmodell. Er ist kein Messgerät und kein medizinisches Produkt. Die Ergebnisse sagen nichts über Fahrtüchtigkeit oder Schuldfähigkeit aus. Nutzung auf eigene Verantwortung. Keine Haftung für Schäden aus der Nutzung oder dem Vertrauen auf die Ergebnisse, soweit gesetzlich zulässig. Unberührt bleiben Vorsatz, grobe Fahrlässigkeit, Schäden an Leben, Körper und Gesundheit und zwingende gesetzliche Haftung.
@@ -23,7 +23,10 @@ Die Auswertung im Tagebuch und das druckbare Protokoll sind keine medizinische B
 Namen von Unternehmen, Marken und Produkten sind Eigentum ihrer Inhaber und werden nur zur Bezeichnung von Speisen genannt (Bezeichnung des Produkts nach § 23 MarkenG im Rahmen der anständigen Gepflogenheiten). Keine Verbindung, keine Logos. Kalorien und Fett sind eigene grobe Schätzungen, keine Herstellerangaben.
 
 ## Quellen und Vergleichswerte
-Formeln (Widmark, Watson) und Messzahlen aus Studien sind übernommen, keine Texte oder Abbildungen. Die Quellen stehen in [QUELLEN.md](QUELLEN.md). Vergleichswerte von promillerechner.de sind von Hand abgefragte Ausgabewerte (10.12.2026) eines unabhängigen Anbieters, ohne Übernahme von Inhalten und ohne Verbindung.
+Formeln (Widmark, Watson, Seidl) und Messzahlen aus Studien sind übernommen, keine Texte oder Abbildungen. Die Quellen stehen in [QUELLEN.md](QUELLEN.md).
+
+## Vergleichswerte eines anderen Anbieters
+promillerechner.de ist ein Angebot eines anderen, unabhängigen Anbieters. Diese App steht in keiner Verbindung zu diesem Angebot und wird von dort weder unterstützt noch geprüft. Alle Rechte an jenem Angebot (Name, Inhalte, Rechenverfahren) liegen bei dessen Inhaber, nicht beim Urheber dieser App. Genannt wird es nur, um die Herkunft einzelner Vergleichszahlen anzugeben. Diese Zahlen wurden am 10.12.2026 von Hand mit den genannten Eingaben abgefragt. Übernommen wurden keine Texte, Grafiken, Quelltexte, Datenbestände oder Rechenverfahren. Die Gegenüberstellung ist weder Bewertung noch Werbung und sagt nichts darüber aus, welcher Rechner richtiger liegt. Die Werte dort können sich inzwischen geändert haben. Einzelne von Hand abgefragte Zahlenwerte werden nur als Vergleichsmaßstab genannt. Ob das in jedem Fall zulässig ist, ist keine Rechtsauskunft. Wünscht der Inhaber eine Änderung oder Entfernung, genügt ein Issue im Repository, die Werte werden dann entfernt.
 
 ## Lizenz und Impressum
 Eine Open-Source-Lizenz ist zurzeit nicht gewählt, es gelten die gesetzlichen Rechte des Urhebers. Die App ist ein privates, nicht-kommerzielles Projekt. Sollte sie entgeltlich oder mit Werbung angeboten werden (etwa in einem App-Store), wird ein Impressum nach § 5 DDG mit Anbieterkennzeichnung nötig.
