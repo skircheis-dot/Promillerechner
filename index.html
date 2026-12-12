@@ -526,11 +526,12 @@
   <!-- ===================== Kurve ===================== -->
   <style>
     #kurve-svg { width:100%; height:auto; display:block; margin-top:8px; }
-    #kurve-svg text { fill:var(--grau); font-size:10px; font-family:-apple-system,system-ui,sans-serif; }
+    #kurve-svg text { fill:var(--grau); font-size:11.5px; font-family:-apple-system,system-ui,sans-serif; }
   </style>
   <section class="karte rechner versteckt" id="kurve-karte">
     <h2>Kurve</h2>
-    <svg id="kurve-svg" viewBox="0 0 340 190" role="img" aria-label="Promillekurve über die Zeit"></svg>
+    <svg id="kurve-svg" viewBox="0 0 340 250" role="img" aria-label="Promillekurve über die Zeit"></svg>
+    <p class="klein" style="margin:6px 0 0">Linie: wahrscheinlicher Verlauf. Gelbe Fläche: Spanne bei schnellerem bis langsamerem Abbau. Rot gestrichelt 0,5 ‰, gelb gestrichelt 0,3 ‰.</p>
   </section>
 
   <!-- ===================== Testlabor ===================== -->
@@ -2061,16 +2062,22 @@ function zeichneErgebnis() {
 function zeichneKurve(band, nun, ft) {
   const svg = $("kurve-svg");
   if (!band) { svg.innerHTML = '<text x="170" y="95" text-anchor="middle">Noch keine Daten</text>'; return; }
-  const W = 340, H = 190, L = 30, R = 8, O = 10, U = 22;
+  const W = 340, H = 250, L = 34, R = 8, O = 14, U = 26;
   const t0 = band.hoch.t0, t1 = Math.max(unterAb(band.hoch, 0.01) || t0 + 60, ft || 0, nun || 0) + 30;
   const cMax = Math.max(0.6, maximum(band.hoch).c * 1.1);
   const x = t => L + (t - t0) / (t1 - t0) * (W - L - R), y = c => H - U - c / cMax * (H - U - O);
   const pfad = (k, von, bis) => { const pkt = []; const schritt = Math.max(1, Math.round((t1 - t0) / 160));
     for (let t = von; t <= bis; t += schritt) pkt.push(x(t).toFixed(1) + "," + y(wertBei(k, t)).toFixed(1)); return pkt; };
   const oben = pfad(band.hoch, t0, t1), unten = pfad(band.tief, t0, t1).reverse();
-  let s = `<polygon points="${oben.concat(unten).join(" ")}" fill="rgba(224,168,58,.18)" />`;
-  s += `<polyline points="${pfad(band.mitte, t0, t1).join(" ")}" fill="none" style="stroke:var(--akzent)" stroke-width="2" />`;
-  [[0.5, "var(--rot)"], [0.3, "var(--gelb)"]].forEach(([c, f]) => { if (c < cMax) s += `<line x1="${L}" x2="${W - R}" y1="${y(c)}" y2="${y(c)}" style="stroke:${f}" stroke-dasharray="3 3" stroke-width="1" /><text x="${L - 4}" y="${y(c) + 3}" text-anchor="end">${komma(c, 1)}</text>`; });
+  // Raster: Hilfslinien alle 0,1 / 0,2 / 0,5 ‰ je nach Höhe
+  const rs = cMax > 2 ? 0.5 : cMax > 1 ? 0.2 : 0.1;
+  let s = "";
+  for (let c = rs; c < cMax; c += rs) { const yy = y(c).toFixed(1); s += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" style="stroke:var(--text)" stroke-opacity=".12" stroke-width="1" /><text x="${L - 4}" y="${+yy + 4}" text-anchor="end" style="fill:var(--text);fill-opacity:.7">${komma(c, 1)}</text>`; }
+  s += `<polygon points="${oben.concat(unten).join(" ")}" style="fill:var(--akzent)" fill-opacity=".38" />`;
+  s += `<polyline points="${oben.join(" ")}" fill="none" style="stroke:var(--akzent)" stroke-opacity=".9" stroke-width="1.2" stroke-dasharray="4 3" />`;
+  s += `<polyline points="${unten.join(" ")}" fill="none" style="stroke:var(--akzent)" stroke-opacity=".9" stroke-width="1.2" stroke-dasharray="4 3" />`;
+  s += `<polyline points="${pfad(band.mitte, t0, t1).join(" ")}" fill="none" style="stroke:var(--text)" stroke-width="3" stroke-linejoin="round" />`;
+  [[0.5, "var(--rot)"], [0.3, "var(--gelb)"]].forEach(([c, f]) => { if (c < cMax) s += `<line x1="${L}" x2="${W - R}" y1="${y(c)}" y2="${y(c)}" style="stroke:${f}" stroke-dasharray="3 3" stroke-width="1.5" /><text x="${L - 4}" y="${y(c) + 4}" text-anchor="end" style="fill:${f}">${komma(c, 1)}</text>`; });
   s += `<line x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}" style="stroke:var(--rand)" />`;
   const dauer = t1 - t0, takt = dauer > 1440 ? 360 : dauer > 600 ? 180 : dauer > 240 ? 60 : 30;
   for (let t = Math.ceil(t0 / takt) * takt; t <= t1; t += takt) s += `<text x="${x(t)}" y="${H - 6}" text-anchor="middle">${hhmm(t)}</text>`;
