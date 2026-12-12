@@ -1,6 +1,6 @@
 # Rechtliches
 
-Stand: 12.12.2026. Das ist keine Rechtsberatung. Alle Angaben ohne Gewähr.
+Stand: 12.12.2026 (zuletzt geprüft mit Version 1.3.0). Das ist keine Rechtsberatung. Alle Angaben ohne Gewähr.
 
 ## Haftung
 Der Promillerechner liefert Schätzungen aus einem Rechenmodell. Er ist kein Messgerät und kein medizinisches Produkt. Die Ergebnisse sagen nichts über Fahrtüchtigkeit oder Schuldfähigkeit aus. Nutzung auf eigene Verantwortung. Keine Haftung für Schäden aus der Nutzung oder dem Vertrauen auf die Ergebnisse, soweit gesetzlich zulässig. Unberührt bleiben Vorsatz, grobe Fahrlässigkeit, Schäden an Leben, Körper und Gesundheit und zwingende gesetzliche Haftung.
@@ -15,6 +15,9 @@ Die Marken in der App („unter 0,5 / 0,3 ‰“) sind Rechenmarken und keine Er
 
 ## Datenschutz
 Kein Konto, kein Tracking, keine Werbung, keine eigenen Cookies. Eingaben liegen im Browser-Speicher des Geräts. Optional kann ein Cloud-Speicher (Dropbox oder Google Drive, App-Ordner im eigenen Konto) verbunden werden. Dann werden Daten an diesen Anbieter übertragen, bei Google wird ein Skript von Google geladen. Das Zugriffs-Token liegt auf dem Gerät. Das Hosting (GitHub Pages) verarbeitet technisch bedingt Verbindungsdaten wie die IP-Adresse. Alkoholkonsum und Körperdaten können Gesundheitsdaten sein, Sicherungsdateien also vorsichtig behandeln.
+
+## Auswertung und Protokoll
+Die Auswertung im Tagebuch und das druckbare Protokoll sind keine medizinische Beratung, Diagnose oder Therapieempfehlung und kein ärztliches, amtliches oder gerichtsfestes Dokument. Sie beruhen nur auf eingetragenen Abenden und groben Richtwerten (siehe [QUELLEN.md](QUELLEN.md)). Das Protokoll wird nur lokal im Browser erzeugt und enthält Gesundheitsdaten. Die Weitergabe entscheidet die Person selbst.
 
 ## Marken und Nährwerte
 Namen von Unternehmen, Marken und Produkten sind Eigentum ihrer Inhaber und werden nur zur Bezeichnung von Speisen genannt (Bezeichnung des Produkts nach § 23 MarkenG im Rahmen der anständigen Gepflogenheiten). Keine Verbindung, keine Logos. Kalorien und Fett sind eigene grobe Schätzungen, keine Herstellerangaben.

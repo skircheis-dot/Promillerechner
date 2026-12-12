@@ -27,6 +27,13 @@ Die Studienfälle im Testlabor der App stammen aus diesen Arbeiten. Werte sind v
 ## Vergleichswerte eines Drittanbieters
 Das Testlabor stellt zur Einordnung einige Ausgabewerte des Online-Rechners promillerechner.de daneben. Sie wurden am 10.12.2026 von Hand mit den im Testlabor genannten Eingaben abgefragt. Es wurden keine Texte, Grafiken, Quelltexte oder Datenbestände von dort übernommen, und es besteht keine Verbindung zu dem Angebot. Die Werte können sich dort inzwischen geändert haben, und es ist keine Bewertung. Bei vollem Magen rechnet dieses Modell mit einer stärkeren Bremswirkung des Essens, weil die Studien oben das zeigen. Für „sicher ab“ wird der Essenseffekt halbiert.
 
+## Auswertung im Tagebuch
+- Canada's Guidance on Alcohol and Health (CCSA, 2023): 1–2 Standardgetränke pro Woche niedriges Risiko, 3–6 mäßig (u. a. höheres Krebsrisiko), ab 7 deutlich erhöht (Herz-Kreislauf-Erkrankungen). Ein kanadisches Standardgetränk entspricht 13,45 g reinem Alkohol, daraus die Grenzen von etwa 27 g und 94 g pro Woche in der App.
+- DHS, Empfehlungen zum Umgang mit Alkohol (Positionspapier, beschlossen am 21.09.2023): Empfehlungen auf Basis risikoarmer Trinkmengen werden nicht mehr aufrechterhalten, Konsum sollte reduziert werden. Deshalb zeigt die App keine „erlaubte Restmenge“ und nutzt die frühere Grenze von 24 g/12 g pro Tag nicht mehr.
+- Rauschkonsum: 4 oder mehr Getränke zu je 10 g bei Frauen, 5 oder mehr bei Männern (Ärzteblatt zu den DHS-Empfehlungen). In der App 40 g bzw. 50 g pro Abend.
+- Kalorien: 7 kcal pro Gramm Alkohol (üblicher Näherungswert). Abbauzeit der Leber: grob 0,1 g pro kg Körpergewicht und Stunde, eine eigene Überschlagsrechnung mit großer Streuung.
+- Es werden nur Grenzwerte und Kernaussagen mit eigenen Worten genutzt, keine Texte oder Grafiken. Stand der Prüfung: 12.12.2026.
+
 ## Bekannte Schwächen
 - Die Streuung zwischen Personen ist größer als jeder Modellfehler, die Studienfälle sind Mittelwerte.
 - Wenige ältere Frauen, kaum Übergewichtige, keine Medikamente, keine Leberkranken.

@@ -12,7 +12,7 @@ Ein Promillerechner als einzelne Webseite (HTML, CSS, JavaScript), gedacht fürs
 - **Essen**-Reiter: Mahlzeit aus rund 480 Gerichten in 35 Kategorien zusammenstellen (Imbiss, Berliner Küche, viele Länderküchen, Ketten wie McDonald's, Burger King, KFC, Subway, IKEA …), mit Suchfeld, auch halbe Portionen. Kalorien und Fett bestimmen, wie stark das Essen die Aufnahme bremst. Die Nährwerte sind Näherungswerte
 - **Hell- und Dunkelmodus** automatisch nach der Einstellung des Handys
 - **Mehrere Personen** auf einem Gerät: jede mit eigenem Profil, Tagebuch und Mischungen (alles lokal im Browser)
-- **Tagebuch** für abgeschlossene Abende, mit Sicherung als Datei
+- **Tagebuch** für abgeschlossene Abende, mit **Auswertung der letzten 4 Wochen**, Nachtragen vergangener Abende und druckbarem **Protokoll** (Zeitraum wählbar, als PDF sicherbar)
 - **Speicherort wählbar**: nur auf dem Gerät, in Dropbox oder in Google Drive (App-Ordner im eigenen Konto, kein Server). Beim ersten Start fragt ein Fenster danach und anschließend nach deinem Profil. Das **Profil** (Größe, Gewicht, Alter, Gewohnheit, Personen) und der Speicherort liegen unter ⚙️ Einstellungen, dort steht auch das Standardprofil für neue Personen. Einrichtung: [docs/CLOUD.md](docs/CLOUD.md)
 - **Testlabor**: Einordnung gegen Abfragewerte eines Drittanbieters (promillerechner.de, Stand 10.12.2026, keine Verbindung) und gegen über 20 Studienfälle (Männer, Frauen, Alter, Essen). Quellen: [docs/QUELLEN.md](docs/QUELLEN.md)
 
@@ -26,7 +26,18 @@ Ein Promillerechner als einzelne Webseite (HTML, CSS, JavaScript), gedacht fürs
 
 ## Änderungen
 
-Aktuelle Version: **1.0.0**. Gezählt wird ab hier: Fehlerkorrekturen 1.0.x, neue Funktionen 1.x.0, große Umbauten 2.0. Die Einträge davor (11.12. und 12.12.) sind die Vorgeschichte.
+Aktuelle Version: **1.3.0**. Gezählt wird ab hier: Fehlerkorrekturen 1.0.x, neue Funktionen 1.x.0, große Umbauten 2.0. Die Einträge davor (11.12. und 12.12.) sind die Vorgeschichte.
+
+**1.3.0 (12.12.2026)**
+- Tagebuch: **Abend nachtragen** (Datum, Von/Bis, Magen, Getränke), fließt in Auswertung und Protokoll ein
+- Kurzanleitung, Rechtliches und Quellen an die neuen Funktionen angepasst
+
+**1.2.0 (12.12.2026)**
+- Tagebuch: **Auswertung „Deine letzten 4 Wochen“** mit Gramm pro Woche, Einordnung nach Leitlinie (Farbleiste), Rauschabende, Trend, Kalorien und Leber-Abbauzeit. Richtwerte, keine Diagnose
+- Quellen: kanadische Alkohol-Leitlinie (CCSA 2023), Empfehlungen der DHS (2023)
+
+**1.1.0 (12.12.2026)**
+- Tagebuch: **Protokoll drucken** für einen wählbaren Zeitraum (Tabelle mit Zusammenfassung, als PDF sichern möglich), z. B. für Arzt oder Beratung
 
 **1.0.0 (12.12.2026)**
 - Erste nummerierte Version: Stand von allem darunter. Versionsnummer steht in der App unter Einstellungen › Über
