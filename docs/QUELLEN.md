@@ -3,7 +3,7 @@
 Die Studienfälle im Testlabor der App stammen aus diesen Arbeiten. Werte sind von g/L Blut in ‰ umgerechnet (÷ 1,055). Wo eine Studie etwas nicht angibt, steht die Annahme dabei. Alle Zahlen sind aus den Veröffentlichungen übernommen, bitte bei Verwendung im Original prüfen.
 
 ## Nüchtern, Männer, schnelle Gabe
-- Mitchell et al. 2014, Alcohol Clin Exp Res (15 Männer, 0,5 g/kg in 20 min, nüchtern): Spitze Bier 0,503 / Wein 0,617 / Wodka-Tonic 0,774 g/L nach 62 / 54 / 36 min; Bier kommt zu 90 % im Blut an (relativ zu Spirituosen). Ab 1.6.0 im Modell: Bier `ka` 0,7 und Anteil 0,9 (im ungünstigen Fall Anteil 1). Die Zeitpunkte stehen als eigene Prüfung im Testlabor.
+- Mitchell et al. 2014, Alcohol Clin Exp Res (15 Männer, 0,5 g/kg in 20 min, nüchtern): Spitze Bier 0,503 / Wein 0,617 / Wodka-Tonic 0,774 g/L nach 62 / 54 / 36 min; Bier kommt dort zu 90 % im Blut an, relativ zu Spirituosen. Im Modell: Bier `ka` 0,7. Der Anteil 0,9 war in 1.6.0 eingebaut und ist seit 1.7.1 wieder entfernt, weil er bei eigenen Vergleichsmessungen mit Bier und Essen den Wert deutlich zu niedrig machte. Die Zeitpunkte stehen als eigene Prüfung im Testlabor.
 - Jones 1991 / 1997 / 2010: Konzentrationsverläufe nach Whisky, Bier, Wein, mit und ohne Mahlzeit. Mittlerer Abbau etwa 0,15 g/L/h (Streuung 0,10-0,25). Jones, Jonsson, Neri 1991, J Forensic Sci 36:376: Männer, 0,8 g/kg Ethanol mit Orangensaft verdünnt, in 30 Minuten getrunken (laut Abstract), Spitzenwert im Mittel nach dem Trinkende; Profil im Testlabor ist eine Annahme.
 - Klockhoff et al. 2002: 12 Frauen, Mittel 40 Jahre, 78 kg, 1,66 m, 0,30 g/kg als 95-%-Bolus, nüchtern: Cmax 0,577 g/L, tmax 30 min, Abbau 0,139 g/L/h.
 
@@ -18,7 +18,7 @@ Die Studienfälle im Testlabor der App stammen aus diesen Arbeiten. Werte sind v
 - Fisher et al. 2020 (21 Personen, 0,3 g/kg Frauen / 0,35 g/kg Männer, 69,7 kg): Spitze nüchtern 0,064 %, nach 210-kcal-Snack 0,047 % (−25 %), nach 635-kcal-Mahlzeit 0,020 % (−68 %).
 - Pepino et al. 2007 (Frauen, 0,4 g/kg, 12 h nüchtern; Frühstück ~530 kcal 60 min vorher): nullipar 0,84 → 0,46 g/L; stillend nicht verwendet. Alter angenommen.
 - Kechagias et al. 1999 (10 Männer, 26 J., 81,9 kg, 0,30 g/kg als 20-%-Lösung): nüchtern 0,438 g/L, nach 762-kcal-Frühstück 0,175 g/L. Größe 180 cm angenommen.
-- Ramchandani et al. 2001 (Alkohol-Clamp bei 0,5 g/L, 20 bzw. 8 Personen): Abbau nach 530-kcal-Frühstück +25 %, nach 550 kcal +45 %, egal ob fett-, eiweiß- oder kohlenhydratreich. Im Modell ab Version 1.6.0: bis +25 % in der wahrscheinlichen Kurve und im günstigen Fall, nicht im ungünstigen Fall (nur Abstract gesehen).
+- Ramchandani et al. 2001 (Alkohol-Clamp bei 0,5 g/L, 20 bzw. 8 Personen): Abbau nach 530-kcal-Frühstück +25 %, nach 550 kcal +45 %, egal ob fett-, eiweiß- oder kohlenhydratreich. Gemessen mit Alkohol per Infusion, nicht getrunken. In 1.6.0 als bis zu +25 % in der wahrscheinlichen Kurve eingebaut, seit 1.7.1 wieder entfernt: Zusammen mit dem Bier-Anteil lag die Mitte bei zwei eigenen Vergleichsmessungen (Bier und Essen) 0,16–0,21 ‰ zu niedrig, ohne beides 0,03–0,04 ‰ (nur Abstract gesehen).
 - Jones, Jönsson, Kechagias 1997 (9 Männer, 0,3 g/kg): Spitze nüchtern 0,31 g/L, nach drei verschiedenen Frühstücken gleicher Kalorien 0,13–0,18 g/L. Die Zusammensetzung spielt kaum eine Rolle, darum rechnet das Modell nur mit Kalorien und Fett (nur Abstract gesehen).
 
 ## Körperwasser
@@ -43,7 +43,7 @@ Die Studienfälle im Testlabor der App stammen aus diesen Arbeiten. Werte sind v
 ## Vergleichswerte eines anderen Anbieters
 Das Testlabor stellt zur Einordnung einige Ausgabewerte eines anderen Online-Rechners daneben. promillerechner.de ist ein Angebot eines anderen, unabhängigen Anbieters. Diese App steht in keiner Verbindung zu diesem Angebot und wird von dort weder unterstützt noch geprüft. Alle Rechte an jenem Angebot (Name, Inhalte, Rechenverfahren) liegen bei dessen Inhaber, nicht beim Urheber dieser App. Genannt wird es nur, um die Herkunft einzelner Vergleichszahlen anzugeben. Diese Zahlen wurden am 10.12.2026 von Hand mit den genannten Eingaben abgefragt. Übernommen wurden keine Texte, Grafiken, Quelltexte, Datenbestände oder Rechenverfahren. Die Gegenüberstellung ist weder Bewertung noch Werbung und sagt nichts darüber aus, welcher Rechner richtiger liegt. Die Werte dort können sich inzwischen geändert haben.
 
-Zum Unterschied: Bei vollem Magen rechnet dieses Modell mit einer stärkeren Bremswirkung des Essens, weil die Studien oben das zeigen. Seit 1.6.0 liegt der wahrscheinliche Wert bei Bier und Essen deutlich unter den Vergleichswerten (im Mittel etwa −20 %), weil Bier langsamer und zu 90 % ankommt und Essen den Abbau beschleunigt. Für den ungünstigen Fall wird der Essenseffekt halbiert, und die Vorteile beim Abbau und bei Bier entfallen.
+Zum Unterschied: Bei vollem Magen rechnet dieses Modell mit einer stärkeren Bremswirkung des Essens, weil die Studien oben das zeigen. Für den ungünstigen Fall wird der Essenseffekt halbiert.
 
 ## Auswertung im Tagebuch
 - Canada's Guidance on Alcohol and Health (CCSA, 2023): 1–2 Standardgetränke pro Woche niedriges Risiko, 3–6 mäßig (u. a. höheres Krebsrisiko), ab 7 deutlich erhöht (Herz-Kreislauf-Erkrankungen). Ein kanadisches Standardgetränk entspricht 13,45 g reinem Alkohol, daraus die Grenzen von etwa 27 g und 94 g pro Woche in der App.
