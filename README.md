@@ -23,13 +23,17 @@ Ein Promillerechner als einzelne Webseite (HTML, CSS, JavaScript), gedacht fürs
 - Promille = 0,8 · Alkohol (g) / (1,055 · Körperwasser)
 - Simulation Minute für Minute: Magen → Blut, je nach Mageninhalt schneller oder langsamer, Abbau nach Michaelis-Menten
 - Starke Getränke (ab 15 %) bekommen eine kurze Anflutungsspitze
-- Bier geht langsamer ins Blut und kommt zu 90 % an (Mitchell 2014)
-- Wahrscheinlicher Wert realistisch fürs Profil: Frauen bauen etwas schneller ab, nach dem Essen bis zu 25 % schnellerer Abbau. Der ungünstige Fall rechnet ohne diese Vorteile
+- Bier geht etwas langsamer ins Blut (Mitchell 2014)
+- Wahrscheinlicher Wert realistisch fürs Profil: Frauen bauen etwas schneller ab. Der ungünstige Fall rechnet ohne diesen Vorteil
 - Abbaurate nach Trinkgewohnheit (0,13–0,16 ‰/h). Die Gewohnheit passt sich automatisch an: gleitende Wochenmenge aus dem Tagebuch (Zeitkonstante 2 Wochen, angelehnt an den Rückgang des Enzyms CYP2E1), nach unten begrenzt auf „selten“. „Sicher ab“ rechnet bewusst vorsichtig
 
 ## Änderungen
 
-Aktuelle Version: **1.7.0**. Gezählt wird ab hier: Fehlerkorrekturen 1.0.x, neue Funktionen 1.x.0, große Umbauten 2.0. Die Einträge davor (11.12. und 12.12.) sind die Vorgeschichte.
+Aktuelle Version: **1.7.1**. Gezählt wird ab hier: Fehlerkorrekturen 1.0.x, neue Funktionen 1.x.0, große Umbauten 2.0. Die Einträge davor (11.12. und 12.12.) sind die Vorgeschichte.
+
+**1.7.1 (12.12.2026)**
+- Korrektur der Rechnung: Der schnellere Abbau nach dem Essen und der Bier-Anteil von 90 % aus 1.6.0 sind wieder entfernt. Zusammen haben sie den wahrscheinlichen Wert an echten Abenden mit Bier und Essen deutlich zu niedrig gerechnet (Vergleich mit eigenen Messungen), und die Spanne bei „nüchtern“ wirkte dadurch übertrieben breit
+- Der ungünstige Fall ändert sich dadurch nicht. Körperwasser nach Watson/Seidl, Frauen-Abbau und die Testlabor-Tabellen bleiben
 
 **1.7.0 (12.12.2026)**
 - **Rückblick** im Tagebuch: Gramm pro Woche als Balken über 6 oder 12 Monate (Farben wie die Auswertung), Schnitt, Wochen ohne Eintrag, Wochen ab 94 g, Trend und Monate im Überblick

@@ -94,18 +94,18 @@ function fuellung(t, plan) {
 }
 
 // Realistische Mitte: Frauen bauen pro Liter Blut etwas schneller ab (Jones & Andersson 1996: +0,025;
-// Luger 2024: +0,037; Dettling: +0,019 ‰/h), Essen beschleunigt den Abbau (Ramchandani 2001: +25 bis +45 %,
-// egal welche Zusammensetzung). Im vorsichtigen Lauf (ungünstiger Fall) zählt beides nicht.
+// Luger 2024: +0,037; Dettling: +0,019 ‰/h). Im vorsichtigen Lauf (ungünstiger Fall) zählt das nicht.
+// 1.7.1: Schnellerer Abbau nach dem Essen (Ramchandani, Infusionsversuche) und ein Bier-Anteil von 0,9
+// (Mitchell, relativ zu Wodka) sind wieder entfernt: Zusammen drückten sie die Mitte bei echten Abenden
+// mit Bier und Essen deutlich unter eigene Messwerte.
 const FRAU_BETA = 0.02;
-const ESSEN_ABBAU = 0.25; // bei halb vollem Magen und mehr volle Wirkung
 
-// anteil je Getränk: Teil, der im Blut ankommt (Bier 0,9 laut Mitchell 2014); im vorsichtigen Lauf immer 1.
-// plan = { beginn, startMagen (0..1), getraenke:[{t, gramm, dauer, kaFaktor, anteil}], mahlzeiten:[{t, typ}] }
+// plan = { beginn, startMagen (0..1), getraenke:[{t, gramm, dauer, kaFaktor}], mahlzeiten:[{t, typ}] }
 // Zeiten in Minuten (beliebiger Nullpunkt). Liefert {t0, c:[Promille je Minute]}.
 function simuliere(p, plan, beta, fKorr = 0, essenFaktor = 1, vorsichtig = false) {
   const umrechnung = 0.8 / (1.055 * koerperwasser(p, vorsichtig));
   if (!vorsichtig && p.geschlecht === "w") beta += FRAU_BETA;
-  const vmax0 = beta * (KM + 1);
+  const vmax = beta * (KM + 1);
   const g = plan.getraenke;
   if (!g.length) return { t0: plan.beginn, c: [0] };
   const t0 = Math.min(plan.beginn, ...g.map(x => x.t));
@@ -116,14 +116,13 @@ function simuliere(p, plan, beta, fKorr = 0, essenFaktor = 1, vorsichtig = false
   for (let t = t0; t < letzteZufuhr + 72 * 60; t++) {
     let zufuhr = 0, kaSumme = 0;
     for (const d of g) {
-      if (t >= d.t && t < d.t + d.dauer) { const z = d.gramm * (vorsichtig ? 1 : (d.anteil || 1)) / d.dauer; zufuhr += z; kaSumme += z * d.kaFaktor; if (d.stark) imMagenStark += z; }
+      if (t >= d.t && t < d.t + d.dauer) { const z = d.gramm / d.dauer; zufuhr += z; kaSumme += z * d.kaFaktor; if (d.stark) imMagenStark += z; }
     }
     // Getränkeart wirkt als gewichteter Mittelwert auf die Aufnahmegeschwindigkeit
     kaGewicht = (kaGewicht * imMagen + kaSumme) / Math.max(1e-9, imMagen + zufuhr) || 1;
     imMagen += zufuhr;
     const voll = fuellung(t, plan);
     const m = magenWerte(voll * essenFaktor);
-    const vmax = vorsichtig ? vmax0 : vmax0 * (1 + ESSEN_ABBAU * Math.min(1, voll / 0.5));
     // Getränkeart wirkt vor allem bei leerem Magen (Messungen nüchtern); mit Essen bestimmt der Magen das Tempo
     const rate = m.ka * (1 + (kaGewicht - 1) * (1 - Math.min(1, voll * essenFaktor))) / 60;
     const insBlut = imMagen * rate, insStark = imMagenStark * rate;
