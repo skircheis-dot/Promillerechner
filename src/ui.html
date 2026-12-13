@@ -106,6 +106,8 @@
 
         <h4>6. Abend abschließen und Tagebuch</h4>
         <p>Am Ende tippst du im Detailmodus unten auf den roten Knopf „Abend abschließen“. Der Abend landet im <b>Tagebuch</b>. Die App lernt daraus: Wer regelmäßig trinkt, baut schneller ab, wer lange nichts getrunken hat, langsamer. Das lässt sich im Profil abschalten.</p>
+        <p><b>Restalkohol:</b> Abende aus dem Tagebuch zählen beim nächsten Abend mit, solange davon (bis zu 48 Stunden zurück) im ungünstigen Fall noch etwas übrig sein kann. Die Rechnung startet dann nicht bei 0, und das Ergebnis zeigt „Restalkohol zu Beginn“. Das klappt nur mit Abenden, die im Tagebuch stehen, also abgeschlossen oder nachgetragen sind.</p>
+        <div class="beispiel"><b>Beispiel Restalkohol:</b> Du trinkst am Freitag bis spät und schließt den Abend ab. Startest du am Samstagmittag einen neuen Abend, rechnet die App den Rest von Freitag mit ein, statt bei 0 anzufangen.</div>
         <div class="beispiel"><b>Beispiel:</b> Du hast drei Wochen nichts getrunken. Die App rechnet dann wieder vorsichtiger, also mit langsamerem Abbau, als wenn du jede Woche trinkst.</div>
         <p><b>Auswertung:</b> Ganz oben im Tagebuch zeigt „Deine letzten 4 Wochen“, wie viel Alkohol du im Schnitt pro Woche getrunken hast, eingeordnet nach einer Leitlinie, dazu Rauschabende, Entwicklung zu den 4 Wochen davor, Kalorien und die Zeit, die deine Leber mit dem Abbau beschäftigt ist. Das sind Richtwerte, keine Diagnose, und es zählen nur eingetragene Abende.</p>
         <p><b>Wie ging's dir am nächsten Tag?</b> Ein paar Stunden nach einem Abend fragt dich das Tagebuch oben nach Schlaf, Kater und Stimmung. Das ist freiwillig, ein Tipp pro Zeile genügt, „Diesmal nicht“ blendet die Frage aus. Nachtragen oder ändern kannst du es jederzeit im aufgeklappten Abend.</p>
@@ -294,6 +296,7 @@
           <p>Der Promillerechner liefert Schätzungen aus einem Rechenmodell und veröffentlichten Studien. Er ist kein Messgerät, kein Atem- oder Bluttest und kein medizinisches Produkt.</p>
           <p>Die Ergebnisse sagen nichts über Fahrtüchtigkeit, Verkehrstauglichkeit oder Schuldfähigkeit aus und ersetzen weder eine Messung noch ärztlichen oder rechtlichen Rat. Wer getrunken hat, fährt nicht, auch nicht am nächsten Morgen.</p>
           <p>Die Abweichungen zwischen Menschen sind groß (Körperbau, Medikamente, Erkrankungen, Müdigkeit, Gewöhnung). Das Modell kennt sie nicht.</p>
+          <p>Restalkohol von früheren Abenden rechnet die App nur ein, wenn diese Abende im Tagebuch stehen. Was dort fehlt, fehlt auch in der Rechnung.</p>
           <p>Die Nutzung erfolgt auf eigene Verantwortung. Für Schäden, die aus der Nutzung oder aus dem Vertrauen auf die Ergebnisse entstehen, wird keine Haftung übernommen, soweit das gesetzlich zulässig ist. Unberührt bleibt die Haftung bei Vorsatz und grober Fahrlässigkeit, bei Verletzung von Leben, Körper und Gesundheit und nach zwingenden gesetzlichen Vorschriften. Alle Angaben ohne Gewähr auf Richtigkeit, Vollständigkeit und Aktualität. Die App richtet sich an Erwachsene.</p>
           <p>Die Auswertung im Tagebuch und das Protokoll sind keine medizinische Beratung, Diagnose oder Therapieempfehlung. Sie beruhen nur auf den Abenden, die du eingetragen hast, und auf groben Richtwerten (siehe Quellen). Ein Protokoll ist kein ärztliches, amtliches oder gerichtsfestes Dokument. Bei Beschwerden oder Sorgen wegen deines Konsums sprich mit einer Ärztin, einem Arzt oder einer Beratungsstelle.</p>
           <p>Die Seite „Alkohol und Gesundheit“ gibt allgemeine Informationen in eigenen Worten wieder. Sie ersetzt keine ärztliche Untersuchung oder Beratung und keine Erste-Hilfe-Ausbildung. Der Hinweis auf eine mögliche Alkoholvergiftung im Ergebnis beruht nur auf der Schätzung. Er kann fehlen, obwohl es jemandem schlecht geht, oder erscheinen, obwohl es nicht so ist. Maßgeblich ist immer der Zustand der Person, im Zweifel 112 anrufen. Die Gegenüberstellung von Menge und Befinden im Rückblick zeigt nur, was du selbst eingetragen hast, und beweist keinen Zusammenhang.</p>
@@ -329,7 +332,7 @@
     </div>
 
     <div class="einst-seite versteckt" id="es-ueber">
-    <p class="klein">Der Promillerechner ist eine Schätzung und kein Messgerät. Version 1.3.8 (12.12.2026). Quelltext, Studienquellen und Messungen melden: <a href="https://github.com/skircheis-dot/Promillerechner" target="_blank" rel="noopener" style="color:var(--akzent)">GitHub</a>.</p>
+    <p class="klein">Der Promillerechner ist eine Schätzung und kein Messgerät. Version 1.3.9 (13.12.2026). Quelltext, Studienquellen und Messungen melden: <a href="https://github.com/skircheis-dot/Promillerechner" target="_blank" rel="noopener" style="color:var(--akzent)">GitHub</a>.</p>
     </div>
   </div>
 </div>
@@ -1988,7 +1991,7 @@ function schnellPlan(zeilen = zustand.schnell.zeilen) {
   zeilen.forEach(z => { for (let i = 0; i < z.anzahl; i++) liste.push(getraenkInfo(z)); });
   const abstand = (e - s) / Math.max(1, liste.length);
   return {
-    beginn: s, startMagen: SKALA[zustand.schnell.magen], mahlzeiten: [],
+    beginn: s, startMagen: SKALA[zustand.schnell.magen], mahlzeiten: [], vorher: vorabend(s),
     getraenke: liste.map((g, i) => ({ t: Math.round(s + i * abstand), gramm: gramm(g), dauer: Math.max(1, Math.round(abstand)), kaFaktor: g.ka || 1, stark: g.pct >= 15 })),
   };
 }
@@ -2188,14 +2191,38 @@ function zeichneMagenInfo() {
   if (!auto) text += " Achtung: Das Essen wird zusätzlich zur Auswahl oben gerechnet. Bei „automatisch“ zählt nur das Essen.";
   $("d-magen-info").textContent = text;
 }
-function detailPlan(eintraege = zustand.detail.eintraege) {
+function planTeile(eintraege) { // Einträge (Getränke, Essen) in die Form der Rechnung bringen
   const g = eintraege.filter(e => e.art === "g"), m = eintraege.filter(e => e.art === "e");
-  const beginn = g.length ? Math.min(...g.map(e => e.ts)) : jetzt();
   return {
-    beginn, startMagen: SKALA[zustand.detail.magen] || 0, // "auto": nur das eingetragene Essen zählt
     mahlzeiten: m.map(e => e.teile ? Object.assign({ t: e.ts }, essenWirkung(e.teile)) : { t: e.ts, typ: e.typ }),
     getraenke: g.map(e => { const k = getraenkInfo(e); return { t: e.ts, gramm: gramm(k), dauer: TEMPO[e.tempo].min, kaFaktor: k.ka || 1, stark: k.pct >= 15 }; }),
   };
+}
+// Restalkohol: Abende aus dem Tagebuch, die vor „beginn“ liegen (bis 48 h zurück). Nur wenn im ungünstigen Fall
+// zu Beginn noch etwas übrig ist, laufen sie in der Rechnung mit.
+function vorabend(beginn) {
+  const alt = [], tage = new Set(), starts = [];
+  (zustand.tagebuch || []).forEach(a => {
+    const dabei = (a.eintraege || []).filter(e => e.ts < beginn && e.ts >= beginn - 48 * 60);
+    if (!dabei.length) return;
+    alt.push(...dabei); tage.add(a.beginn);
+    const g = dabei.filter(e => e.art === "g");
+    if (g.length) starts.push({ t: Math.min(...g.map(e => e.ts)), f: SKALA[a.magen] || 0 }); // Magen zu Beginn jenes Abends
+  });
+  const teile = planTeile(alt);
+  if (!teile.getraenke.length) return null;
+  const b = gewohnheitBeta(zustand).beta, start = Math.min(...teile.getraenke.map(x => x.t));
+  const k = simuliere(zustand.profil, Object.assign({ beginn: start, startMagen: 0, vorStarts: starts }, teile), Math.max(0.08, b - BAND_BETA_LANGSAM), +BAND_F, ESSEN_UNGUENSTIG, true);
+  if (wertBei(k, beginn) < 0.005) return null;
+  return Object.assign(teile, { starts, abende: [...tage].sort((x, y) => x - y) });
+}
+function detailPlan(eintraege = zustand.detail.eintraege) {
+  const g = eintraege.filter(e => e.art === "g");
+  const beginn = g.length ? Math.min(...g.map(e => e.ts)) : jetzt();
+  return Object.assign({
+    beginn, startMagen: SKALA[zustand.detail.magen] || 0, // "auto": nur das eingetragene Essen zählt
+    vorher: vorabend(beginn),
+  }, planTeile(eintraege));
 }
 
 // ---------- Umschalten mit Übernahme ----------
@@ -2321,7 +2348,7 @@ function zeichneErgebnis() {
   const plan = istDetail ? detailPlan() : schnellPlan();
   const beta = gewohnheitBeta(zustand).beta;
   $("probe-knopf").classList.toggle("versteckt", !istDetail);
-  if (fehler || !plan.getraenke.length) {
+  if (fehler || (!plan.getraenke.length && !plan.vorher)) {
     $("erg-zahl").textContent = "–"; $("erg-zahl").style.color = ""; $("erg-spitze").textContent = ""; $("erg-kacheln").innerHTML = ""; zeichneMiniKurve(null);
     $("erg-unter").textContent = fehler || "Noch nichts eingetragen.";
     $("erg-zeilen").innerHTML = ""; $("fahrt-status").classList.add("versteckt"); $("probe-box").classList.add("versteckt");
@@ -2341,6 +2368,11 @@ function zeichneErgebnis() {
   const nurZukunft = istDetail ? nun : null;
   $("erg-kacheln").innerHTML = kachelZeit("unter 0,5 ‰", "var(--rot)", band, 0.5, nurZukunft) + kachelZeit("unter 0,3 ‰", "var(--gelb)", band, 0.3, nurZukunft) + kachelZeit("nüchtern", "var(--gruen)", band, 0.05, nurZukunft);
   html += `<div class="erg-zeile"><span>Reiner Alkohol</span><b>${Math.round(plan.getraenke.reduce((s, g) => s + g.gramm, 0))} g</b></div>`;
+  if (plan.vorher) {
+    const t0 = band.mitte.t0, zuletzt = datumText(plan.vorher.abende[plan.vorher.abende.length - 1]);
+    html += `<div class="erg-zeile"><span>Restalkohol zu Beginn</span><b>${komma(band.mitte.c[0])} ‰</b></div>`;
+    html += `<p class="klein">Aus dem Tagebuch (zuletzt ${zuletzt}) ist um ${hhmm(t0)} Uhr wahrscheinlich noch etwas übrig, Bereich ${komma(band.tief.c[0])} – ${komma(band.hoch.c[0])} ‰. Die Rechnung startet deshalb nicht bei 0, alle Werte oben zählen das mit.</p>`;
+  }
 
   const ft = fahrtZeit(), schwelle = Number(zustand.fahrt.ziel);
   if (istDetail) {
@@ -2915,7 +2947,7 @@ function protokollBauen() {
     <table class="dr-tab"><thead><tr><th>Datum, Zeit</th><th>Getränke</th><th class="r">Alkohol (g)</th><th class="r">Std.-Getr.*</th><th class="r">max. ‰ (geschätzt)</th><th>Notiz, Befinden</th></tr></thead><tbody>${zeilen}</tbody></table>
     <p class="dr-fuss">* 1 Standardgetränk = 10 g reiner Alkohol. Alkohol in Gramm = Menge × Vol-% × 0,8, aus den eingetragenen Getränken.<br>
     Die Promillewerte sind Schätzungen eines Rechenmodells (Widmark/Watson/Seidl), keine Messwerte. Die Angaben stammen aus den eigenen Einträgen der Person. Es sind nur im Tagebuch abgeschlossene Abende enthalten. Tage ohne Eintrag sind nicht automatisch trinkfrei, falls nicht alles erfasst wurde. Kein ärztliches oder rechtliches Dokument.<br>
-    Erstellt mit dem Promillerechner, Version 1.3.8.</p>
+    Erstellt mit dem Promillerechner, Version 1.3.9.</p>
   </div>`;
 }
 function protokollDrucken() {

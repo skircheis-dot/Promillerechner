@@ -81,9 +81,12 @@ function magenWerte(f) { // zwischen den Stufen geradlinig interpolieren
 // Magenfüllung zur Minute t. Startfüllung hält 3 h und läuft dann über 3 h aus.
 function fuellung(t, plan) {
   let f = 0;
-  if (plan.startMagen > 0) {
-    const seit = t - plan.beginn;
-    f += seit <= 180 ? plan.startMagen : plan.startMagen * Math.max(0, 1 - (seit - 180) / 180);
+  // Mageninhalt zu Beginn: 3 h voll, dann 3 h abklingend. Frühere Abende (Restalkohol) bringen ihren eigenen Start mit.
+  const starts = [{ t: plan.beginn, f: plan.startMagen }].concat(plan.vorStarts || []);
+  for (const s of starts) {
+    const seit = t - s.t;
+    if (!(s.f > 0) || seit < 0) continue;
+    f += seit <= 180 ? s.f : s.f * Math.max(0, 1 - (seit - 180) / 180);
   }
   for (const e of plan.mahlzeiten) {
     if (t < e.t) continue;
@@ -100,9 +103,20 @@ function fuellung(t, plan) {
 // mit Bier und Essen deutlich unter eigene Messwerte.
 const FRAU_BETA = 0.02;
 
-// plan = { beginn, startMagen (0..1), getraenke:[{t, gramm, dauer, kaFaktor}], mahlzeiten:[{t, typ}] }
+// plan = { beginn, startMagen (0..1), getraenke:[{t, gramm, dauer, kaFaktor}], mahlzeiten:[{t, typ}], vorher? }
+// vorher = { getraenke, mahlzeiten } früherer Abende (Restalkohol), gleiche Form
 // Zeiten in Minuten (beliebiger Nullpunkt). Liefert {t0, c:[Promille je Minute]}.
 function simuliere(p, plan, beta, fKorr = 0, essenFaktor = 1, vorsichtig = false) {
+  // Restalkohol: Getränke und Essen früherer Abende (plan.vorher) laufen mit, die Kurve beginnt aber erst beim neuen Abend
+  if (plan.vorher && plan.vorher.getraenke && plan.vorher.getraenke.length) {
+    const ganz = Object.assign({}, plan, { vorher: null,
+      getraenke: plan.vorher.getraenke.concat(plan.getraenke), mahlzeiten: (plan.vorher.mahlzeiten || []).concat(plan.mahlzeiten),
+      vorStarts: plan.vorher.starts || [] });
+    const k = simuliere(p, ganz, beta, fKorr, essenFaktor, vorsichtig);
+    const t0 = plan.getraenke.length ? Math.min(plan.beginn, ...plan.getraenke.map(x => x.t)) : plan.beginn;
+    const rest = k.c.slice(Math.max(0, t0 - k.t0));
+    return { t0, c: rest.length ? rest : [0] };
+  }
   const umrechnung = 0.8 / (1.055 * koerperwasser(p, vorsichtig));
   if (!vorsichtig && p.geschlecht === "w") beta += FRAU_BETA;
   const vmax = beta * (KM + 1);
