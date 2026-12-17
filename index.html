@@ -2372,6 +2372,7 @@ function zeichneMagenInfo() {
   const f = fuellung(plan.beginn, Object.assign({}, plan, { startMagen: 0 }));
   const stufe = ["leer", "q14", "q12", "q34", "voll"][Math.round(f * 4)];
   let text = `Durch dein Essen beim ersten Getränk (${hhmm(plan.beginn)}): ≈ ${MAGEN_TEXT[stufe][0]}.`;
+  if (plan.mahlzeiten.some(m => m.ausTagebuch)) text += " Mit Essen aus deinem Ernährungstagebuch.";
   if (!essenVorher.length) text = "Dein Essen kommt erst nach dem ersten Getränk – zählt ab dann.";
   if (!auto) text += " Achtung: Das Essen wird zusätzlich zur Auswahl oben gerechnet. Bei „automatisch“ zählt nur das Essen.";
   $("d-magen-info").textContent = text;
@@ -2401,13 +2402,54 @@ function vorabend(beginn) {
   if (wertBei(k, beginn) < 0.005) return null;
   return Object.assign(teile, { starts, abende: [...tage].sort((x, y) => x - y) });
 }
+// ---------- Stille Kopplung mit dem Ernährungstagebuch (Resteverwerter) ----------
+// Beide Apps liegen auf skircheis-dot.github.io und teilen sich localStorage. Nur lesen: Mahlzeiten aus 'rv-diary'
+// zählen bei Magen "automatisch" mit. Uhrzeit = wann der Eintrag angelegt wurde (falls plausibel), sonst typische Essenszeit.
+// Liegt eigenes Essen im Promillerechner bis 90 min daneben, gilt das als dieselbe Mahlzeit und das Tagebuch zählt nicht.
+const RV_ZEIT = { fruehstueck: 8 * 60, mittag: 12 * 60 + 30, snack: 15 * 60 + 30, abend: 18 * 60 + 30 }; // Minuten ab Mitternacht
+function tagebuchMahlzeiten(von, bis, eigene) {
+  let tb = null, rv = null;
+  try { tb = JSON.parse(localStorage.getItem("rv-diary")); rv = JSON.parse(localStorage.getItem("rv1")); } catch (e) { return []; }
+  if (!tb || !tb.people) return [];
+  const profile = (rv && rv.profiles) || [], name = String(zustand.person.name || "").trim().toLowerCase();
+  const p = profile.find(x => String(x.name || "").trim().toLowerCase() === name);
+  const pid = p ? p.id : (rv && rv.me) || Object.keys(tb.people)[0];
+  const tage = (tb.people[pid] || {}).days || {};
+  const raus = [], zwei = n => String(n).padStart(2, "0");
+  for (let t = von - 1440; t <= bis + 1440; t += 1440) {
+    const d = new Date(t * 60000), k = `${d.getFullYear()}-${zwei(d.getMonth() + 1)}-${zwei(d.getDate())}`;
+    const tag = tage[k]; if (!tag || !tag.items) continue;
+    const mitternacht = Math.floor(new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime() / 60000);
+    const gruppen = {};
+    tag.items.forEach(it => {
+      if (!(it.kcal > 0) || !RV_ZEIT[it.meal]) return;
+      const g = gruppen[it.meal] = gruppen[it.meal] || { kcal: 0, fett: 0, t: [] };
+      g.kcal += it.kcal; g.fett += it.f || 0;
+      const angelegt = Math.floor(parseInt(String(it.id || "").slice(0, -4), 36) / 60000); // id = Zeitstempel + 4 Zufallszeichen
+      if (angelegt >= mitternacht && angelegt < mitternacht + 1440 && angelegt - mitternacht >= RV_ZEIT[it.meal] - 150 && angelegt - mitternacht <= RV_ZEIT[it.meal] + 150) g.t.push(angelegt);
+    });
+    Object.entries(gruppen).forEach(([m, g]) => {
+      const zeit = g.t.length ? Math.min(...g.t) : mitternacht + RV_ZEIT[m];
+      if (zeit < von || zeit > bis) return;
+      if (eigene.some(e => Math.abs(e.t - zeit) <= 90)) return;
+      const fettAnteil = Math.min(0.8, g.fett * 9 / g.kcal);
+      raus.push(Object.assign({ t: zeit, kcal: g.kcal, fett: g.fett, fettAnteil, ausTagebuch: true }, essenFormel(g.kcal, fettAnteil)));
+    });
+  }
+  return raus;
+}
 function detailPlan(eintraege = zustand.detail.eintraege) {
   const g = eintraege.filter(e => e.art === "g");
   const beginn = g.length ? Math.min(...g.map(e => e.ts)) : jetzt();
+  const teile = planTeile(eintraege);
+  if (zustand.detail.magen === "auto") { // Essen aus dem Ernährungstagebuch: 6 h vor dem ersten Getränk bis zum letzten
+    const bis = g.length ? Math.max(jetzt(), ...g.map(e => e.ts)) : jetzt();
+    teile.mahlzeiten = teile.mahlzeiten.concat(tagebuchMahlzeiten(beginn - 360, bis, teile.mahlzeiten)).sort((a, b) => a.t - b.t);
+  }
   return Object.assign({
     beginn, startMagen: SKALA[zustand.detail.magen] || 0, // "auto": nur das eingetragene Essen zählt
     vorher: vorabend(beginn),
-  }, planTeile(eintraege));
+  }, teile);
 }
 
 // ---------- Umschalten mit Übernahme ----------
