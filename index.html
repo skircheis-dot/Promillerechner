@@ -63,6 +63,7 @@
     <button class="gross" id="start-google">Google Drive<small>Versteckter App-Ordner in deinem Google-Konto, mehrere Geräte möglich.</small></button>
     <p class="klein" id="start-fehler" style="color:var(--rot)"></p>
     <p class="klein">Der Rechner ist eine Schätzung und kein Messgerät. Wer getrunken hat, fährt nicht.</p>
+        <p>Unter dem Titel jedes Reiters steht klein „Wozu dieser Reiter?“. Beim ersten Besuch ist die Erklärung offen, danach eingeklappt. Ein Tipp darauf klappt sie wieder auf.</p>
   </div>
 </div>
 
@@ -337,7 +338,7 @@
     </div>
 
     <div class="einst-seite versteckt" id="es-ueber">
-    <p class="klein">Der Promillerechner ist eine Schätzung und kein Messgerät. Version 1.3.10 (18.12.2026). Quelltext, Studienquellen und Messungen melden: <a href="https://github.com/skircheis-dot/Promillerechner" target="_blank" rel="noopener" style="color:var(--akzent)">GitHub</a>.</p>
+    <p class="klein">Der Promillerechner ist eine Schätzung und kein Messgerät. Version 1.3.12 (18.12.2026). Quelltext, Studienquellen und Messungen melden: <a href="https://github.com/skircheis-dot/Promillerechner" target="_blank" rel="noopener" style="color:var(--akzent)">GitHub</a>.</p>
     </div>
   </div>
 </div>
@@ -352,9 +353,16 @@
     .tabs { display:flex; gap:6px; background:var(--karte); padding:5px; border-radius:14px; margin-bottom:14px; }
     .tabs button { flex:1; padding:11px 2px; border:none; border-radius:10px; background:transparent; font-size:14px; color:var(--grau); }
     .tabs button.aktiv { background:var(--akzent); color:#16181d; font-weight:700; }
+    #kopf-info { margin:-4px 2px 12px; color:var(--grau); font-size:14px; line-height:1.4; }
+    #kopf-info > summary { list-style:none; cursor:pointer; display:inline-flex; align-items:center; gap:5px; font-size:13px; padding:2px 0; -webkit-tap-highlight-color:transparent; }
+    #kopf-info > summary::-webkit-details-marker { display:none; }
+    #kopf-info > summary::after { content:""; width:6px; height:6px; border-right:1.6px solid currentColor; border-bottom:1.6px solid currentColor; transform:rotate(45deg) translateY(-2px); transition:transform .15s; }
+    #kopf-info[open] > summary::after { transform:rotate(-135deg) translate(-1px,-1px); }
+    #kopf-info p { margin:4px 0 0; }
   </style>
   <h1><span class="kopf-block"><small id="kopf-datum">Promillerechner</small><span id="kopf-titel">Promillerechner</span></span> <span class="kopf-rechts"><span id="speicher-status">lädt …</span><button id="einst-auf" aria-label="Einstellungen"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M19.0 12.0L21.6 12.0M16.9 16.9L18.8 18.8M12.0 19.0L12.0 21.6M7.1 16.9L5.2 18.8M5.0 12.0L2.4 12.0M7.1 7.1L5.2 5.2M12.0 5.0L12.0 2.4M16.9 7.1L18.8 5.2" stroke-width="3"/></svg></button></span></h1>
   <button id="person-zeile" class="versteckt" type="button"></button>
+  <details id="kopf-info" class="versteckt"><summary>Wozu dieser Reiter?</summary><p id="kopf-info-text"></p></details>
   <button id="streifen" class="versteckt" type="button" aria-label="Ergebnis öffnen"></button>
   <div class="tabs">
     <button data-modus="essen"><i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10M17 3c-1.7 0-3 2-3 5.5S15.3 13 17 13v8M17 3v18"/></svg></i><span>Essen</span></button>
@@ -1725,10 +1733,10 @@ const essenName = e => e.teile
   ? e.teile.map(t => (t.n !== 1 ? anzahlText(t.n) + "× " : "") + (speiseInfo(t) || ["?"])[0]).join(", ")
   : MAHLZEITEN[e.typ].name;
 const GEWOHNHEIT_TEXT = {
-  selten:       "Weniger als 1 Trinktag pro Woche (z. B. Bier auf Geburtstagen).",
-  gelegentlich: "1–3 Trinktage, bis ~100 g Alkohol pro Woche (z. B. 2–3 Bier am Wochenende).",
-  regelmaessig: "Fast täglich, ~100–300 g pro Woche (z. B. 1 Bier täglich, am Wochenende mehr).",
-  viel:         "Über ~300 g pro Woche (z. B. täglich mehrere).",
+  selten:       "Weniger als 1 Trinktag pro Woche (z. B. ein Glas Sekt auf Geburtstagen, mal ein Bier beim Grillen).",
+  gelegentlich: "1–3 Trinktage, bis ~100 g Alkohol pro Woche (z. B. am Wochenende 2–3 Bier, eine Flasche Wein zu zweit oder ein paar Longdrinks).",
+  regelmaessig: "Fast täglich, ~100–300 g pro Woche (z. B. jeden Abend ein Bier oder ein Glas Wein, am Wochenende mehr).",
+  viel:         "Über ~300 g pro Woche (z. B. täglich mehrere Bier, eine Flasche Wein am Abend oder mehrere Schnäpse und Longdrinks).",
 };
 </script>
 
@@ -2655,6 +2663,27 @@ function zeichneKurve(band, nun, ft) {
   svg.innerHTML = s;
 }
 
+// ---------- Kurze Erklärung pro Reiter (beim ersten Besuch offen, danach eingeklappt) ----------
+const REITER_INFO = {
+  essen: "Hier trägst du ein, was du gegessen hast. Ein voller Magen bremst, wie schnell der Alkohol ins Blut geht, deshalb rechnet das Essen bei Schnell und Detail mit.",
+  schnell: "Für die grobe Rechnung ohne Getränk-für-Getränk-Eintrag: Du gibst nur an, wie viel du ungefähr in welchem Zeitraum trinkst. Gedacht zum Planen vorab oder Nachrechnen hinterher, für den laufenden Abend ist Detail genauer.",
+  detail: "Hier trägst du jedes Getränk mit Uhrzeit ein, am besten gleich beim Trinken. Das ist genauer als Schnell, und am Ende des Abends kannst du alles ins Tagebuch übernehmen.",
+  ergebnis: "Hier siehst du, was das Modell aus deinen Eingaben schätzt: Verlauf, Höchstwert und wann du voraussichtlich wieder bei 0,0 ‰ bist. Das ist eine Rechnung, kein Messwert und keine Freigabe zum Fahren.",
+  tagebuch: "Hier landen abgeschlossene Abende, damit du über Wochen und Monate siehst, wie viel und wie oft du trinkst. Die Einträge fließen auch in deine Trinkgewohnheit und den Restalkohol am nächsten Tag ein."
+};
+let infoModus = null;
+function zeichneReiterInfo() {
+  const box = $("kopf-info"), m = zustand.modus, text = REITER_INFO[m];
+  box.classList.toggle("versteckt", !text);
+  if (!text || m === infoModus) return;
+  const gesehen = Array.isArray(anzeige.infoGesehen) ? anzeige.infoGesehen : [];
+  // Als gesehen gilt ein Reiter erst, wenn man ihn wieder verlässt (so zählt auch der Start hinter dem Begrüßungsfenster nicht).
+  if (infoModus && REITER_INFO[infoModus] && !gesehen.includes(infoModus)) anzeigeSetzen("infoGesehen", gesehen.concat(infoModus));
+  infoModus = m;
+  $("kopf-info-text").textContent = text;
+  box.open = !(anzeige.infoGesehen || []).includes(m);
+}
+
 // ---------- Alles neu zeichnen ----------
 function zeichne() {
   if (zustand.modus === "schnell" || zustand.modus === "detail") zustand.quelle = zustand.modus;
@@ -2667,6 +2696,7 @@ function zeichne() {
   $("ansicht-detail").classList.toggle("versteckt", !istDetail);
   $("ansicht-tagebuch").classList.toggle("versteckt", !istTb);
   $("ansicht-essen").classList.toggle("versteckt", zustand.modus !== "essen");
+  zeichneReiterInfo();
   const zeige = (id, an) => $(id).classList.toggle("versteckt", !an);
   zeige("fahrt-karte", eingabe); zeige("streifen", eingabe); zeige("abschluss-karte", istDetail);
   ["ergebnis", "kurve-karte", "test-karte", "ueber-karte"].forEach(id => zeige(id, istErg));
@@ -3138,7 +3168,7 @@ function protokollBauen() {
     <table class="dr-tab"><thead><tr><th>Datum, Zeit</th><th>Getränke</th><th class="r">Alkohol (g)</th><th class="r">Std.-Getr.*</th><th class="r">max. ‰ (geschätzt)</th><th>Notiz, Befinden</th></tr></thead><tbody>${zeilen}</tbody></table>
     <p class="dr-fuss">* 1 Standardgetränk = 10 g reiner Alkohol. Alkohol in Gramm = Menge × Vol-% × 0,8, aus den eingetragenen Getränken.<br>
     Die Promillewerte sind Schätzungen eines Rechenmodells (Widmark/Watson/Seidl), keine Messwerte. Die Angaben stammen aus den eigenen Einträgen der Person. Es sind nur im Tagebuch abgeschlossene Abende enthalten. Tage ohne Eintrag sind nicht automatisch trinkfrei, falls nicht alles erfasst wurde. Kein ärztliches oder rechtliches Dokument.<br>
-    Erstellt mit dem Promillerechner, Version 1.3.10.</p>
+    Erstellt mit dem Promillerechner, Version 1.3.12.</p>
   </div>`;
 }
 function protokollDrucken() {
