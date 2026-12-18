@@ -338,7 +338,7 @@
     </div>
 
     <div class="einst-seite versteckt" id="es-ueber">
-    <p class="klein">Der Promillerechner ist eine Schätzung und kein Messgerät. Version 1.3.9 (13.12.2026). Quelltext, Studienquellen und Messungen melden: <a href="https://github.com/skircheis-dot/Promillerechner" target="_blank" rel="noopener" style="color:var(--akzent)">GitHub</a>.</p>
+    <p class="klein">Der Promillerechner ist eine Schätzung und kein Messgerät. Version 1.3.10 (18.12.2026). Quelltext, Studienquellen und Messungen melden: <a href="https://github.com/skircheis-dot/Promillerechner" target="_blank" rel="noopener" style="color:var(--akzent)">GitHub</a>.</p>
     </div>
   </div>
 </div>
@@ -349,6 +349,8 @@
   <!-- ===================== Kopf + Modus-Umschalter ===================== -->
   <style>
     h1 { font-size:24px; margin:2px 0 10px; gap:8px; display:flex; justify-content:space-between; align-items:baseline; }
+    #kopf-info { font-size:14px; line-height:1.4; color:var(--grau); margin:-4px 0 12px; }
+    #kopf-info.versteckt { display:none; }
     #speicher-status { font-size:11px; color:var(--grau); font-weight:400; }
     .tabs { display:flex; gap:6px; background:var(--karte); padding:5px; border-radius:14px; margin-bottom:14px; }
     .tabs button { flex:1; padding:11px 2px; border:none; border-radius:10px; background:transparent; font-size:14px; color:var(--grau); }
@@ -356,6 +358,7 @@
   </style>
   <h1><span class="kopf-block"><small id="kopf-datum">Promillerechner</small><span id="kopf-titel">Promillerechner</span></span> <span class="kopf-rechts"><span id="speicher-status">lädt …</span><button id="einst-auf" aria-label="Einstellungen"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M19.0 12.0L21.6 12.0M16.9 16.9L18.8 18.8M12.0 19.0L12.0 21.6M7.1 16.9L5.2 18.8M5.0 12.0L2.4 12.0M7.1 7.1L5.2 5.2M12.0 5.0L12.0 2.4M16.9 7.1L18.8 5.2" stroke-width="3"/></svg></button></span></h1>
   <button id="person-zeile" class="versteckt" type="button"></button>
+  <p id="kopf-info" class="versteckt">Für die grobe Rechnung ohne Getränk-für-Getränk-Eintrag: Du gibst nur ein, wie viel du ungefähr in welchem Zeitraum trinkst oder getrunken hast. Gedacht zum Planen vorab oder zum Nachrechnen hinterher, für den laufenden Abend ist Detail genauer.</p>
   <button id="streifen" class="versteckt" type="button" aria-label="Ergebnis öffnen"></button>
   <div class="tabs">
     <button data-modus="essen"><i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10M17 3c-1.7 0-3 2-3 5.5S15.3 13 17 13v8M17 3v18"/></svg></i><span>Essen</span></button>
@@ -2662,7 +2665,7 @@ function zeichne() {
   $("ansicht-tagebuch").classList.toggle("versteckt", !istTb);
   $("ansicht-essen").classList.toggle("versteckt", zustand.modus !== "essen");
   const zeige = (id, an) => $(id).classList.toggle("versteckt", !an);
-  zeige("fahrt-karte", eingabe); zeige("streifen", eingabe); zeige("abschluss-karte", istDetail);
+  zeige("fahrt-karte", eingabe); zeige("streifen", eingabe); zeige("kopf-info", zustand.modus === "schnell"); zeige("abschluss-karte", istDetail);
   ["ergebnis", "kurve-karte", "test-karte", "ueber-karte"].forEach(id => zeige(id, istErg));
   document.querySelectorAll("[data-quelle]").forEach(b => b.classList.toggle("aktiv", b.dataset.quelle === (zustand.quelle || "detail")));
   const mehrere = Object.keys(zustand.personen).length > 1;
@@ -3132,7 +3135,7 @@ function protokollBauen() {
     <table class="dr-tab"><thead><tr><th>Datum, Zeit</th><th>Getränke</th><th class="r">Alkohol (g)</th><th class="r">Std.-Getr.*</th><th class="r">max. ‰ (geschätzt)</th><th>Notiz, Befinden</th></tr></thead><tbody>${zeilen}</tbody></table>
     <p class="dr-fuss">* 1 Standardgetränk = 10 g reiner Alkohol. Alkohol in Gramm = Menge × Vol-% × 0,8, aus den eingetragenen Getränken.<br>
     Die Promillewerte sind Schätzungen eines Rechenmodells (Widmark/Watson/Seidl), keine Messwerte. Die Angaben stammen aus den eigenen Einträgen der Person. Es sind nur im Tagebuch abgeschlossene Abende enthalten. Tage ohne Eintrag sind nicht automatisch trinkfrei, falls nicht alles erfasst wurde. Kein ärztliches oder rechtliches Dokument.<br>
-    Erstellt mit dem Promillerechner, Version 1.3.9.</p>
+    Erstellt mit dem Promillerechner, Version 1.3.10.</p>
   </div>`;
 }
 function protokollDrucken() {
