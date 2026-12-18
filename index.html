@@ -80,9 +80,12 @@
       <button class="es-zeile" data-seite="es-darstellung"><i style="background:#5e5ce6"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></i><span class="t"><b>Darstellung</b><small id="es-darstellung-sub"></small></span></button>
       <button class="es-zeile" data-seite="es-speicher"><i style="background:#30b0c7"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg></i><span class="t"><b>Speicher &amp; Backup</b><small id="es-speicher-sub"></small></span></button>
       <button class="es-zeile" data-seite="es-neue"><i style="background:#34c759"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg></i><span class="t"><b>Neue Personen</b><small id="es-neue-sub"></small></span></button>
-      <button class="es-zeile" data-seite="es-daten"><i style="background:#ff453a"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></i><span class="t"><b>Daten</b><small id="es-daten-sub">Alles löschen</small></span></button>
       <button class="es-zeile" data-seite="es-recht"><i style="background:#8e8e93"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg></i><span class="t"><b>Rechtliches</b><small id="es-recht-sub">Haftung, Datenschutz, Marken, Quellen</small></span></button>
       <button class="es-zeile" data-seite="es-ueber"><i style="background:#636366"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></i><span class="t"><b>Über</b><small id="es-ueber-sub">Quelltext und Hinweise</small></span></button>
+      <div class="es-gefahr">
+        <button id="daten-loeschen" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg><span id="daten-loeschen-text">Alle Daten löschen</span></button>
+        <p class="klein" id="daten-info">Löscht Profile, Tagebuch und Mischungen auf diesem Gerät. Mach vorher eine Sicherung.</p>
+      </div>
     </div>
 
     <div class="einst-seite versteckt" id="es-anleitung">
@@ -134,6 +137,7 @@
         <h4>9. Sichern und umziehen</h4>
         <p>Unter <b>Speicher &amp; Backup</b> sicherst du alles in eine Datei. Ein roter Punkt am Zahnrad erinnert dich, wenn die letzte Sicherung länger als 14 Tage her ist.</p>
         <div class="beispiel"><b>Beispiel:</b> Du bekommst ein neues Handy. Drück auf „Sichern“, leg die Datei in iCloud ab und tipp auf dem neuen Gerät auf „Wiederherstellen“.</div>
+        <p>Ganz unten in den Einstellungen steht der rote Knopf <b>Alle Daten löschen</b>. Er löscht Profile, Tagebuch und Mischungen. Damit nichts aus Versehen verschwindet, musst du ihn zweimal tippen. Mach vorher eine Sicherung, gelöscht ist gelöscht.</p>
       </div>
 
     </div>
@@ -245,11 +249,6 @@
     </div>
     </div>
 
-    <div class="einst-seite versteckt" id="es-daten">
-    <button class="wahl" id="daten-loeschen" style="width:100%;color:var(--rot);border-color:var(--rot)">Alle Daten löschen</button>
-    <p class="klein" id="daten-info">Löscht Profile, Tagebuch und Mischungen auf diesem Gerät. Mach vorher eine Sicherung.</p>
-    </div>
-
     <div class="einst-seite versteckt" id="es-gesundheit">
       <div class="recht">
         <p class="klein" style="margin-top:0">Allgemeine Informationen in eigenen Worten, keine medizinische Beratung. Grundlage sind Veröffentlichungen von WHO, IARC, DHS, DGE und der kanadischen Leitlinie (CCSA), die Quellen stehen in docs/QUELLEN.md. Bei Beschwerden sprich mit einer Ärztin oder einem Arzt.</p>
@@ -318,7 +317,7 @@
           <p>Optional kannst du Dropbox oder Google Drive verbinden. Dann liegt eine Sicherungsdatei in einem App-Ordner in deinem eigenen Konto. Beim Verbinden und Abgleichen werden Daten an den Anbieter übertragen (bei Google wird dafür ein Skript von Google geladen). Es gelten dessen Datenschutzbestimmungen. Deine Anmeldedaten sieht die App nicht, sie speichert nur ein Zugriffs-Token auf deinem Gerät.</p>
           <p>Angaben zu Alkoholkonsum, Körperdaten und dein Befinden am nächsten Tag (Schlaf, Kater, Stimmung) können Gesundheitsdaten sein. Sie bleiben wie alles andere auf deinem Gerät. Behandle Sicherungsdateien, Screenshots und das gedruckte oder als PDF gespeicherte Protokoll entsprechend vorsichtig. Das Protokoll wird nur auf deinem Gerät erzeugt. Ob und an wen du es weitergibst, entscheidest du.</p>
           <p>Wo die App gehostet wird (zum Beispiel GitHub Pages oder Claude), verarbeitet der Hosting-Anbieter technisch bedingt Verbindungsdaten wie die IP-Adresse. Darauf hat die App keinen Einfluss, es gelten die Datenschutzhinweise des jeweiligen Anbieters.</p>
-          <p>Löschen: Einstellungen › Daten › Alle Daten löschen oder die Website-Daten im Browser entfernen.</p>
+          <p>Löschen: Einstellungen › ganz unten „Alle Daten löschen“ oder die Website-Daten im Browser entfernen.</p>
         </details>
         <details><summary>Marken und Nährwerte</summary>
           <p>Namen von Unternehmen, Marken und Produkten (zum Beispiel McDonald’s, Burger King, KFC, Subway, Starbucks, IKEA, Big Mac, Whopper) sind Marken oder geschützte Bezeichnungen ihrer jeweiligen Inhaber. Sie werden nur genannt, um Speisen zu bezeichnen. Es besteht keine Verbindung zu diesen Unternehmen, und sie unterstützen die App nicht. Logos und Bilder werden nicht verwendet.</p>
@@ -338,7 +337,7 @@
     </div>
 
     <div class="einst-seite versteckt" id="es-ueber">
-    <p class="klein">Der Promillerechner ist eine Schätzung und kein Messgerät. Version 1.3.9 (13.12.2026). Quelltext, Studienquellen und Messungen melden: <a href="https://github.com/skircheis-dot/Promillerechner" target="_blank" rel="noopener" style="color:var(--akzent)">GitHub</a>.</p>
+    <p class="klein">Der Promillerechner ist eine Schätzung und kein Messgerät. Version 1.3.10 (18.12.2026). Quelltext, Studienquellen und Messungen melden: <a href="https://github.com/skircheis-dot/Promillerechner" target="_blank" rel="noopener" style="color:var(--akzent)">GitHub</a>.</p>
     </div>
   </div>
 </div>
@@ -787,6 +786,13 @@
   .overlay.erststart .einst-kopf { grid-template-columns:1fr; }
   .es-zeile { display:flex; align-items:center; gap:14px; width:100%; text-align:left; padding:13px 2px; border:none; border-bottom:1px solid var(--linie); background:transparent; color:inherit; font:inherit; }
   .es-zeile:last-child { border-bottom:none; }
+  #es-liste .es-zeile[data-seite="es-ueber"] { border-bottom:none; }
+  .es-gefahr { margin-top:26px; padding-top:18px; border-top:1px solid var(--linie); }
+  #daten-loeschen { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; min-height:54px; padding:14px 16px; border:2px solid var(--rot); border-radius:14px; background:var(--rot); color:#fff; font:inherit; font-size:17px; font-weight:700; cursor:pointer; }
+  #daten-loeschen .ico { width:20px; height:20px; flex:none; }
+  #daten-loeschen.nochmal { background:transparent; color:var(--rot); animation:dl-puls .9s ease-in-out infinite alternate; }
+  @keyframes dl-puls { from { box-shadow:0 0 0 0 transparent; } to { box-shadow:0 0 0 5px color-mix(in srgb, var(--rot) 30%, transparent); } }
+  .es-gefahr .klein { margin:10px 2px 0; text-align:center; }
   .es-zeile i { position:relative; flex:none; width:42px; height:42px; display:grid; place-items:center; font-style:normal; font-size:21px; border-radius:13px; background:var(--feld); }
   .es-zeile .t { flex:1; min-width:0; }
   .es-zeile b { display:block; font-size:17px; font-weight:600; }
@@ -3132,7 +3138,7 @@ function protokollBauen() {
     <table class="dr-tab"><thead><tr><th>Datum, Zeit</th><th>Getränke</th><th class="r">Alkohol (g)</th><th class="r">Std.-Getr.*</th><th class="r">max. ‰ (geschätzt)</th><th>Notiz, Befinden</th></tr></thead><tbody>${zeilen}</tbody></table>
     <p class="dr-fuss">* 1 Standardgetränk = 10 g reiner Alkohol. Alkohol in Gramm = Menge × Vol-% × 0,8, aus den eingetragenen Getränken.<br>
     Die Promillewerte sind Schätzungen eines Rechenmodells (Widmark/Watson/Seidl), keine Messwerte. Die Angaben stammen aus den eigenen Einträgen der Person. Es sind nur im Tagebuch abgeschlossene Abende enthalten. Tage ohne Eintrag sind nicht automatisch trinkfrei, falls nicht alles erfasst wurde. Kein ärztliches oder rechtliches Dokument.<br>
-    Erstellt mit dem Promillerechner, Version 1.3.9.</p>
+    Erstellt mit dem Promillerechner, Version 1.3.10.</p>
   </div>`;
 }
 function protokollDrucken() {
@@ -3599,7 +3605,7 @@ document.getElementById("start-google").addEventListener("click", async () => {
 });
 
 // ---------- Einstellungen ----------
-const EINST_TITEL = { "es-anleitung": "Kurzanleitung", "es-gesundheit": "Alkohol und Gesundheit", "es-profil": "Profil", "es-darstellung": "Darstellung", "es-speicher": "Speicher & Backup", "es-neue": "Neue Personen", "es-daten": "Daten", "es-recht": "Rechtliches", "es-ueber": "Über" };
+const EINST_TITEL = { "es-anleitung": "Kurzanleitung", "es-gesundheit": "Alkohol und Gesundheit", "es-profil": "Profil", "es-darstellung": "Darstellung", "es-speicher": "Speicher & Backup", "es-neue": "Neue Personen", "es-recht": "Rechtliches", "es-ueber": "Über" };
 let einstSeite = "es-liste";
 function einstSeiteZeigen(id, ohnePruefung) {
   const box = document.getElementById("p-speichern-fehler");
@@ -3658,12 +3664,20 @@ document.querySelectorAll(".es-zeile").forEach(b => b.addEventListener("click", 
 document.getElementById("einst-zurueck").addEventListener("click", () => einstSeiteZeigen("es-liste"));
 document.getElementById("p-los").addEventListener("click", einstellungenSchliessen);
 document.getElementById("einst-auf").addEventListener("click", () => einstellungenOeffnen());
-let datenLoeschenKandidat = false;
+let datenLoeschenKandidat = false, datenLoeschenTimer = null;
+function datenLoeschenZurueck() {
+  datenLoeschenKandidat = false; clearTimeout(datenLoeschenTimer);
+  document.getElementById("daten-loeschen").classList.remove("nochmal");
+  document.getElementById("daten-loeschen-text").textContent = "Alle Daten löschen";
+}
 document.getElementById("daten-loeschen").addEventListener("click", () => {
-  const b = document.getElementById("daten-loeschen");
-  if (!datenLoeschenKandidat) { datenLoeschenKandidat = true; b.textContent = "Wirklich alles löschen? Nochmal tippen"; b.style.background = "var(--rot)"; b.style.color = "#fff";
-    setTimeout(() => { datenLoeschenKandidat = false; b.textContent = "Alle Daten löschen"; b.style.background = ""; b.style.color = "var(--rot)"; }, 4000); return; }
-  datenLoeschenKandidat = false; b.textContent = "Alle Daten löschen"; b.style.background = ""; b.style.color = "var(--rot)";
+  if (!datenLoeschenKandidat) {
+    datenLoeschenKandidat = true;
+    document.getElementById("daten-loeschen").classList.add("nochmal");
+    document.getElementById("daten-loeschen-text").textContent = "Wirklich? Nochmal tippen";
+    datenLoeschenTimer = setTimeout(datenLoeschenZurueck, 4000); return;
+  }
+  datenLoeschenZurueck();
   zustand = migriere(JSON.parse(JSON.stringify(STANDARD))); alleEingabenFuellen(); geaendert();
   document.getElementById("overlay-einst").classList.remove("versteckt"); erstStartOeffnen();
 });
