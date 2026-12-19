@@ -9,7 +9,7 @@ Ein Promillerechner als einzelne Webseite (HTML, CSS, JavaScript), gedacht fürs
 - **Schnell** und **Detail**: entweder grob „3 Bier von 19 bis 22 Uhr“ oder jedes Getränk mit Uhrzeit. Ein Streifen oben zeigt immer groß den Wert von *jetzt*, daneben *Höchstwert* und *nüchtern um*
 - **Ergebnis**-Reiter: aktueller Wert mit kleiner Kurve, Höchstwert, „unter 0,5 / 0,3 / nüchtern“ mit Spanne, Fahrt-Check, im Detailmodus „noch möglich: n Getränke“, dazu die Kurve
 - Große Getränkekarte (Bier, Wein, Sekt, Schnaps, Longdrinks, Cocktails), Glasgröße änderbar, eigene Mischungen mit mehreren Spirituosen
-- **Essen**-Reiter: Mahlzeit aus rund 480 Gerichten in 35 Kategorien zusammenstellen (Imbiss, Berliner Küche, viele Länderküchen, Ketten wie McDonald's, Burger King, KFC, Subway, IKEA …), mit Suchfeld, auch halbe Portionen. Kalorien und Fett bestimmen, wie stark das Essen die Aufnahme bremst. Die Nährwerte sind Näherungswerte
+- **Essen**-Reiter: Mahlzeit aus rund 480 Gerichten in 35 Kategorien zusammenstellen (Imbiss, Berliner Küche, viele Länderküchen, Ketten wie McDonald's, Burger King, KFC, Subway, IKEA …), mit Suchfeld, auch halbe Portionen. Nicht gelistete Gerichte per Tellergröße selbst schätzen oder aus Bausteinen zusammensetzen. Kalorien und Fett bestimmen, wie stark das Essen die Aufnahme bremst. Die Nährwerte sind Näherungswerte
 - **Alkohol und Gesundheit**: Risiken in eigenen Worten mit Quellen, Erste Hilfe bei Alkoholvergiftung, Hilfe und Beratung
 - **Hell- und Dunkelmodus** automatisch nach der Einstellung des Handys
 - **Mehrere Personen** auf einem Gerät: jede mit eigenem Profil, Tagebuch und Mischungen (alles lokal im Browser)
@@ -30,7 +30,7 @@ Ein Promillerechner als einzelne Webseite (HTML, CSS, JavaScript), gedacht fürs
 
 ## Änderungen
 
-Aktuelle Version: **1.3.12**. Die App ist noch in Entwicklung: Jede Änderung erhöht nur die letzte Stelle (1.3.x). Die mittlere Stelle steigt nur nach ausdrücklicher Freigabe, eine neue erste Stelle gibt es nur bei einem großen Umbau. Die Einträge vor 1.0.0 (11.12. und 12.12.) sind die Vorgeschichte.
+Aktuelle Version: **1.3.13**. Die App ist noch in Entwicklung: Jede Änderung erhöht nur die letzte Stelle (1.3.x). Die mittlere Stelle steigt nur nach ausdrücklicher Freigabe, eine neue erste Stelle gibt es nur bei einem großen Umbau. Die Einträge vor 1.0.0 (11.12. und 12.12.) sind die Vorgeschichte.
 
 > **Hinweis zu den Versionsnummern:** Am 12.12.2026 wurden fünf Versionen rückwirkend umbenannt. Sie waren zu schnell hochgezählt, obwohl die App noch in Entwicklung ist. Inhalte und Code sind gleich geblieben, nur die Nummern haben sich geändert. Die Titel der Pull Requests sind angepasst. In den Commit-Titeln auf `main` stehen noch die alten Nummern, weil sich veröffentlichte Commits nicht ändern lassen, ohne die Historie umzuschreiben.
 >
@@ -41,6 +41,9 @@ Aktuelle Version: **1.3.12**. Die App ist noch in Entwicklung: Jede Änderung er
 > | 1.6.0 | 1.3.3 | Rechnung an Studien geschärft | #3 |
 > | 1.7.0 | 1.3.4 | Rückblick, Befinden, Alkohol und Gesundheit | #4 |
 > | 1.7.1 | 1.3.5 | Essensabbau und Bier-Anteil wieder entfernt | #5 |
+
+**1.3.13 (19.12.2026)**
+- Essen: Gerichte, die nicht in der Liste stehen, lassen sich jetzt eintragen. Unter „Nicht dabei? Selbst schätzen oder zusammensetzen“ gibt es zwei Wege: Name plus Tellergröße (Snack, kleiner, normaler, großer Teller, Haken für paniert/frittiert/viel Soße) oder ein Baukasten mit rund 50 Bausteinen (Fleisch, Fisch, Veggie, Beilagen, Soßen, Nachtisch). Selbst geschätzte Gerichte werden gemerkt und tauchen in der Suche auf. Findet die Suche nichts, bietet sie das Selbstschätzen direkt an. Kurzanleitung, Rechtliches und Quellen angepasst
 
 **1.3.12 (18.12.2026)**
 - Profil: Die Beispiele bei der Trinkgewohnheit nennen jetzt nicht mehr nur Bier, sondern auch Wein, Sekt, Schnaps und Longdrinks. Die Grammgrenzen und die Rechnung bleiben gleich
