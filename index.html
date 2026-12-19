@@ -104,7 +104,7 @@
         <div class="beispiel"><b>Beispiel:</b> Du sitzt in der Kneipe. Tipp bei jedem Getränk auf „+ Getränk“ und dann aufs Getränkefeld: Erst wählst du die Kategorie (Bier, Wein, Longdrinks, Cocktails, Schnaps oder Eigenes), danach die Sorte. Fürs nächste Bier derselben Sorte reicht „Nochmal das Gleiche“. Hast du die Uhrzeit vergessen, tippst du rechts im Eintrag auf die Uhrzeit und änderst sie. Ein Tipp auf das Getränk selbst öffnet es zum Bearbeiten, das Kreuz löscht es (zweimal tippen). Unter den Getränken steht getrennt, was du gegessen hast. Dort wird es nur angezeigt, geändert wird Essen im Reiter Essen. „Jetzt“ zeigt dir dann live, wo du stehst.</div>
 
         <h4>3. Essen</h4>
-        <p>Essen bremst die Aufnahme: Nach einem Döner steigt der Wert langsamer und bleibt niedriger. Im Reiter <b>Essen</b> suchst du ein Gericht, tippst es an und fügst es dem Abend hinzu, entweder mit dem Knopf in der Karte oder mit „Zum Abend“ in der Leiste, die unten über den Reitern erscheint. Wechselst du den Reiter, wird das Zusammengestellte automatisch in den Abend übernommen. Oben im Reiter steht unter „Heute Abend gegessen“, was schon eingetragen ist: antippen zum Ändern, Uhrzeit rechts anpassen, Kreuz zum Löschen. Nur hier lässt sich Essen ändern, im Detailmodus wird es nur angezeigt. Das gilt für den Detailmodus. Im Schnellmodus wählst du den Magen von Hand.</p>
+        <p>Essen bremst die Aufnahme: Nach einem Döner steigt der Wert langsamer und bleibt niedriger. Im Reiter <b>Essen</b> suchst du ein Gericht, tippst es an und fügst es dem Abend hinzu. Ist es nicht in der Liste, klappst du „Nicht dabei?“ auf: Entweder Namen eintippen und die Tellergröße wählen (Snack, kleiner, normaler oder großer Teller, dazu ein Haken für paniert, frittiert oder viel Soße), oder das Essen aus Bausteinen zusammensetzen (Fleisch, Fisch oder Veggie, Beilage, Soße und Nachtisch). Selbst geschätzte Gerichte merkt sich die App und zeigt sie beim nächsten Mal in der Suche. Fertig zusammengestellt fügst du alles dem Abend hinzu, entweder mit dem Knopf in der Karte oder mit „Zum Abend“ in der Leiste, die unten über den Reitern erscheint. Wechselst du den Reiter, wird das Zusammengestellte automatisch in den Abend übernommen. Oben im Reiter steht unter „Heute Abend gegessen“, was schon eingetragen ist: antippen zum Ändern, Uhrzeit rechts anpassen, Kreuz zum Löschen. Nur hier lässt sich Essen ändern, im Detailmodus wird es nur angezeigt. Das gilt für den Detailmodus. Im Schnellmodus wählst du den Magen von Hand.</p>
         <div class="beispiel"><b>Beispiel:</b> Du isst um 20:05 einen Döner. Suche „Döner“, tippe ihn an, stell die Uhrzeit auf 20:05 und tippe „Zum Abend hinzufügen“. Direkt darunter steht, wie stark das Essen wirkt.</div>
 
         <h4>4. Ich will fahren</h4>
@@ -322,7 +322,7 @@
         </details>
         <details><summary>Marken und Nährwerte</summary>
           <p>Namen von Unternehmen, Marken und Produkten (zum Beispiel McDonald’s, Burger King, KFC, Subway, Starbucks, IKEA, Big Mac, Whopper) sind Marken oder geschützte Bezeichnungen ihrer jeweiligen Inhaber. Sie werden nur genannt, um Speisen zu bezeichnen. Es besteht keine Verbindung zu diesen Unternehmen, und sie unterstützen die App nicht. Logos und Bilder werden nicht verwendet.</p>
-          <p>Kalorien und Fett sind eigene grobe Schätzungen (Durchschnittswerte), keine Herstellerangaben. Verbindlich sind nur die Angaben der Anbieter selbst.</p>
+          <p>Kalorien und Fett sind eigene grobe Schätzungen (Durchschnittswerte), keine Herstellerangaben. Das gilt auch für die Bausteine und die Tellergrößen beim Selbstschätzen, bei denen deine eigene Einschätzung zählt. Verbindlich sind nur die Angaben der Anbieter selbst.</p>
         </details>
         <details><summary>Quellen, Urheberrecht, Vergleichswerte</summary>
           <p>Das Rechenmodell beruht auf bekannten Formeln (Widmark, Watson, Seidl) und Zahlenwerten aus veröffentlichten Studien. Übernommen sind nur Messzahlen, keine Texte oder Abbildungen. Die Rechte an den Veröffentlichungen liegen bei ihren Autoren und Verlagen. Die Quellen stehen in docs/QUELLEN.md im Repository.</p>
@@ -338,7 +338,7 @@
     </div>
 
     <div class="einst-seite versteckt" id="es-ueber">
-    <p class="klein">Der Promillerechner ist eine Schätzung und kein Messgerät. Version 1.3.12 (18.12.2026). Quelltext, Studienquellen und Messungen melden: <a href="https://github.com/skircheis-dot/Promillerechner" target="_blank" rel="noopener" style="color:var(--akzent)">GitHub</a>.</p>
+    <p class="klein">Der Promillerechner ist eine Schätzung und kein Messgerät. Version 1.3.13 (19.12.2026). Quelltext, Studienquellen und Messungen melden: <a href="https://github.com/skircheis-dot/Promillerechner" target="_blank" rel="noopener" style="color:var(--akzent)">GitHub</a>.</p>
     </div>
   </div>
 </div>
@@ -518,6 +518,17 @@
     #e-treffer .treffer small { display:block; color:var(--grau); font-size:12px; margin-top:2px; }
     #e-treffer .treffer .kc { white-space:nowrap; color:var(--grau); font-size:13px; }
     #e-treffer .leer { color:var(--grau); font-size:14px; padding:6px 2px; }
+    #e-frei { margin-top:12px; padding:10px 12px; border-radius:12px; background:var(--feld2); }
+    #e-frei summary { font-size:15px; font-weight:600; cursor:pointer; color:var(--akzent-text, inherit); }
+    #e-frei[open] summary { margin-bottom:4px; }
+    .frei-groessen { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .frei-groessen .wahl { padding:9px 8px; font-size:15px; line-height:1.25; text-align:center; }
+    .frei-groessen .wahl small { display:block; font-size:12px; font-weight:400; opacity:.75; margin-top:2px; }
+    .frei-fett { display:flex !important; align-items:center; gap:10px; margin:12px 0; font-size:15px; font-weight:400; color:var(--text); }
+    .frei-fett input { width:22px; height:22px; -webkit-appearance:checkbox; appearance:auto; padding:0; flex:none; }
+    #e-frei-ok { width:100%; }
+    .frei-oder { font-size:15px; margin:16px 0 4px; padding-top:12px; border-top:1px solid var(--linie); }
+    #e-treffer .frei-vorschlag { width:100%; text-align:left; border:1px dashed var(--rand2); background:transparent; color:inherit; border-radius:12px; padding:10px 12px; font:inherit; font-size:15px; margin-top:6px; }
     #e-abend .eintrag.in-arbeit { background:var(--akzent-weich); border-radius:14px; }
   </style>
   <div id="ansicht-essen" class="versteckt">
@@ -537,6 +548,26 @@
       <div id="e-treffer"></div>
       <label for="e-gericht" id="e-gericht-label">Gericht (tippen = hinzufügen)</label>
       <select id="e-gericht"></select>
+      <details id="e-frei">
+        <summary>Nicht dabei? Selbst schätzen oder zusammensetzen</summary>
+        <label for="e-frei-name">Was gab's?</label>
+        <input id="e-frei-name" type="text" placeholder="z. B. Gefülltes Schnitzel mit Rösti" autocomplete="off" maxlength="60">
+        <label>Wie viel war's?</label>
+        <div class="frei-groessen" id="e-frei-groesse">
+          <button type="button" class="wahl" data-frei-kcal="250">Snack<small>Kuchen, Toast, Dessert</small></button>
+          <button type="button" class="wahl" data-frei-kcal="450">Kleiner Teller<small>Suppe, Vorspeise, Salat</small></button>
+          <button type="button" class="wahl" data-frei-kcal="750">Normaler Teller<small>Hauptgericht</small></button>
+          <button type="button" class="wahl" data-frei-kcal="1050">Großer Teller<small>reichlich, mit Nachschlag</small></button>
+        </div>
+        <label class="frei-fett"><input type="checkbox" id="e-frei-fett"> paniert, frittiert, mit Käse oder viel Soße</label>
+        <button type="button" class="ok" id="e-frei-ok" disabled>In den Korb</button>
+        <p class="klein" style="margin:8px 0 0">Die App merkt sich selbst geschätzte Gerichte. Beim nächsten Mal findest du sie über die Suche.</p>
+        <h3 class="frei-oder">Oder genauer: aus Bausteinen</h3>
+        <p class="klein" style="margin:0 0 4px">Jeder Baustein landet einzeln im Korb, z. B. Schnitzel gefüllt + Rösti + Beilagensalat.</p>
+        <label for="e-bs-haupt">Fleisch, Fisch oder Veggie</label><select id="e-bs-haupt" data-bs="Hauptteil"></select>
+        <label for="e-bs-beilage">Beilage</label><select id="e-bs-beilage" data-bs="Beilage"></select>
+        <label for="e-bs-extra">Soße, Extras, Nachtisch</label><select id="e-bs-extra" data-bs="Extras"></select>
+      </details>
       <div id="korb-liste" style="margin-top:10px"></div>
       <div id="korb-wirkung"></div>
       <div class="knopfreihe" style="margin-top:12px"><button class="abbr" id="korb-leeren">Leeren</button><button class="ok" id="korb-ok">Zum Abend hinzufügen</button></div>
@@ -1710,7 +1741,32 @@ const SPEISEN = {
     oliven: ["Oliven (Handvoll)", 100, 10], proteinriegel: ["Proteinriegel", 200, 8],
   },
 };
-const SPEISE = {}; for (const gr of Object.values(SPEISEN)) Object.assign(SPEISE, gr);
+// Baukasten: einzelne Bestandteile einer Portion (eigene grobe Schätzungen), landen einzeln im Korb
+const BAUSTEINE = {
+  Hauptteil: {
+    bs_schnitzel: ["Schnitzel, paniert", 450, 25], bs_schnitzelgef: ["Schnitzel, gefüllt (Cordon bleu o. ä.)", 650, 40], bs_haehnchenschn: ["Hähnchenschnitzel, paniert", 400, 20],
+    bs_hahnbrust: ["Hähnchenbrust, gebraten", 250, 7], bs_steak: ["Steak (ca. 200 g)", 450, 25], bs_braten: ["Schweinebraten (2 Scheiben)", 400, 25],
+    bs_rinderbraten: ["Rinderbraten / Roulade", 400, 20], bs_gulasch: ["Gulasch (Portion)", 400, 22], bs_ragout: ["Würzfleisch / Ragout fin (Förmchen)", 250, 16],
+    bs_haxe: ["Schweinshaxe", 1000, 70], bs_ente: ["Ente (Viertel)", 600, 45], bs_frikadelle: ["Frikadelle / Bulette", 300, 22],
+    bs_bratwurst: ["Bratwurst", 300, 26], bs_leber: ["Leber, gebraten", 300, 15], bs_fisch: ["Fischfilet, gebraten", 300, 15],
+    bs_backfisch: ["Backfisch, paniert", 450, 25], bs_lachs: ["Lachsfilet", 400, 25], bs_eier: ["Spiegeleier (2)", 180, 14],
+    bs_bratling: ["Gemüsebratling", 300, 15], bs_tofu: ["Tofu, gebraten", 200, 12], bs_kaesesp: ["Käsespätzle (Portion)", 750, 40],
+  },
+  Beilage: {
+    bs_pommes: ["Pommes", 400, 20], bs_bratkart: ["Bratkartoffeln", 400, 20], bs_roesti: ["Rösti (2 Stück)", 350, 20], bs_kroketten: ["Kroketten (6)", 350, 18],
+    bs_salzkart: ["Salzkartoffeln", 200, 1], bs_pueree: ["Kartoffelbrei", 250, 10], bs_kartsalat: ["Kartoffelsalat", 350, 20], bs_kloesse: ["Klöße (2)", 300, 2],
+    bs_spaetzle: ["Spätzle", 400, 12], bs_nudeln: ["Nudeln", 400, 4], bs_reis: ["Reis", 300, 1], bs_toast: ["Toast / Brot (2 Scheiben)", 160, 2],
+    bs_broetchen: ["Brötchen", 150, 1], bs_rotkohl: ["Rotkohl", 120, 5], bs_sauerkraut: ["Sauerkraut", 80, 3], bs_gemuese: ["Gemüse mit Butter", 120, 7],
+    bs_salat: ["Beilagensalat", 100, 6], bs_pilze: ["Pilze in Rahm", 200, 16],
+  },
+  Extras: {
+    bs_bratensosse: ["Bratensoße", 80, 5], bs_rahmsosse: ["Rahm- / Jägersoße", 200, 17], bs_hollandaise: ["Sauce Hollandaise", 250, 26],
+    bs_ueberbacken: ["mit Käse überbacken", 200, 15], bs_kraeuterbutter: ["Kräuterbutter", 100, 11], bs_mayo: ["Mayo / Ketchup", 100, 10],
+    bs_speck: ["Speck / Zwiebeln, gebraten", 150, 14], bs_eiskugel: ["Kugel Eis", 115, 6], bs_sahne: ["Schlagsahne", 100, 10],
+    bs_vanillesosse: ["Vanillesoße", 120, 4], bs_strudel: ["Apfelstrudel (Stück)", 350, 14], bs_kuchen: ["Stück Kuchen / Torte", 350, 16],
+  },
+};
+const SPEISE = {}; for (const gr of Object.values(SPEISEN).concat(Object.values(BAUSTEINE))) Object.assign(SPEISE, gr);
 // Eintrag im Korb: entweder ein fertiges Gericht (id aus SPEISE) oder ein Baukasten-Teil mit eigenen Werten
 const speiseInfo = t => t.id.startsWith("bk:") ? [t.name, t.kcal, t.fett] : SPEISE[t.id];
 // Aus der Zusammenstellung: Magenfüllung f (0..1) und wie lange sie wirkt (Min.).
@@ -1752,6 +1808,7 @@ const STANDARD = {
   detail: { magen: "auto", eintraege: [] },
   fahrt: { tag: "", zeit: "07:00", ziel: "0.05" },
   mixe: [], // gemerkte Mischgetränke, neueste zuerst
+  eigeneSpeisen: [], // selbst geschätzte Gerichte {name, kcal, fett}, neueste zuerst
   tagebuch: [], // abgeschlossene Abende, neueste zuerst
   letzteSicherung: 0,
   person: { id: "p1", name: "Ich" }, // aktive Person; die anderen liegen in "personen"
@@ -2746,7 +2803,7 @@ function zeichneEssen() {
   // Korb
   $("korb-liste").innerHTML = korb.teile.length ? korb.teile.map(t => `<div class="korb-zeile"><span>${anzahlText(t.n)}× ${speiseInfo(t)[0]} <small class="klein">${Math.round(speiseInfo(t)[1] * t.n)} kcal</small></span>
       <button data-korb="${t.id}" data-d="-0.5" aria-label="eine halbe weniger">−½</button><button data-korb="${t.id}" data-d="0.5" aria-label="eine halbe mehr">+½</button></div>`).join("")
-    : '<div class="leer-hinweis">Stell dir unten im Baukasten dein Essen zusammen oder nimm ein fertiges Gericht.<br>Mehrfach = mehr davon, halbe Portionen mit −½ / +½.</div>';
+    : '<div class="leer-hinweis">Such dein Gericht oder schätz es oben selbst ein, mehrere Gerichte kommen zusammen in den Korb.<br>Mehrfach = mehr davon, halbe Portionen mit −½ / +½.</div>';
   $("korb-liste").querySelectorAll("[data-korb]").forEach(b => b.addEventListener("click", () => aendereKorb(b.dataset.korb, Number(b.dataset.d))));
   const w = essenWirkung(korb.teile);
   $("korb-wirkung").innerHTML = w.kcal
@@ -2805,28 +2862,68 @@ function suchNorm(t) {
 }
 let SUCH_INDEX = null;
 function sucheEssen(q) {
-  if (!SUCH_INDEX) SUCH_INDEX = Object.entries(SPEISEN).flatMap(([kat, l]) => Object.entries(l).map(([id, [name, kcal]]) => ({ id, name, kat, kcal, text: suchNorm(name + " " + kat) })));
+  if (!SUCH_INDEX) SUCH_INDEX = Object.entries(SPEISEN).concat(Object.entries(BAUSTEINE).map(([k, l]) => ["Baustein " + k, l])).flatMap(([kat, l]) => Object.entries(l).map(([id, [name, kcal]]) => ({ id, name, kat, kcal, text: suchNorm(name + " " + kat) })));
   const w = suchNorm(q).split(" ").filter(Boolean);
   if (!w.length) return [];
-  return SUCH_INDEX.filter(e => w.every(x => e.text.includes(x)))
+  const eigene = (zustand.eigeneSpeisen || []).map(x => ({ id: freiId(x.name), name: x.name, kat: "Selbst geschätzt", kcal: x.kcal, text: suchNorm(x.name + " selbst geschatzt eigene") }));
+  return eigene.concat(SUCH_INDEX).filter(e => w.every(x => e.text.includes(x)))
     .sort((a, b) => (suchNorm(a.name).startsWith(w[0]) ? 0 : 1) - (suchNorm(b.name).startsWith(w[0]) ? 0 : 1));
 }
 function zeichneTreffer() {
   const q = $("e-suche").value, box = $("e-treffer");
   if (!suchNorm(q)) { box.innerHTML = ""; return; }
   const t = sucheEssen(q), MAX = 40;
-  if (!t.length) { box.innerHTML = `<div class="leer">Nichts gefunden. Probier einen kürzeren Suchbegriff oder die Kategorien unten.</div>`; return; }
-  box.innerHTML = t.slice(0, MAX).map(e => `<button type="button" class="treffer" data-id="${e.id}"><span>${e.name}<small>${e.kat}</small></span><span class="kc">${e.kcal} kcal</span></button>`).join("")
-    + (t.length > MAX ? `<div class="leer">${t.length - MAX} weitere – Suche eingrenzen.</div>` : "");
+  const vorschlag = `<button type="button" class="frei-vorschlag" id="e-frei-vorschlag">„${htmlEsc(q.trim())}“ selbst schätzen …</button>`;
+  if (!t.length) { box.innerHTML = `<div class="leer">Nichts gefunden. Probier einen kürzeren Suchbegriff, die Kategorien unten oder schätz es selbst.</div>` + vorschlag; return; }
+  box.innerHTML = t.slice(0, MAX).map(e => `<button type="button" class="treffer" data-id="${htmlEsc(e.id)}"><span>${htmlEsc(e.name)}<small>${e.kat}</small></span><span class="kc">${e.kcal} kcal</span></button>`).join("")
+    + (t.length > MAX ? `<div class="leer">${t.length - MAX} weitere – Suche eingrenzen.</div>` : "") + vorschlag;
 }
 $("e-suche").addEventListener("input", zeichneTreffer);
 $("e-treffer").addEventListener("click", ev => {
+  if (ev.target.closest("#e-frei-vorschlag")) { freiOeffnen($("e-suche").value.trim()); return; }
   const b = ev.target.closest(".treffer"); if (!b) return;
-  aendereKorb(b.dataset.id, +1);
+  if (b.dataset.id.startsWith("bk:")) { const x = (zustand.eigeneSpeisen || []).find(y => freiId(y.name) === b.dataset.id); if (x) freiInKorb(x.name, x.kcal, x.fett, true); }
+  else aendereKorb(b.dataset.id, +1);
   b.style.borderColor = "var(--akzent)"; setTimeout(() => { b.style.borderColor = ""; }, 400);
 });
 $("e-kat").addEventListener("change", () => { essenKat = $("e-kat").value; zeichneEssenMenue(); });
 $("e-gericht").addEventListener("change", () => { const id = $("e-gericht").value; if (id) { aendereKorb(id, +1); $("e-gericht").value = ""; } });
+// Selbst geschätzt: Tellergröße gibt die kcal, „fettig“ den Fettanteil (normal ~⅓ der kcal, fettig ~½)
+const freiId = name => "bk:" + suchNorm(name);
+let freiKcal = 0;
+function freiZeichnen() {
+  $("e-frei-groesse").querySelectorAll("[data-frei-kcal]").forEach(b => { const an = Number(b.dataset.freiKcal) === freiKcal; b.classList.toggle("aktiv", an); b.setAttribute("aria-pressed", an); });
+  $("e-frei-ok").disabled = !freiKcal;
+}
+function freiOeffnen(name) {
+  $("e-frei").open = true; if (name) $("e-frei-name").value = name;
+  const f = $("e-frei"); if (f.scrollIntoView) f.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function freiInKorb(name, kcal, fett, merken) {
+  name = String(name || "").replace(/[<>&"]/g, "").trim().slice(0, 60) || "Selbst geschätztes Gericht"; // Name wird an vielen Stellen als HTML gezeigt
+  const id = freiId(name), t = korb.teile.find(x => x.id === id);
+  if (t && t.kcal === kcal && t.fett === fett) t.n += 1;
+  else { korb.teile = korb.teile.filter(x => x.id !== id); korb.teile.push({ id, n: 1, name, kcal, fett }); }
+  if (merken) {
+    const liste = (zustand.eigeneSpeisen || []).filter(x => freiId(x.name) !== id);
+    zustand.eigeneSpeisen = [{ name, kcal, fett }].concat(liste).slice(0, 40);
+    lokalSichern();
+  }
+  zeichneEssen();
+}
+document.querySelectorAll("[data-bs]").forEach(sel => {
+  const l = BAUSTEINE[sel.dataset.bs];
+  sel.innerHTML = `<option value="">wählen … (${Object.keys(l).length})</option>` + Object.entries(l).map(([id, [name, kcal]]) => `<option value="${id}">${name} · ${kcal} kcal</option>`).join("");
+  sel.addEventListener("change", () => { if (sel.value) { aendereKorb(sel.value, +1); sel.value = ""; } });
+});
+$("e-frei-groesse").addEventListener("click", ev => { const b = ev.target.closest("[data-frei-kcal]"); if (!b) return; freiKcal = Number(b.dataset.freiKcal); freiZeichnen(); });
+$("e-frei-ok").addEventListener("click", () => {
+  if (!freiKcal) return;
+  const fett = Math.round(freiKcal * ($("e-frei-fett").checked ? 0.5 : 0.33) / 9);
+  freiInKorb($("e-frei-name").value, freiKcal, fett, true);
+  $("e-frei-name").value = ""; $("e-frei-fett").checked = false; freiKcal = 0; freiZeichnen();
+  $("e-suche").value = ""; zeichneTreffer();
+});
 function aendereKorb(id, d) {
   const t = korb.teile.find(x => x.id === id);
   if (t) { t.n += d; if (t.n <= 0) korb.teile = korb.teile.filter(x => x !== t); }
@@ -3168,7 +3265,7 @@ function protokollBauen() {
     <table class="dr-tab"><thead><tr><th>Datum, Zeit</th><th>Getränke</th><th class="r">Alkohol (g)</th><th class="r">Std.-Getr.*</th><th class="r">max. ‰ (geschätzt)</th><th>Notiz, Befinden</th></tr></thead><tbody>${zeilen}</tbody></table>
     <p class="dr-fuss">* 1 Standardgetränk = 10 g reiner Alkohol. Alkohol in Gramm = Menge × Vol-% × 0,8, aus den eingetragenen Getränken.<br>
     Die Promillewerte sind Schätzungen eines Rechenmodells (Widmark/Watson/Seidl), keine Messwerte. Die Angaben stammen aus den eigenen Einträgen der Person. Es sind nur im Tagebuch abgeschlossene Abende enthalten. Tage ohne Eintrag sind nicht automatisch trinkfrei, falls nicht alles erfasst wurde. Kein ärztliches oder rechtliches Dokument.<br>
-    Erstellt mit dem Promillerechner, Version 1.3.12.</p>
+    Erstellt mit dem Promillerechner, Version 1.3.13.</p>
   </div>`;
 }
 function protokollDrucken() {
