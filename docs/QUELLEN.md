@@ -71,6 +71,7 @@ Nur Kernaussagen mit eigenen Worten, keine Texte oder Grafiken. Stand der Prüfu
 - Die Streuung zwischen Personen ist größer als jeder Modellfehler, die Studienfälle sind Mittelwerte.
 - Wenige ältere Frauen, kaum Übergewichtige, keine Medikamente, keine Leberkranken.
 - Essen wird nur über Kalorien und Fett beschrieben, nicht über Zusammensetzung und Zeitpunkt.
+- Selbst geschätzte Gerichte (ab 1.3.13) rechnen mit festen Tellergrößen: Snack 250, kleiner Teller 450, normaler Teller 750, großer Teller 1050 kcal. Fett ist ⅓ der Kalorien, mit dem Haken „paniert, frittiert …“ die Hälfte. Bausteine sind eigene grobe Portionswerte. Beides ist eine Annahme, keine Messung, und genauso grob wie die Gerichteliste.
 - Atemwerte (US-Studien in %) wurden wie Blutwerte behandelt. Nach der Aufnahmephase liegt Venenblut im Mittel etwa 13 % über so umgerechneten Atemwerten (Blut/Atem-Verhältnis 2407 statt 2100, Jones & Andersson), in der Anflutung kann es umgekehrt sein.
 - Die meisten neuen Quellen aus 1.3.3 sind nur als Abstract gelesen, Ausnahmen: Mitchell 2014 und Luger 2024 (Volltext).
 
