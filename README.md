@@ -6,15 +6,17 @@ Ein Promillerechner als einzelne Webseite (HTML, CSS, JavaScript), gedacht fürs
 
 ## Was er kann
 
-- **Schnell** und **Detail**: entweder grob „3 Bier von 19 bis 22 Uhr“ oder jedes Getränk mit Uhrzeit. Ein Streifen oben zeigt immer groß den Wert von *jetzt*, daneben *Höchstwert* und *nüchtern um*
-- **Ergebnis**-Reiter: aktueller Wert mit kleiner Kurve, Höchstwert, „unter 0,5 / 0,3 / nüchtern“ mit Spanne, Fahrt-Check, im Detailmodus „noch möglich: n Getränke“, dazu die Kurve
+- **Heute**: jedes Getränk mit Uhrzeit. Oben steht groß der geschätzte Wert von *jetzt* mit Spanne, darunter die Kurve des Abends und die Uhrzeiten für unter 0,5 ‰, unter 0,3 ‰ und nüchtern. Der gelbe Plus-Knopf trägt von jeder Seite aus ein Getränk oder Essen ein, Vertipper lassen sich rückgängig machen
+- **Planen**: grob „3 Bier von 19 bis 22 Uhr“, zum Planen vorher oder Nachrechnen hinterher
+- **Ergebnis** (Tipp auf die Kurve): Höchstwert, Spannen, Fahrt-Check, reiner Alkohol, große Kurve und „Geht noch eins?“, unter Heute zusätzlich „noch möglich: n Getränke“
 - Große Getränkekarte (Bier, Wein, Sekt, Schnaps, Longdrinks, Cocktails), Glasgröße änderbar, eigene Mischungen mit mehreren Spirituosen
-- **Essen**-Reiter: Mahlzeit aus rund 480 Gerichten in 35 Kategorien zusammenstellen (Imbiss, Berliner Küche, viele Länderküchen, Ketten wie McDonald's, Burger King, KFC, Subway, IKEA …), mit Suchfeld, auch halbe Portionen. Nicht gelistete Gerichte per Tellergröße selbst schätzen oder aus Bausteinen zusammensetzen. Kalorien und Fett bestimmen, wie stark das Essen die Aufnahme bremst. Die Nährwerte sind Näherungswerte
+- **Essen** (über den Plus-Knopf): Mahlzeit aus rund 480 Gerichten in 35 Kategorien zusammenstellen (Imbiss, Berliner Küche, viele Länderküchen, Ketten wie McDonald's, Burger King, KFC, Subway, IKEA …), mit Suchfeld, auch halbe Portionen. Nicht gelistete Gerichte per Tellergröße selbst schätzen oder aus Bausteinen zusammensetzen. Kalorien und Fett bestimmen, wie stark das Essen die Aufnahme bremst. Die Nährwerte sind Näherungswerte
 - **Alkohol und Gesundheit**: Risiken in eigenen Worten mit Quellen, Erste Hilfe bei Alkoholvergiftung, Hilfe und Beratung
-- **Hell- und Dunkelmodus** automatisch nach der Einstellung des Handys
+- **Hell- und Dunkelmodus** nach der Einstellung des Handys oder fest gewählt, dazu eine größere Schrift
 - **Mehrere Personen** auf einem Gerät: jede mit eigenem Profil, Tagebuch und Mischungen (alles lokal im Browser)
 - **Tagebuch** für abgeschlossene Abende, mit **Auswertung der letzten 4 Wochen**, **Rückblick über 6 oder 12 Monate**, **Befinden am nächsten Tag** (Schlaf, Kater, Stimmung), Nachtragen vergangener Abende und druckbarem **Protokoll** (Zeitraum wählbar, als PDF sicherbar)
-- **Speicherort wählbar**: nur auf dem Gerät, in Dropbox oder in Google Drive (App-Ordner im eigenen Konto, kein Server). Beim ersten Start fragt ein Fenster danach und anschließend nach deinem Profil. Das **Profil** (Größe, Gewicht, Alter, Gewohnheit, Personen) und der Speicherort liegen unter Einstellungen (Zahnrad oben rechts), dort steht auch das Standardprofil für neue Personen. Einrichtung: [docs/CLOUD.md](docs/CLOUD.md)
+- **Mehr**: Profil (Größe, Gewicht, Alter, Gewohnheit, Personen), Standardprofil für neue Personen, Darstellung, Speicher & Backup, Kurzanleitung und Rechtliches. Beim ersten Start fragt die App nach dem Profil
+- **Speicherort**: Die Daten bleiben auf dem Gerät und lassen sich in eine Datei sichern. Ein Abgleich über Dropbox oder Google Drive (App-Ordner im eigenen Konto, kein Server) ist vorbereitet und erscheint in der App erst, wenn er eingerichtet ist: [docs/CLOUD.md](docs/CLOUD.md)
 - **Testlabor**: Einordnung gegen von Hand abgefragte Werte eines anderen, unabhängigen Online-Rechners (promillerechner.de, Stand 10.12.2026; keine Verbindung, nur Vergleichszahlen, siehe Rechtliches) und gegen über 20 Studienfälle (Männer, Frauen, Alter, Essen), dazu Prüfungen zum Zeitpunkt der Spitze und zum Abbau. Quellen: [docs/QUELLEN.md](docs/QUELLEN.md)
 
 ## Modell, kurz
@@ -26,11 +28,11 @@ Ein Promillerechner als einzelne Webseite (HTML, CSS, JavaScript), gedacht fürs
 - Bier geht etwas langsamer ins Blut (Mitchell 2014)
 - Restalkohol: Getränke und Essen früherer Tagebuch-Abende (bis 48 h) rechnen mit, die Kurve beginnt beim neuen Abend
 - Wahrscheinlicher Wert realistisch fürs Profil: Frauen bauen etwas schneller ab. Der ungünstige Fall rechnet ohne diesen Vorteil
-- Abbaurate nach Trinkgewohnheit (0,13–0,16 ‰/h). Die Gewohnheit passt sich automatisch an: gleitende Wochenmenge aus dem Tagebuch (Zeitkonstante 2 Wochen, angelehnt an den Rückgang des Enzyms CYP2E1), nach unten begrenzt auf „selten“. „Sicher ab“ rechnet bewusst vorsichtig
+- Abbaurate nach Trinkgewohnheit (0,13–0,16 ‰/h). Die Gewohnheit passt sich automatisch an: gleitende Wochenmenge aus dem Tagebuch (Zeitkonstante 2 Wochen, angelehnt an den Rückgang des Enzyms CYP2E1), nach unten begrenzt auf „selten“. Der ungünstige Fall rechnet bewusst vorsichtig
 
 ## Änderungen
 
-Aktuelle Version: **1.3.13**. Die App ist noch in Entwicklung: Jede Änderung erhöht nur die letzte Stelle (1.3.x). Die mittlere Stelle steigt nur nach ausdrücklicher Freigabe, eine neue erste Stelle gibt es nur bei einem großen Umbau. Die Einträge vor 1.0.0 (11.12. und 12.12.) sind die Vorgeschichte.
+Aktuelle Version: **1.3.14**. Die App ist noch in Entwicklung: Jede Änderung erhöht nur die letzte Stelle (1.3.x). Die mittlere Stelle steigt nur nach ausdrücklicher Freigabe, eine neue erste Stelle gibt es nur bei einem großen Umbau. Die Einträge vor 1.0.0 (11.12. und 12.12.) sind die Vorgeschichte.
 
 > **Hinweis zu den Versionsnummern:** Am 12.12.2026 wurden fünf Versionen rückwirkend umbenannt. Sie waren zu schnell hochgezählt, obwohl die App noch in Entwicklung ist. Inhalte und Code sind gleich geblieben, nur die Nummern haben sich geändert. Die Titel der Pull Requests sind angepasst. In den Commit-Titeln auf `main` stehen noch die alten Nummern, weil sich veröffentlichte Commits nicht ändern lassen, ohne die Historie umzuschreiben.
 >
@@ -41,6 +43,20 @@ Aktuelle Version: **1.3.13**. Die App ist noch in Entwicklung: Jede Änderung er
 > | 1.6.0 | 1.3.3 | Rechnung an Studien geschärft | #3 |
 > | 1.7.0 | 1.3.4 | Rückblick, Befinden, Alkohol und Gesundheit | #4 |
 > | 1.7.1 | 1.3.5 | Essensabbau und Bier-Anteil wieder entfernt | #5 |
+
+**1.3.14 (22.12.2026)**
+- **Layout von Grund auf neu**, alle Funktionen bleiben: flache Seiten mit klarer Rangfolge statt vieler Karten, eigene Farben für Hell und Dunkel, größere Tippflächen und stärkere Kontraste. Die Kurve des Abends steht jetzt direkt unter dem großen Wert und wechselt mit der Höhe die Farbe. Grün heißt dabei nur niedriger Wert, nicht fahrtüchtig
+- **Neuer Aufbau**: unten **Heute** (früher Detail), **Planen** (früher Schnell), ein Plus-Knopf, **Tagebuch** und **Mehr** (früher das Zahnrad). Essen und Ergebnis sind keine eigenen Reiter mehr: Essen öffnet sich über das Plus, das Ergebnis mit einem Tipp auf die Kurve
+- **Rückgängig**: Nach dem Eintragen und Löschen von Getränken und Mahlzeiten lässt sich der letzte Schritt ein paar Sekunden lang zurücknehmen
+- Eingaben öffnen sich als Blatt von unten, das man wieder nach unten wegwischen kann. Die Zurück-Geste (und die Zurück-Taste bei Android) schließt erst das Blatt oder die Unterseite, statt gleich die App zu verlassen. Die zuletzt genutzten Getränke stehen als Knöpfe unter der Kurve. Beim Scrollen bleibt der Wert in einer schmalen Zeile oben stehen
+- **Essen**: Suche und Kategorien führen in dieselbe Liste. **Tagebuch**: Umschalter zwischen Abende und Auswertung, Monatsüberschriften in der Liste
+- „Wozu dieser Reiter?“ ist jetzt ein Fragezeichen oben rechts, beim ersten Besuch einer Seite ist die Erklärung weiter offen
+- „Abend abschließen“ ist nicht mehr rot (weiter zweimal tippen). Rot steht nur noch für hohe Werte, Warnungen und das Löschen
+- Dropbox und Google Drive erscheinen erst, wenn sie eingerichtet sind, statt als „noch nicht eingerichtet“ in der Auswahl zu stehen
+- „Getränke aus Planen übernehmen“ erscheint nur noch, solange der Abend leer ist, und lässt sich zurücknehmen
+- App-Symbol neu gezeichnet, neue Willkommensseite
+- **Rechnung unverändert**: 120 zufällige Abende in alter und neuer Fassung gerechnet, keine Abweichung
+- Gestaltung in eine eigene Datei `src/style.css` ausgelagert. Kurzanleitung, Rechtliches (App und docs/RECHTLICHES.md) und README angepasst, Quellen geprüft (keine Änderung)
 
 **1.3.13 (19.12.2026)**
 - Essen: Gerichte, die nicht in der Liste stehen, lassen sich jetzt eintragen. Unter „Nicht dabei? Selbst schätzen oder zusammensetzen“ gibt es zwei Wege: Name plus Tellergröße (Snack, kleiner, normaler, großer Teller, Haken für paniert/frittiert/viel Soße) oder ein Baukasten mit rund 50 Bausteinen (Fleisch, Fisch, Veggie, Beilagen, Soßen, Nachtisch). Selbst geschätzte Gerichte werden gemerkt und tauchen in der Suche auf. Findet die Suche nichts, bietet sie das Selbstschätzen direkt an. Kurzanleitung, Rechtliches und Quellen angepasst
@@ -142,10 +158,10 @@ Aktuelle Version: **1.3.13**. Die App ist noch in Entwicklung: Jede Änderung er
 
 ## Rechtliches
 
-Kurzfassung (ausführlich in [docs/RECHTLICHES.md](docs/RECHTLICHES.md) und in der App unter Einstellungen › Rechtliches). Das ist keine Rechtsberatung.
+Kurzfassung (ausführlich in [docs/RECHTLICHES.md](docs/RECHTLICHES.md) und in der App unter Mehr › Rechtliches). Das ist keine Rechtsberatung.
 
-- **Keine Haftung für Ergebnisse**, soweit gesetzlich zulässig. Schätzung, kein Messgerät, keine Aussage zur Fahrtüchtigkeit.
-- **Datenschutz**: kein Konto, kein Tracking, keine Werbung. Daten bleiben im Browser, optional im eigenen Dropbox- oder Google-Drive-Ordner.
+- **Keine Haftung für Ergebnisse**, soweit gesetzlich zulässig. Schätzung, kein Messgerät, keine Aussage zur Fahrtüchtigkeit. Farben zeigen nur die Höhe des geschätzten Werts, auch Grün ist keine Freigabe zum Fahren.
+- **Datenschutz**: kein Konto, kein Tracking, keine Werbung. Daten bleiben im Browser. Ein Abgleich über den eigenen Dropbox- oder Google-Drive-Ordner ist freiwillig und nur möglich, wenn er eingerichtet ist.
 - **Gesundheitsinfos**: allgemeine Informationen in eigenen Worten, keine medizinische Beratung. Der Notfallhinweis beruht nur auf der Schätzung, maßgeblich ist der Zustand der Person, im Zweifel 112.
 - **Marken**: Namen von Ketten und Produkten sind Marken ihrer Inhaber und dienen nur zur Bezeichnung von Speisen. Keine Verbindung zu diesen Unternehmen, keine Logos. Nährwerte sind eigene grobe Schätzungen.
 - **Vergleichswerte**: promillerechner.de ist ein Angebot eines anderen, unabhängigen Anbieters. Diese App steht in keiner Verbindung zu diesem Angebot und wird von dort weder unterstützt noch geprüft. Alle Rechte an jenem Angebot (Name, Inhalte, Rechenverfahren) liegen bei dessen Inhaber, nicht beim Urheber dieser App. Genannt wird es nur, um die Herkunft einzelner Vergleichszahlen anzugeben. Diese Zahlen wurden am 10.12.2026 von Hand mit den genannten Eingaben abgefragt. Übernommen wurden keine Texte, Grafiken, Quelltexte, Datenbestände oder Rechenverfahren. Die Gegenüberstellung ist weder Bewertung noch Werbung und sagt nichts darüber aus, welcher Rechner richtiger liegt. Die Werte dort können sich inzwischen geändert haben.
@@ -161,6 +177,8 @@ Quelltext liegt in `src/`:
 
 - `src/engine.js` – die Rechnung
 - `src/ui.html` – Oberfläche, Getränke- und Speisekarte
+- `src/style.css` – Gestaltung (Farben, Abstände, Schrift)
+- `icons/icon.svg` – App-Symbol als Vorlage für die PNG-Dateien daneben
 
 Nach Änderungen neu bauen (braucht Node.js):
 

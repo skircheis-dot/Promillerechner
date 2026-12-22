@@ -6,7 +6,9 @@ Die App kann ihre Daten im eigenen Konto der Nutzer ablegen, in einem App-Ordner
 const CLOUD_KONFIG = { dropboxAppKey: "", googleClientId: "" };
 ```
 
-Danach `node build.js`, committen und pushen. Beide Kennungen sind öffentlich und keine Geheimnisse (die Anmeldung läuft ohne Client-Secret).
+Solange beide Kennungen leer sind, zeigt die App die Auswahl des Speicherorts nicht an (ab 1.3.14). Ist mindestens eine eingetragen, erscheint sie unter Mehr › Speicher & Backup und beim ersten Start.
+
+Nach dem Eintragen `node build.js`, committen und pushen. Beide Kennungen sind öffentlich und keine Geheimnisse (die Anmeldung läuft ohne Client-Secret).
 
 Wichtig: Die Seite wurde bisher nur mit nachgebauten Servern getestet, nicht mit den echten Anbietern. Der erste echte Test steht aus.
 
