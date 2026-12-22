@@ -1,13 +1,14 @@
-// Baut index.html aus src/ui.html und src/engine.js zusammen und trägt die Web-App-Dateien ein.
+// Baut index.html aus src/ui.html, src/style.css und src/engine.js zusammen und trägt die Web-App-Dateien ein.
 // Aufruf: node build.js
 const fs = require("fs");
 const ui = fs.readFileSync("src/ui.html", "utf8");
 const engine = fs.readFileSync("src/engine.js", "utf8");
-let html = ui.replace("/*ENGINE*/", engine);
+const style = fs.readFileSync("src/style.css", "utf8");
+let html = ui.replace("/*STYLE*/", () => style).replace("/*ENGINE*/", () => engine);
 const kopf = `<link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0f13" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="apple-mobile-web-app-title" content="Promille">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 `;
