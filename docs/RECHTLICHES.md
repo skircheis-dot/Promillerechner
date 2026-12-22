@@ -1,6 +1,6 @@
 # Rechtliches
 
-Stand: 22.12.2026 (zuletzt geprüft mit Version 1.3.14). Das ist keine Rechtsberatung. Alle Angaben ohne Gewähr.
+Stand: 22.12.2026 (zuletzt geprüft mit Version 1.3.15). Das ist keine Rechtsberatung. Alle Angaben ohne Gewähr.
 
 ## Haftung
 Der Promillerechner liefert Schätzungen aus einem Rechenmodell. Er ist kein Messgerät und kein medizinisches Produkt. Die Ergebnisse sagen nichts über Fahrtüchtigkeit oder Schuldfähigkeit aus. Die Farben in Kurve und Kopfbereich zeigen nur die Höhe des geschätzten Werts, die Farben im Fahrt-Check nur das Rechenergebnis. Auch Grün ist keine Freigabe zum Fahren. Restalkohol früherer Abende zählt nur mit, wenn diese Abende im Tagebuch stehen. Nutzung auf eigene Verantwortung. Keine Haftung für Schäden aus der Nutzung oder dem Vertrauen auf die Ergebnisse, soweit gesetzlich zulässig. Unberührt bleiben Vorsatz, grobe Fahrlässigkeit, Schäden an Leben, Körper und Gesundheit und zwingende gesetzliche Haftung.

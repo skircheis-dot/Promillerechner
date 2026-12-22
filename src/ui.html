@@ -4,6 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>try{var _a=JSON.parse(localStorage.getItem("promille_anzeige")||"{}");if(_a.theme==="hell")document.documentElement.dataset.theme="light";else if(_a.theme==="dunkel")document.documentElement.dataset.theme="dark";if(_a.text==="gross")document.documentElement.dataset.text="gross";}catch(e){}</script>
+<script>
+// In der Claude-App liegt die Seite in einem Rahmen, der bis zum unteren Bildschirmrand reicht. Wie viel Platz der Home-Balken
+// braucht, erfährt sie dort nicht (env(safe-area-inset-bottom) ist im Rahmen 0). Deshalb bekommen iPhones mit Home-Balken einen
+// festen Abstand, siehe --unten in style.css. In Safari sitzt unten dessen eigene Leiste, da braucht es ihn nur, wenn sie
+// ausgeblendet ist. Dann ist der Rahmen fast so hoch wie der Bildschirm (oben gehen rund 90 bis 120 px ab).
+if (window.parent !== window) {
+  const kennung = navigator.userAgent, bild = Math.max(screen.width, screen.height);
+  const homeBalken = /iPhone/.test(kennung) && ![480, 568, 667, 736].includes(bild); // diese Höhen haben nur iPhones mit Home-Taste
+  const inApp = / Claude\w*\//.test(kennung) || !/ Safari\//.test(kennung);
+  const randFestlegen = () => { document.documentElement.dataset.rahmen = homeBalken && (inApp || bild - innerHeight < 125) ? "iphone" : "andere"; };
+  randFestlegen(); addEventListener("resize", randFestlegen);
+  // Mit viewport-fit=cover schiebt die Claude-App die Seite probeweise unter ihre Kopfleiste. Das wollen wir nicht.
+  const ansicht = document.querySelector("meta[name=viewport]");
+  ansicht.content = ansicht.content.replace(", viewport-fit=cover", "");
+}
+</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Promillerechner</title>
 <meta name="claude:search" content="Ein Promillerechner als Handy-Web-App mit den Seiten Heute, Planen und Tagebuch. Unter Heute trägt man Getränke und Mahlzeiten live mit Uhrzeit ein, unter Planen Trinkzeit und Anzahl. Ausgabe sind aktueller Wert, Höchstwert und Uhrzeiten für 0,5, 0,3 und 0,0 Promille als wahrscheinlicher Wert mit Spanne, dazu Fahrzeitpunkt-Check, Probegetränk und Kurve. Flaches, modernes App-Design in Hell und Dunkel, ähnlich einem BAK- oder Alkoholrechner.">
@@ -400,7 +416,7 @@
     </div>
 
     <div class="einst-seite versteckt" id="es-ueber">
-      <div class="ueber-kopf"><div class="start-marke"><svg viewBox="0 0 512 512" aria-hidden="true"><g transform="translate(-16 6)"><path d="M330 222h22a46 46 0 0 1 46 46v28a46 46 0 0 1-46 46h-22" fill="none" stroke="#f5b02e" stroke-width="32"/><rect x="142" y="160" width="190" height="238" rx="34" fill="#f5b02e"/><path d="M190 246v92M237 246v92M284 246v92" stroke="#c98512" stroke-width="13" stroke-linecap="round"/><path d="M168 212a42 42 0 0 1-17-80 44 44 0 0 1 50-36 56 56 0 0 1 82 4 42 42 0 0 1 44 36 40 40 0 0 1-15 76z" fill="#fff"/></g></svg></div><div><b>Promillerechner</b><span class="klein">Version 1.3.14 (22.12.2026)</span></div></div>
+      <div class="ueber-kopf"><div class="start-marke"><svg viewBox="0 0 512 512" aria-hidden="true"><g transform="translate(-16 6)"><path d="M330 222h22a46 46 0 0 1 46 46v28a46 46 0 0 1-46 46h-22" fill="none" stroke="#f5b02e" stroke-width="32"/><rect x="142" y="160" width="190" height="238" rx="34" fill="#f5b02e"/><path d="M190 246v92M237 246v92M284 246v92" stroke="#c98512" stroke-width="13" stroke-linecap="round"/><path d="M168 212a42 42 0 0 1-17-80 44 44 0 0 1 50-36 56 56 0 0 1 82 4 42 42 0 0 1 44 36 40 40 0 0 1-15 76z" fill="#fff"/></g></svg></div><div><b>Promillerechner</b><span class="klein">Version 1.3.15 (22.12.2026)</span></div></div>
       <p>Eine Schätzung aus einem Rechenmodell, kein Messgerät. Wer getrunken hat, fährt nicht.</p>
       <p>Auf GitHub findest du den Quelltext und die Studienquellen und kannst eigene Messungen melden.</p>
       <a class="neben" href="https://github.com/skircheis-dot/Promillerechner" target="_blank" rel="noopener">Auf GitHub ansehen</a>
@@ -1292,6 +1308,21 @@ BLAETTER.forEach(id => {
   };
   b.addEventListener("touchend", ende); b.addEventListener("touchcancel", ende);
 });
+
+// ---------- Messlatte: Wie viel schneidet ein Rahmen unten ab? ----------
+// In einem Rahmen (Claude) kann die Seite höher sein als das, was man von ihr sieht. Eine unsichtbare Fläche über die volle Höhe
+// meldet, wie viel unten fehlt. Das steckt in --unten (style.css), so bleiben Leiste, Meldungen und Knöpfe ganz im Bild.
+if (window.parent !== window && window.IntersectionObserver) {
+  const latte = document.createElement("div");
+  latte.style.cssText = "position:fixed;inset:0;z-index:-1;visibility:hidden;pointer-events:none";
+  document.body.append(latte);
+  new IntersectionObserver(liste => {
+    const { boundingClientRect: ganz, intersectionRect: sichtbar } = liste[liste.length - 1];
+    if (!sichtbar.height) return; // gerade gar nicht im Bild: letzten Stand behalten
+    const fehlt = Math.min(ganz.bottom - sichtbar.bottom, ganz.height * .6);
+    document.documentElement.style.setProperty("--verdeckt", (fehlt < 2 ? 0 : Math.ceil(fehlt)) + "px");
+  }, { threshold: Array.from({ length: 401 }, (_, i) => i / 400) }).observe(latte);
+}
 
 // ---------- Zurück-Geste und Zurück-Taste ----------
 // Jede offene Ebene (Blatt, Unterseite, Mehr) bekommt einen Eintrag im Browserverlauf.
@@ -2763,7 +2794,7 @@ function protokollBauen() {
     <table class="dr-tab"><thead><tr><th>Datum, Zeit</th><th>Getränke</th><th class="r">Alkohol (g)</th><th class="r">Std.-Getr.*</th><th class="r">max. ‰ (geschätzt)</th><th>Notiz, Befinden</th></tr></thead><tbody>${zeilen}</tbody></table>
     <p class="dr-fuss">* 1 Standardgetränk = 10 g reiner Alkohol. Alkohol in Gramm = Menge × Vol-% × 0,8, aus den eingetragenen Getränken.<br>
     Die Promillewerte sind Schätzungen eines Rechenmodells (Widmark/Watson/Seidl), keine Messwerte. Die Angaben stammen aus den eigenen Einträgen der Person. Es sind nur im Tagebuch abgeschlossene Abende enthalten. Tage ohne Eintrag sind nicht automatisch trinkfrei, falls nicht alles erfasst wurde. Kein ärztliches oder rechtliches Dokument.<br>
-    Erstellt mit dem Promillerechner, Version 1.3.14.</p>
+    Erstellt mit dem Promillerechner, Version 1.3.15.</p>
   </div>`;
 }
 function protokollDrucken() {
