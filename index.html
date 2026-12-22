@@ -240,11 +240,11 @@ textarea { min-height:84px; resize:vertical; }
 .stern { display:inline-flex; align-items:center; gap:8px; min-height:44px; margin-top:6px; font-size:15px; color:var(--grau); }
 .stern::before { content:""; width:20px; height:20px; border-radius:50%; border:2px solid var(--rand); }
 .stern.an { color:var(--text); font-weight:600; } .stern.an::before { border:6px solid var(--akzent); }
-.mixbox { display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); gap:0 12px; }
+.mixbox { display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); gap:0 12px; align-items:end; }
 .mixbox .mixinfo { margin-top:12px; }
-.mixbox label { display:flex; justify-content:space-between; }
+.mixbox label { display:flex; justify-content:space-between; white-space:nowrap; }
 .mix-plus, .vergessen { min-height:44px; font-size:15px; font-weight:600; color:var(--akzent-text); text-align:left; }
-.mini-weg { margin:-13px -10px -13px 0; padding:13px; color:var(--grau); } .mini-weg .ico { width:18px; height:18px; }
+.mini-weg { margin:-13px -10px -13px -13px; padding:13px; color:var(--grau); } .mini-weg .ico { width:18px; height:18px; }
 .vergessen { color:var(--grau); font-weight:500; }
 
 /* Getränk wählen */
@@ -287,7 +287,7 @@ details.karte h2 { font-size:17px; margin-top:24px; } details.karte p + p { marg
 /* ---------- Essen ---------- */
 .suche { position:relative; margin-top:16px; }
 .suche .ico { position:absolute; left:14px; top:14px; color:var(--grau); pointer-events:none; }
-.suche input { padding-left:46px; }
+.suche input { padding-left:46px; text-overflow:ellipsis; }
 .suche input::-webkit-search-cancel-button { -webkit-appearance:none; width:22px; height:22px; cursor:pointer; background:var(--grau); -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E") center/contain no-repeat; }
 #e-kats { margin:12px calc(-1 * var(--rand-x)) 8px; }
 .treffer { display:flex; align-items:center; gap:12px; width:100%; min-height:60px; padding:8px 0; border-bottom:1px solid var(--linie); text-align:left; }
